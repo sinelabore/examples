@@ -20,14 +20,20 @@
  * Both post with OS_MAILBOX_Put(), which never waits, as interrupts and
  * timer callbacks must not.
  *
+ * After each event the machine task reports the innermost active states on
+ * USART2 (reportState): "from=oven;state=<name>[,<name>...]", the line SinelaboreRT's viewer
+ * (codegen -V, make sim) shows in the diagram.
+ *
  * Keys: + - o c p P q
  */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "RTOS.h"
 #include "oven_ext.h"
 #include "oven.h"
+#include "oven_dbg.h"
 #include "oven_hlp.h"
 #include "timer_service.h"
 #include "uart.h"
@@ -92,17 +98,55 @@ static void onTimeout(void *context, TS_TIMER_ID_T timerId)
     (void)OS_MAILBOX_Put((OS_MAILBOX *)context, &m);
 }
 
+/* ---- The state reports: for SinelaboreRT's viewer ---- */
+
+/* The name of a state, from the name table of oven_dbg.h. */
+static const char *stateName(OVEN_STATES_T state)
+{
+    return &oven_states[oven_state_idx[oven_map_state_enum((unsigned short)state)]];
+}
+
+/* Write "from=oven;state=<name>[,<name>...]" on USART2 when the active
+ * states changed: the innermost active state of each active region, so a
+ * model with regions is shown as well. The bridge of make sim sends each line
+ * to the viewer as one datagram. */
+static void reportState(void)
+{
+    static OVEN_STATES_T reported[OVEN_MAX_ACTIVE_STATES];
+    static uint8_t reportedCount = 0xFFU;      /* nothing reported yet */
+    OVEN_STATES_T states[OVEN_MAX_ACTIVE_STATES];
+    const uint8_t n = ovenGetInnermostActiveStates(&ovenInst, states, OVEN_MAX_ACTIVE_STATES);
+
+    if ((n == reportedCount) && (memcmp(states, reported, n * sizeof states[0]) == 0)) {
+        return;
+    }
+    static const char from[] = "from=oven;state=";
+    uartStateWrite(from, sizeof from - 1U);
+    for (uint8_t i = 0U; i < n; i++) {
+        const char *name = stateName(states[i]);
+        if (i > 0U) {
+            uartStateWrite(",", 1U);
+        }
+        uartStateWrite(name, strlen(name));
+        reported[i] = states[i];
+    }
+    uartStateWrite("\n", 1U);
+    reportedCount = n;
+}
+
 /* ---- The machine ---- */
 
 static void machine(void)
 {
     OVEN_MSG_T m = {OVEN_NO_MSG,PWR_MEDIUM_W};
     (void)oven(&ovenInst, &m);     /* the first call enters Super and Idle */
+    reportState();
     uartConsoleInit(onKey);        /* from now on keys come in */
 
     for (;;) {
         OS_MAILBOX_GetBlocked(&mailbox, &m);    /* blocked until an event arrives */
         (void)oven(&ovenInst, &m);
+        reportState();
     }
 }
 

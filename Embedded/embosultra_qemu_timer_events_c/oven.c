@@ -1,6 +1,6 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Tue Nov 17 19:36:59 CET 2026 / 8.0 */
+/* Generated on: Sun Nov 29 18:21:45 CET 2026 / 8.5.1 */
 
 
 #include <stdint.h>
@@ -292,6 +292,28 @@ OVEN_STATES_T ovenGetInnermostActiveState(const OVEN_INSTANCEDATA_T * const inst
     		innermost = __OVEN_LAST_STATE__;
 	}
 	return innermost;
+}
+
+/* Helper to get the innermost active state of each active region */
+uint8_t ovenGetInnermostActiveStates(const OVEN_INSTANCEDATA_T * const instanceVar, OVEN_STATES_T * const states, uint8_t max) {
+	uint8_t n = 0U;
+	if((n < max) && (ovenIsInCompleted(instanceVar))) {
+		states[n] = Completed;
+		n++;
+	}
+	if((n < max) && (ovenIsInCooking(instanceVar))) {
+		states[n] = Cooking;
+		n++;
+	}
+	if((n < max) && (ovenIsInCookingPause(instanceVar))) {
+		states[n] = CookingPause;
+		n++;
+	}
+	if((n < max) && (ovenIsInIdle(instanceVar))) {
+		states[n] = Idle;
+		n++;
+	}
+	return n;
 }
 
 

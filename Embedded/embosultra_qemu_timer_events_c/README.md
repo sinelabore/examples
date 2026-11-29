@@ -15,9 +15,11 @@ What it shows:
   mailbox. The machine task blocks in `OS_MAILBOX_GetBlocked()` and handles one event at a time,
   in arrival order. There is no polling.
 - **Observation with embOSView** while it runs: tasks, stack use, CPU load and the API trace.
+- **The live state in SinelaboreRT's viewer.** The board reports its active states, and the
+  viewer highlights them in the diagram while you press keys (`make sim`).
 
-The model and the generated C code are the same as in `../freertos_posix_timer_events_c`, with
-*Timeouts as events* switched on. Only the platform differs.
+The model is the same as in `../freertos_posix_timer_events_c`, with *Timeouts as events*
+switched on. Only the platform differs.
 
 ## What you need
 
@@ -26,11 +28,11 @@ The model and the generated C code are the same as in `../freertos_posix_timer_e
 - **embOS-Ultra for Cortex-M and GCC** (`embOS_Ultra_CortexM_GCC_Obj_SFL_V5`). Download it from
   SEGGER and unpack it. It is not part of this example. The build uses its `Start/Inc/RTOS.h`
   and `Start/Lib/libosT7VLDT.a` where they are.
-- **Python 3**, for `make test` and `make view`.
+- **Python 3**, for `make test`, `make view` and `make sim`.
 - *Optional:* **embOSView** from SEGGER (Windows, Linux or macOS).
-- *Optional:* **Java and SinelaboreRT** with *Timeouts as events* (`CODEGEN_PATH` = the folder
-  of `codegen.jar`). You only need them after changing `oven.xml`; the generated code is
-  included.
+- *Optional:* **Java and SinelaboreRT** (`CODEGEN_PATH` = the folder of `codegen.jar`), for
+  `make sim` and after changing `oven.xml`; the generated code is included. Regenerating needs
+  a version that generates `ovenGetInnermostActiveStates()`, which `main.c` calls.
 
 ## Build and run
 
@@ -79,11 +81,52 @@ buffer of 100 entries. embOSView's own requests are recorded too ("ISR level 1")
 buffer within seconds. Choose *Trace > Clear trace* and *Trace > Start trace* just before you
 press keys.
 
+## The state in SinelaboreRT's viewer
+
+```sh
+make sim CODEGEN_PATH=<folder of codegen.jar>
+```
+
+This runs the board like `make run` and opens SinelaboreRT's viewer (`codegen -V`) with
+`oven.xml`. The viewer highlights the oven's active state in the diagram, starting with *Idle*,
+while you press keys on the console.
+
+How the state gets from the board to the viewer:
+
+1. **The board** (`reportState()` in `main.c`): after each event, the machine task asks the
+   generated `ovenGetInnermostActiveStates()` for the innermost active states and writes them
+   on USART2 when they have changed:
+
+   ```
+   from=oven;state=Cooking
+   ```
+
+   The function returns one state per active region, so a model with regions works too
+   (`state=Cooking,LampOn`). The array size `OVEN_MAX_ACTIVE_STATES` comes from the generated
+   header: the most states the model can have active at once (1 for the oven). The names come
+   from `oven_dbg.h`.
+2. **QEMU** exposes USART2 as TCP port 4446. It starts the board only once the bridge is
+   connected, so the first report, *Idle*, is not lost.
+3. **The bridge** (`tools/state_udp_bridge.py`) sends each line as one UDP datagram to the
+   viewer on `127.0.0.1:4445`. It repeats the last line every second, so a viewer that starts
+   later still shows the current state.
+4. **The viewer** reads its settings from `sim.cfg` (`MulticastUdpConnection=yes`,
+   `UdpPort=4445`). `codegen.cfg` stays the configuration for code generation.
+
+Ctrl-C ends QEMU and the bridge; close the viewer window yourself. The viewer and the bridge
+write to `build/viewer.log` and `build/bridge.log`, so the terminal shows only the board's
+console. If the viewer shows nothing, look there: a viewer still open from an earlier run keeps
+port 4445, and the new one cannot open it.
+
+On a real board, the same line can go out over any UART or network link: the viewer only needs
+the datagram.
+
 ## The board
 
 `board/` is the board support for QEMU's netduinoplus2 (STM32F405): startup and vector table,
 linker script, the functions `RTOS.h` declares for the board (`OS_InitHW`, `OS_Idle`,
-`BSP_OS_GetCycles`, `BSP_OS_StartTimer`), the two UARTs and the C library hooks. Where QEMU
+`BSP_OS_GetCycles`, `BSP_OS_StartTimer`), the three UARTs (console, state reports, embOSView)
+and the C library hooks. Where QEMU
 differs from a real STM32F4:
 
 - **Counter and timer.** embOS-Ultra needs a free-running counter and a one-shot timer. QEMU has
@@ -101,8 +144,9 @@ differs from a real STM32F4:
 | --- | --- |
 | `oven.xml`, `codegen.cfg` | the model and its settings (`TimeoutsAsEvents=yes`) |
 | `oven*.c`, `oven*.h` | the generated machine |
-| `main.c` | the machine task, the key interrupt handler and the timeout callback |
+| `main.c` | the machine task, the key interrupt handler, the timeout callback and the state reports |
 | `board/` | the board support for QEMU's STM32F405 (see above) |
 | `firmware.mk` | the firmware build, run inside the container |
 | `test/` | the key script (`run_test.py`) and the expected output |
 | `tools/udp_uart_bridge.py` | the bridge between embOSView and the board's USART3 |
+| `tools/state_udp_bridge.py`, `sim.cfg` | the bridge from the board's USART2 to SinelaboreRT's viewer, and the viewer's settings |

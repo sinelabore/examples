@@ -29,6 +29,7 @@
 #define RCC_APB1ENR     REG32(0x40023840U)
 #define RCC_APB2ENR     REG32(0x40023844U)
 #define RCC_APB1ENR_TIM2EN    (1U << 0)
+#define RCC_APB1ENR_USART2EN  (1U << 17)
 #define RCC_APB1ENR_USART3EN  (1U << 18)
 #define RCC_APB2ENR_USART1EN  (1U << 4)
 
@@ -42,8 +43,9 @@
 #define TIM_CR1_CEN     (1U << 0)
 #define TIM_EGR_UG      (1U << 0)
 
-/* USART1 and USART3 */
+/* USART1, USART2 and USART3 */
 #define USART1_BASE     0x40011000U
+#define USART2_BASE     0x40004400U
 #define USART3_BASE     0x40004800U
 #define USART_SR(b)     REG32((b) + 0x00U)
 #define USART_DR(b)     REG32((b) + 0x04U)

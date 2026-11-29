@@ -4,6 +4,9 @@
  * - USART1, the console (QEMU's first serial port, on the terminal): keys
  *   come in through its receive interrupt and are handed to a function of
  *   the application; printf() writes to it, waiting for each character.
+ * - USART2, the state reports (QEMU's second serial port, on a TCP port
+ *   for make sim): one line per change of the machine's state, written
+ *   like the console, waiting for each character.
  * - USART3, embOSView (QEMU's third serial port, on a TCP port): embOS's
  *   own protocol, driven by its interrupt.
  *
@@ -28,6 +31,9 @@ void uartConsoleInit(UART_RX_FN onRx);
 /* Write to the console, waiting until each character is taken. Works
  * anywhere, also before uartConsoleInit() and in OS_Error(). */
 void uartConsoleWrite(const char *s, size_t n);
+
+/* Write to the state report port, waiting until each character is taken. */
+void uartStateWrite(const char *s, size_t n);
 
 /* Start the embOSView channel. Called by OS_InitHW(). */
 void uartViewInit(void);

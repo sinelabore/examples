@@ -42,6 +42,19 @@ void USART1_IRQHandler(void)
     OS_INT_Leave();
 }
 
+/* ---- USART2, the state reports ---- */
+
+void uartStateWrite(const char *s, size_t n)
+{
+    RCC_APB1ENR |= RCC_APB1ENR_USART2EN;
+    USART_CR1(USART2_BASE) |= USART_CR1_UE | USART_CR1_TE;
+    while (n-- > 0U) {
+        while ((USART_SR(USART2_BASE) & USART_SR_TXE) == 0U) {
+        }
+        USART_DR(USART2_BASE) = (uint8_t)*s++;
+    }
+}
+
 /* ---- USART3, embOSView ---- */
 
 void uartViewInit(void)
