@@ -2,8 +2,12 @@
 <ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.0">
   <!--Command line options: -p ssc -E -l cppx -o oven oven.xml -->
   <!--This file is generated - do not edit manually-->
-  <!--Generated on: Tue Nov 10 22:40:25 CET 2026 / 8.0-->
-  <ssc:Dimensions H="800" W="1382" BA="37" DW="774" NO="660" TV="398" OC="yes" />
+  <!--Generated on: Thu Dec 03 18:22:31 CET 2026 / 8.5.2-->
+  <ssc:Dimensions H="800" W="1382" BA="37" DW="695" NO="660" TV="398" OC="yes" ST="458" />
+  <ssc:Defines>
+    <ssc:Define Name="pwrMedium" Value="400U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="pwrHigh" Value="1200U" Generate="yes" Visibility="public" />
+  </ssc:Defines>
   <ssc:EventPayloads>
     <ssc:EventPayload Event="evPwr">
       <ssc:Field Name="pwr" Type="uint16_t" />
@@ -36,7 +40,7 @@
     </ssc:State>
     <ssc:State Name="Idle">
       <EntryCode>ovenOff();</EntryCode>
-      <ssc:Transition Event="evDoorClosed" ToState="Cooking" FromState="Idle" Guard="TIME_LEFT(cookTimer) &gt; 0U" />
+      <ssc:Transition Event="evDoorClosed" ToState="Cooking" FromState="Idle" Guard="TIME_LEFT_S(cookTimer) &gt; 0U" />
     </ssc:State>
     <ssc:InitState Id="EAID_42B3BCA3_B7F6_4585_8598_EC705B12DF9F">
       <ssc:Transition ToState="Idle" FromState="EAID_42B3BCA3_B7F6_4585_8598_EC705B12DF9F" />

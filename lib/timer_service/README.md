@@ -65,12 +65,17 @@ implements; `sm::TimerService<N>` is the reference one.
 
 `increment`, `decrement`, `set` and `stop` of a named timer in the model are written over these
 calls by the generator. Duration macros (`TS_MS(500)`, `TS_S(3)`) turn times into ticks,
-rounded up so a timer never fires early.
+rounded up so a timer never fires early. `TIME_LEFT(name)` reads the time left in ticks,
+`TIME_LEFT_MS(name)` and `TIME_LEFT_S(name)` in whole milliseconds and seconds, rounded up; the
+generator writes those over `TS_TO_MS_UP()` and `TS_TO_S_UP()` (C++: `sm::toMsUp()`,
+`sm::toSUp()`).
 
 ## Writing your own
 
 In C, copy the header of the folder closest to your timers and implement `tsStart`, `tsStop`,
 `tsStopAll`, `tsTimeLeft` and `tsSetTimeLeft`; in C++, derive from `sm::ITimerService`.
+A model that reads `TIME_LEFT_MS` or `TIME_LEFT_S` also needs the macros `TS_TO_MS_UP` and
+`TS_TO_S_UP` from the header.
 What an implementation has to keep:
 
 - A stopped or restarted timer must not deliver a timeout it set before. Clear its pending

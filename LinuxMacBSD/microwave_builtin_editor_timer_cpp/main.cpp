@@ -31,10 +31,6 @@ namespace {
 
 constexpr std::uint32_t cycleMs = 100U;     // the loop's period
 
-// power levels the 'p' and 'P' keys send with evPwr, in watts
-constexpr std::uint16_t pwrMediumW = 400U;
-constexpr std::uint16_t pwrHighW = 1200U;
-
 // The service is constant-initialized, so it exists before the machine,
 // which keeps a reference to it. One entry per timer of the machine.
 sm::TimerService<oven::TM_COUNT> timers;
@@ -180,10 +176,10 @@ int main()
                 break;
             } else if (ch == 'P') {
                 msg.id = evPwr;
-                msg.data.evPwr.pwr = pwrHighW;
+                msg.data.evPwr.pwr = pwrHigh;
             } else if (ch == 'p') {
                 msg.id = evPwr;
-                msg.data.evPwr.pwr = pwrMediumW;
+                msg.data.evPwr.pwr = pwrMedium;
             } else {
                 usage();
             }

@@ -1,6 +1,6 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Sun Nov 29 18:21:45 CET 2026 / 8.5.1 */
+/* Generated on: Thu Dec 03 18:26:03 CET 2026 / 8.5.2 */
 
 
 #include <stdint.h>
@@ -54,15 +54,7 @@ OVEN_EV_CONSUMED_FLAG_T oven(OVEN_INSTANCEDATA_T *instanceVar, const OVEN_MSG_T 
 				break; /* end of case Completed  */
 
 				case Cooking:
-					if((userData->msg==(OVEN_EVENT_T)Cooking_0Timeout)&&(instanceVar->timer[OVEN_TM_COOKING_0]==TS_RUNNING)){
-						instanceVar->timer[OVEN_TM_COOKING_0] = TS_RUNNING; /* every(1 s) taken */
-						evConsumed=16U;
-						/* Action code for inner transition  */
-						printf(".");
-						fflush(stdout);
-
-
-					}else if((userData->msg==(OVEN_EVENT_T)cookTimerTimeout)&&(instanceVar->timer[OVEN_TM_COOKTIMER]==TS_RUNNING)){
+					if((userData->msg==(OVEN_EVENT_T)cookTimerTimeout)&&(instanceVar->timer[OVEN_TM_COOKTIMER]==TS_RUNNING)){
 						tsStop(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER); /* cookTimer: timeout taken, also when sent by hand */
 						instanceVar->timer[OVEN_TM_COOKTIMER] = TS_IDLE;
 						/* Transition from Cooking to Completed */
@@ -81,6 +73,14 @@ OVEN_EV_CONSUMED_FLAG_T oven(OVEN_INSTANCEDATA_T *instanceVar, const OVEN_MSG_T 
 
 						/* adjust state variables  */
 						instanceVar->stateVarSuper = Completed;
+					}else if((userData->msg==(OVEN_EVENT_T)Cooking_0Timeout)&&(instanceVar->timer[OVEN_TM_COOKING_0]==TS_RUNNING)){
+						instanceVar->timer[OVEN_TM_COOKING_0] = TS_RUNNING; /* every(1 s) taken */
+						evConsumed=16U;
+						/* Action code for inner transition  */
+						printf(".");
+						fflush(stdout);
+
+
 					}else if(userData->msg==(OVEN_EVENT_T)evDoorOpen){
 						/* Transition from Cooking to CookingPause */
 						evConsumed=1U;
@@ -124,7 +124,7 @@ OVEN_EV_CONSUMED_FLAG_T oven(OVEN_INSTANCEDATA_T *instanceVar, const OVEN_MSG_T 
 
 				case Idle:
 					if(userData->msg==(OVEN_EVENT_T)evDoorClosed){
-						if(((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]) > 0U){
+						if(TS_TO_S_UP((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]) > 0U){
 							/* Transition from Idle to Cooking */
 							evConsumed=1U;
 

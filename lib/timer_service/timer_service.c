@@ -349,3 +349,16 @@ TS_TICKS_T tsTimeSub(TS_TICKS_T time, TS_TICKS_T ticks)
     }
     return time - ticks;
 }
+
+TS_TICKS_T tsToMsUp(TS_TICKS_T ticks)
+{
+    const TS_TICKS_T perMs = (TS_TICKS_T)(1000U / TS_TICK_US);
+    return (TS_TICKS_T)((TS_TICKS_T)(ticks / perMs) + (((TS_TICKS_T)(ticks % perMs) != 0U) ? 1U : 0U));
+}
+
+TS_TICKS_T tsToSUp(TS_TICKS_T ticks)
+{
+    /* up to 1000000 ticks a second: more than 16-bit ticks hold */
+    const unsigned long perS = 1000000UL / TS_TICK_US;
+    return (TS_TICKS_T)((ticks / perS) + (((ticks % perS) != 0U) ? 1U : 0U));
+}

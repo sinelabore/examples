@@ -272,6 +272,22 @@ int main(void)
     assert(TS_TO_MS(TS_MS(1500U)) == 1500U && TS_TO_MS(1999U) == 1U);   /* rounded down */
 #endif
 
+    /* ticks to milliseconds and seconds, rounded up (TIME_LEFT_MS, TIME_LEFT_S) */
+    assert(TS_TO_MS_UP(0U) == 0U && TS_TO_S_UP(0U) == 0U);
+    assert(TS_TO_MS_UP(1U) == 1U && TS_TO_S_UP(1U) == 1U);          /* a part counts as one */
+    assert(TS_TO_MS_UP(TS_MS(1500U)) == 1500U && TS_TO_MS_UP(TS_MS(1500U) + 1U) == 1501U);
+    assert(TS_TO_S_UP(TS_S(2U)) == 2U && TS_TO_S_UP(TS_S(2U) + 1U) == 3U);
+    assert(TS_TO_S_UP(TS_MS(1500U)) == 2U && TS_TO_S_UP(TS_MS(999U)) == 1U);
+    /* the largest time: no overflow on the way */
+    assert(TS_TO_MS_UP(TS_TICKS_MAX) == (TS_TICKS_T)(TS_TICKS_MAX / (1000U / TS_TICK_US)
+            + ((TS_TICKS_MAX % (1000U / TS_TICK_US)) != 0U ? 1U : 0U)));
+    assert(TS_TO_S_UP(TS_TICKS_MAX) == (TS_TICKS_T)(TS_TICKS_MAX / (1000000UL / TS_TICK_US)
+            + ((TS_TICKS_MAX % (1000000UL / TS_TICK_US)) != 0U ? 1U : 0U)));
+    {   /* the argument is evaluated once */
+        TS_TICKS_T t = 5U;
+        assert(TS_TO_MS_UP(t++) >= 1U && t == 6U);
+    }
+
     /* the count of periods stops at 65535: in one poll, and summed over polls without room */
     if (TS_TICKS_MAX > 200000U) {
         tsInit(&ts, table, 3U, 0U);

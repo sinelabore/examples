@@ -138,7 +138,7 @@ static void reportState(void)
 
 static void machine(void)
 {
-    OVEN_MSG_T m = {OVEN_NO_MSG,PWR_MEDIUM_W};
+    OVEN_MSG_T m = { .msg = OVEN_NO_MSG };  /* no event: the payload is not read */
     (void)oven(&ovenInst, &m);     /* the first call enters Super and Idle */
     reportState();
     uartConsoleInit(onKey);        /* from now on keys come in */

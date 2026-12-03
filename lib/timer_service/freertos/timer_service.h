@@ -90,6 +90,11 @@ typedef enum {
                        ((((uintmax_t)(x) * 1000000U + (TS_TICK_US - 1U)) / TS_TICK_US) <= TS_TICKS_MAX))
 /** @param t ticks  @return whole milliseconds, rounded down */
 #define TS_TO_MS(t) ((uintmax_t)(t) * TS_TICK_US / 1000U)
+/** @param t ticks  @return whole milliseconds, rounded up: 0 only for 0 ticks
+ *  (`TIME_LEFT_MS(name)` of a model); a tick may be longer than 1 ms here */
+#define TS_TO_MS_UP(t) (((uintmax_t)(t) * TS_TICK_US + 999U) / 1000U)
+/** @param t ticks  @return whole seconds, rounded up (`TIME_LEFT_S(name)`) */
+#define TS_TO_S_UP(t) (((uintmax_t)(t) * TS_TICK_US + 999999U) / 1000000U)
 /** @} */
 
 /** Errors, reported to #TS_ERROR_HANDLER (default: print and exit). */

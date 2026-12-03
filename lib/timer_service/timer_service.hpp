@@ -250,6 +250,23 @@ constexpr Ticks s()
 /// @param t ticks  @return whole milliseconds, rounded down
 constexpr Ticks toMs(Ticks t) { return static_cast<Ticks>(t / detail::perMs); }
 
+/// Ticks as whole milliseconds, rounded up: a part of a millisecond counts as
+/// one, so the result is 0 only for 0 ticks. The generated code reads
+/// `TIME_LEFT_MS(name)` of a model with it. A tick is at most 1 ms, so the
+/// result fits Ticks.
+/// @param t ticks  @return milliseconds, rounded up
+constexpr Ticks toMsUp(Ticks t)
+{
+    return static_cast<Ticks>(t / detail::perMs + ((t % detail::perMs != 0U) ? 1U : 0U));
+}
+
+/// Ticks as whole seconds, rounded up, for `TIME_LEFT_S(name)`.
+/// @param t ticks  @return seconds, rounded up
+constexpr Ticks toSUp(Ticks t)
+{
+    return static_cast<Ticks>(t / detail::perS + ((t % detail::perS != 0U) ? 1U : 0U));
+}
+
 /// @name Arithmetic on times
 /// For the commands increment and decrement of named timers, on the time
 /// left of a running timer and on the time a named timer keeps while it

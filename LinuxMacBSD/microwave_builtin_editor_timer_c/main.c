@@ -29,10 +29,6 @@
 
 #define CYCLE_MS 100U                   /* the loop's period */
 
-// power levels the 'p' and 'P' keys send with evPwr, in watts
-#define PWR_MEDIUM_W 400u
-#define PWR_HIGH_W   1200u
-
 static OVEN_INSTANCEDATA_T instData = OVEN_INSTANCEDATA_INIT;
 static TS_TIMER_T timerTable[OVEN_TM_COUNT];
 static TS_SERVICE_T timers;

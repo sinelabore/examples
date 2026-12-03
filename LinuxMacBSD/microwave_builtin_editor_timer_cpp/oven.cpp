@@ -8,7 +8,7 @@
 
 /* Command line options: -p ssc -l cppx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Sat Nov 14 15:02:19 CET 2026 / 8.0 */
+/* Generated on: Thu Dec 03 18:25:32 CET 2026 / 8.5.2 */
 
 
 #include "mydefs.h"
@@ -156,14 +156,7 @@ int oven::processEvent(const OVEN_MSG_T& msg){
 				break; /* end of case Completed  */
 
 				case Cooking:
-					if((msg.id==OVEN_NO_MSG)&&(m_timers.expired(TM_Cooking_0))){
-						m_timers.consume(TM_Cooking_0, sm::TimerMode::Every); /* every(1 s) taken */
-						evConsumed = 16U;
-						/* Action code for inner transition  */
-						printf(".");
-						fflush(stdout);
-
-					}else if((msg.id==OVEN_NO_MSG)&&(m_timers.expired(TM_cookTimer))){
+					if((msg.id==OVEN_NO_MSG)&&(m_timers.expired(TM_cookTimer))){
 						m_timers.consume(TM_cookTimer, sm::TimerMode::Once); /* cookTimer: timeout taken */
 						/* Transition from Cooking to Completed */
 						evConsumed = 16U;
@@ -178,6 +171,13 @@ int oven::processEvent(const OVEN_MSG_T& msg){
 
 						/* adjust state variables  */
 						stateVarsCopy.stateVarSuper = Completed;
+					}else if((msg.id==OVEN_NO_MSG)&&(m_timers.expired(TM_Cooking_0))){
+						m_timers.consume(TM_Cooking_0, sm::TimerMode::Every); /* every(1 s) taken */
+						evConsumed = 16U;
+						/* Action code for inner transition  */
+						printf(".");
+						fflush(stdout);
+
 					}else if(msg.id==evDoorOpen){
 						/* Transition from Cooking to CookingPause */
 						evConsumed = 1U;
@@ -216,7 +216,7 @@ int oven::processEvent(const OVEN_MSG_T& msg){
 
 				case Idle:
 					if(msg.id==evDoorClosed){
-						if((m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]) > 0U){
+						if(sm::toSUp(m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]) > 0U){
 							/* Transition from Idle to Cooking */
 							evConsumed = 1U;
 

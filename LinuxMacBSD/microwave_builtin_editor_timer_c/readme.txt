@@ -13,7 +13,7 @@ manual explains time events in "Time-Triggered Transitions".
   - down to 0 ends the cooking.
 - Cooking starts the timer with the time it holds: cookTimer: after().
   Leaving Cooking keeps the time left, so opening the door pauses it, and
-  closing it cooks on. Idle starts only with a time: [TIME_LEFT(cookTimer) > 0U].
+  closing it cooks on. Idle starts only with a time: [TIME_LEFT_S(cookTimer) > 0U].
 - The generated code uses the id OVEN_TM_COOKTIMER; oven.h also defines the
   name, cookTimer, for calls of the timer service in the application.
 - "Timer service" is ticked in "Edit state machine code"; the model file

@@ -117,6 +117,14 @@ typedef char TS_TICK_US_MUST_DIVIDE_1000[((1000U % (TS_TICK_US)) == 0U) ? 1 : -1
 /** The inverse of TS_MS().
  *  @param t ticks  @return whole milliseconds, rounded down */
 #define TS_TO_MS(t) ((TS_TICKS_T)((TS_TICKS_T)(t) / (1000U / (TS_TICK_US))))
+/** Ticks as whole milliseconds, rounded up: a part of a millisecond counts
+ *  as one, so the result is 0 only for 0 ticks. The generated code reads
+ *  `TIME_LEFT_MS(name)` of a model with it. The argument is evaluated once.
+ *  @param t ticks  @return milliseconds, rounded up; see tsToMsUp() */
+#define TS_TO_MS_UP(t) tsToMsUp((TS_TICKS_T)(t))
+/** Ticks as whole seconds, rounded up, for `TIME_LEFT_S(name)`.
+ *  @param t ticks  @return seconds, rounded up; see tsToSUp() */
+#define TS_TO_S_UP(t) tsToSUp((TS_TICKS_T)(t))
 /** @} */
 
 /** A machine's timer id; see #TS_TIMER_ID_TYPE. */
@@ -384,6 +392,23 @@ TS_TICKS_T tsTimeAdd(TS_TICKS_T time, TS_TICKS_T ticks);
 /** @param time a time  @param ticks the ticks to take off
  *  @return time - ticks, at least 0 */
 TS_TICKS_T tsTimeSub(TS_TICKS_T time, TS_TICKS_T ticks);
+
+/** @} */
+
+/**
+ * @name Ticks to milliseconds and seconds
+ * The time left of a named timer in a unit (`TIME_LEFT_MS(name)`,
+ * `TIME_LEFT_S(name)` in a model), rounded up, so a timer with time left
+ * never reads 0. A tick is at most 1 ms, so the result fits TS_TICKS_T; the
+ * arithmetic is done in TS_TICKS_T, or in unsigned long where a second has
+ * more ticks than it holds, and needs no 64-bit routine on a 32-bit target.
+ * @{
+ */
+
+/** @param ticks a time in ticks  @return whole milliseconds, rounded up */
+TS_TICKS_T tsToMsUp(TS_TICKS_T ticks);
+/** @param ticks a time in ticks  @return whole seconds, rounded up */
+TS_TICKS_T tsToSUp(TS_TICKS_T ticks);
 
 /** @} */
 

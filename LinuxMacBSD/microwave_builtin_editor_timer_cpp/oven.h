@@ -8,7 +8,7 @@
 
 /* Command line options: -p ssc -l cppx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Sat Nov 14 15:02:19 CET 2026 / 8.0 */
+/* Generated on: Thu Dec 03 18:25:32 CET 2026 / 8.5.2 */
 
 
 #ifndef OVEN_H
@@ -20,6 +20,10 @@
 
 #include "oven_ext.h"
 #include "timer_service.hpp" // UseTimerService
+// Defines of the class (public), see the class in the model
+#define pwrMedium 400U
+#define pwrHigh 1200U
+
 class oven
 {
 	public:

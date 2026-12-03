@@ -350,6 +350,18 @@ int main()
         assert(sm::toMs(sm::ms(1500U)) == 1500U && sm::toMs(1999U) == 1U);     // rounded down
 #endif
     }
+    {   // ticks to milliseconds and seconds, rounded up (TIME_LEFT_MS, TIME_LEFT_S)
+        static_assert(sm::toMsUp(0U) == 0U && sm::toSUp(0U) == 0U, "constexpr");
+        assert(sm::toMsUp(1U) == 1U && sm::toSUp(1U) == 1U);                    // a part counts as one
+        assert(sm::toMsUp(sm::ms(1500U)) == 1500U && sm::toMsUp(static_cast<Ticks>(sm::ms(1500U) + 1U)) == 1501U);
+        assert(sm::toSUp(sm::s(2U)) == 2U && sm::toSUp(static_cast<Ticks>(sm::s(2U) + 1U)) == 3U);
+        assert(sm::toSUp(sm::ms(1500U)) == 2U && sm::toSUp(sm::ms(999U)) == 1U);
+        const Ticks max = sm::ticksMax;
+        const std::uintmax_t perMs = 1000U / TS_TICK_US;
+        const std::uintmax_t perS = 1000000UL / TS_TICK_US;
+        assert(sm::toMsUp(max) == static_cast<Ticks>(max / perMs + ((max % perMs != 0U) ? 1U : 0U)));
+        assert(sm::toSUp(max) == static_cast<Ticks>(max / perS + ((max % perS != 0U) ? 1U : 0U)));
+    }
 
     if (static_cast<std::uintmax_t>(static_cast<Ticks>(~Ticks{0U})) > 200000U) {
         // the count of periods stops at 65535: in one poll, and summed over polls without room

@@ -37,7 +37,7 @@
     </ssc:State>
     <ssc:State Name="Idle">
       <EntryCode>ovenOff();</EntryCode>
-      <ssc:Transition Event="evDoorClosed" ToState="Cooking" FromState="Idle" Guard="TIME_LEFT(cookTimer) &gt; 0U" />
+      <ssc:Transition Event="evDoorClosed" ToState="Cooking" FromState="Idle" Guard="TIME_LEFT_S(cookTimer) &gt; 0U" />
     </ssc:State>
     <ssc:InitState Id="EAID_42B3BCA3_B7F6_4585_8598_EC705B12DF9F">
       <ssc:Transition ToState="Idle" FromState="EAID_42B3BCA3_B7F6_4585_8598_EC705B12DF9F" />

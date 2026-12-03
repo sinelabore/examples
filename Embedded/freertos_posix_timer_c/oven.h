@@ -1,6 +1,6 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually*/
-/* Generated on: Sat Nov 14 15:02:31 CET 2026 / 8.0 */
+/* Generated on: Thu Dec 03 18:25:38 CET 2026 / 8.5.2 */
 
 
 #ifndef OVEN_H
@@ -119,6 +119,11 @@ uint8_t ovenIsInSuper(const OVEN_INSTANCEDATA_T * const instanceVar);
 
 /* Helper returning the innermost active state.*/
 OVEN_STATES_T ovenGetInnermostActiveState(const OVEN_INSTANCEDATA_T * const instanceVar);
+
+/* Helper returning the innermost active state of each active region: writes at most max
+   of them to states and returns their number. OVEN_MAX_ACTIVE_STATES is enough. */
+#define OVEN_MAX_ACTIVE_STATES 1U
+uint8_t ovenGetInnermostActiveStates(const OVEN_INSTANCEDATA_T * const instanceVar, OVEN_STATES_T * const states, uint8_t max);
 
 
 #endif
