@@ -1,9 +1,8 @@
 #include "oven_hlp.h"
 #include <cstdio>
 
-void ovenDisplay(sm::Ticks left)
+void ovenDisplay(std::uint32_t ms)
 {
-	const std::uint32_t ms = sm::toMs(left);
 	std::printf("Oven::display %lu.%lus\n", static_cast<unsigned long>(ms / 1000U),
 	            static_cast<unsigned long>((ms % 1000U) / 100U));
 }

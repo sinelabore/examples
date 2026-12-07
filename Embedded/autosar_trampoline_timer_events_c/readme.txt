@@ -27,7 +27,8 @@ The OS is Trampoline (https://github.com/TrampolineRTOS/trampoline), an
 open-source AUTOSAR OS / OSEK implementation, on its POSIX target, so it
 builds and runs on macOS and Linux without a board. The POSIX target's
 virtual board owns the keyboard: key a and key b arrive as interrupts
-(ISR2). a adds a second, b opens or closes the door; the door starts open.
+(ISR2). a adds a second, up to one minute, b opens or closes the door; the
+door starts open.
 One tick is 10 ms; ViPER, a process of Trampoline, sends it.
 
 What to keep in mind: a timeout waits in the queue until ovenTask takes it.

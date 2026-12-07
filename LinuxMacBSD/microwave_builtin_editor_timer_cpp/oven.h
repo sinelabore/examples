@@ -6,18 +6,15 @@
  * authority is forbidden.
  */
 
-/* Command line options: -p ssc -l cppx -o oven oven.xml   */
+/* Command line options: -l cppx -c2 -p ssc oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Thu Dec 03 18:25:32 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 12:24:50 CET 2026 / 8.5.5 */
 
 
 #ifndef OVEN_H
 #define OVEN_H
 
-// User defined includes
-#include <stdint.h>
-#include <stdbool.h>
-
+#include <cstdint>
 #include "oven_ext.h"
 #include "timer_service.hpp" // UseTimerService
 // Defines of the class (public), see the class in the model
@@ -113,11 +110,10 @@ class oven
 	protected:
 
 
-		int m_initialized;
+		bool m_initialized;
 
 
 
-	protected:
 		// State variables
 		struct stateVarsT{
 			States stateVar;
@@ -134,5 +130,5 @@ class oven
 
 };
 
-#endif // __OVEN_H__
+#endif // OVEN_H
 

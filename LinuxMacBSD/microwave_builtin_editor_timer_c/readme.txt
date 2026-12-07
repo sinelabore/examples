@@ -9,8 +9,10 @@ manual explains time events in "Time-Triggered Transitions".
   while it does not run.
 - + and - change that time in every state: Super's internal transitions
   write cookTimer: increment(1s) and cookTimer: decrement(1s), and show
-  TIME_LEFT(cookTimer). While Cooking runs they change the running timer;
-  - down to 0 ends the cooking.
+  TIME_LEFT_MS(cookTimer). While Cooking runs they change the running timer;
+  - down to 0 ends the cooking. + adds a second only below one minute:
+  [TIME_LEFT_S(cookTimer) < 60U]. With this limit the reachability search
+  (codegen -c2) ends; without it every press makes a new state.
 - Cooking starts the timer with the time it holds: cookTimer: after().
   Leaving Cooking keeps the time left, so opening the door pauses it, and
   closing it cooks on. Idle starts only with a time: [TIME_LEFT_S(cookTimer) > 0U].

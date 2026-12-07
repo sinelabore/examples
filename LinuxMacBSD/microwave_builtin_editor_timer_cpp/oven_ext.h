@@ -6,13 +6,15 @@
  * authority is forbidden.
  */
 
-/* Command line options: -p ssc -l cppx -o oven oven.xml   */
+/* Command line options: -l cppx -c2 -p ssc oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Thu Dec 03 18:25:32 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 12:24:50 CET 2026 / 8.5.5 */
 
 
 #ifndef OVEN_EXT_H
 #define OVEN_EXT_H
+
+#include <cstdint>
 
 // Events which can be sent to the state-machine
 	enum OVEN_EVENT_T {
@@ -41,4 +43,4 @@ struct OVEN_MSG_T {
 
 
 
-#endif
+#endif // OVEN_EXT_H

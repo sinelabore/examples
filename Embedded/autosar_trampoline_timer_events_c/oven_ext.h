@@ -1,12 +1,12 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Thu Dec 03 18:25:54 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 11:59:31 CET 2026 / 8.5.5 */
 
 
 
 
-#ifndef OVEN_EXT_H 
-#define OVEN_EXT_H 
+#ifndef OVEN_EXT_H
+#define OVEN_EXT_H
 
 /*Events which can be sent to the state-machine  */
 typedef enum
@@ -34,4 +34,4 @@ typedef struct {
 } OVEN_MSG_T;
 
 
-#endif
+#endif // OVEN_EXT_H

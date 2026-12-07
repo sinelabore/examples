@@ -9,9 +9,9 @@
 // state machine (oven.xml).
 //
 
-// Shows the cooking time left on the display, in ticks of the timer service
-// as TIME_LEFT(cookTimer) gives them
-void ovenDisplay(TS_TICKS_T left);
+// Shows the cooking time left on the display, in milliseconds as
+// TIME_LEFT_MS(cookTimer) gives them
+void ovenDisplay(uint32_t ms);
 
 // Sets power, in watts (evPwr carries it)
 void ovenSetPwr(uint16_t watts);

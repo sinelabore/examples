@@ -6,9 +6,9 @@
  * authority is forbidden.
  */
 
-/* Command line options: -p ssc -l cppx -o oven oven.xml   */
+/* Command line options: -l cppx -c2 -p ssc oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Thu Dec 03 18:25:32 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 12:24:50 CET 2026 / 8.5.5 */
 
 
 #include "mydefs.h"
@@ -19,7 +19,7 @@
 oven::oven(sm::ITimerService& timerService)
 	: m_timers(m_timerState, timerService)
 {
-	m_initialized=static_cast<int>(0U);
+	m_initialized=false;
 }
 
 
@@ -53,19 +53,19 @@ void oven::resetHistorySuper(){
 }
 
 
-bool oven::isInCompleted() const {return(((stateVars.stateVarSuper == Completed) && (stateVars.stateVar == Super)) ? (true) : (false));}
+bool oven::isInCompleted() const {return stateVars.stateVarSuper == Completed && stateVars.stateVar == Super;}
 
 
-bool oven::isInCooking() const {return(((stateVars.stateVarSuper == Cooking) && (stateVars.stateVar == Super)) ? (true) : (false));}
+bool oven::isInCooking() const {return stateVars.stateVarSuper == Cooking && stateVars.stateVar == Super;}
 
 
-bool oven::isInCookingPause() const {return(((stateVars.stateVarSuper == CookingPause) && (stateVars.stateVar == Super)) ? (true) : (false));}
+bool oven::isInCookingPause() const {return stateVars.stateVarSuper == CookingPause && stateVars.stateVar == Super;}
 
 
-bool oven::isInIdle() const {return(((stateVars.stateVarSuper == Idle) && (stateVars.stateVar == Super)) ? (true) : (false));}
+bool oven::isInIdle() const {return stateVars.stateVarSuper == Idle && stateVars.stateVar == Super;}
 
 
-bool oven::isInSuper() const {return(((stateVars.stateVar == Super)) ? (true) : (false));}
+bool oven::isInSuper() const {return stateVars.stateVar == Super;}
 
 
 
@@ -91,8 +91,8 @@ oven::States oven::getInnermostActiveState() const {
 // Initialize method. Must be called once to init the machine
 void oven::initialize(){
 	//call on entry code of default states
-	if(m_initialized==static_cast<int>(0U)){
-		m_initialized=static_cast<int>(1U);
+	if(!m_initialized){
+		m_initialized=true;
 
 		//Create copy of statevar
 		stateVarsCopy = stateVars;
@@ -253,20 +253,24 @@ int oven::processEvent(const OVEN_MSG_T& msg){
 							m_timerTime[TM_cookTimer] = sm::timeSub(m_timerTime[TM_cookTimer], smTicks);
 						}
 					}
-					ovenDisplay((m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]));
+					ovenDisplay(sm::toMsUp(m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]));
 
 				}else if(msg.id==evInc){
-					evConsumed = 1U;
-					/* Action code for inner transition  */
-					/* cookTimer: increment(1s) */
-					{
-						const sm::Ticks smTicks = sm::s<1U>();
-						if(!m_timers.setTimeLeft(TM_cookTimer, sm::timeAdd(m_timers.timeLeft(TM_cookTimer), smTicks))){ /* does not run: the time it keeps */
-							m_timerTime[TM_cookTimer] = sm::timeAdd(m_timerTime[TM_cookTimer], smTicks);
+					if(sm::toSUp(m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]) < 60U){
+						evConsumed = 1U;
+						/* Action code for inner transition  */
+						/* cookTimer: increment(1s) */
+						{
+							const sm::Ticks smTicks = sm::s<1U>();
+							if(!m_timers.setTimeLeft(TM_cookTimer, sm::timeAdd(m_timers.timeLeft(TM_cookTimer), smTicks))){ /* does not run: the time it keeps */
+								m_timerTime[TM_cookTimer] = sm::timeAdd(m_timerTime[TM_cookTimer], smTicks);
+							}
 						}
-					}
-					ovenDisplay((m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]));
+						ovenDisplay(sm::toMsUp(m_timers.runs(TM_cookTimer) ? m_timers.timeLeft(TM_cookTimer) : m_timerTime[TM_cookTimer]));
 
+					}else{
+						/* Intentionally left blank */
+					} /*end of event selection */
 				}else if(msg.id==evPwr){
 					const auto pwr = msg.data.evPwr.pwr;
 					evConsumed = 1U;

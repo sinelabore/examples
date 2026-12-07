@@ -23,8 +23,8 @@
   <ssc:AdditionalIncludesStates />
   <ssc:UseTimerService>yes</ssc:UseTimerService>
   <ssc:State Name="Super" History="Flat">
-    <ssc:InnerTransition Event="evInc" ToState="Super" FromState="Super" Action="cookTimer: increment(1s)&#xA;ovenDisplay(TIME_LEFT(cookTimer));" />
-    <ssc:InnerTransition Event="evDec" ToState="Super" FromState="Super" Action="cookTimer: decrement(1s)&#xA;ovenDisplay(TIME_LEFT(cookTimer));" />
+    <ssc:InnerTransition Event="evInc" Guard="TIME_LEFT_S(cookTimer) &lt; 60U" ToState="Super" FromState="Super" Action="cookTimer: increment(1s)&#xA;ovenDisplay(TIME_LEFT_MS(cookTimer));" />
+    <ssc:InnerTransition Event="evDec" ToState="Super" FromState="Super" Action="cookTimer: decrement(1s)&#xA;ovenDisplay(TIME_LEFT_MS(cookTimer));" />
     <ssc:InnerTransition Event="evPwr" ToState="Super" FromState="Super" Action="ovenSetPwr(pwr);" />
     <ssc:State Name="Completed">
       <ssc:Transition Event="evDoorOpen" ToState="Idle" FromState="Completed" />

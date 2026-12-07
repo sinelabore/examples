@@ -1,6 +1,6 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually*/
-/* Generated on: Thu Dec 03 18:25:38 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 11:59:30 CET 2026 / 8.5.5 */
 
 
 #ifndef OVEN_H
@@ -48,7 +48,7 @@ typedef enum{
 	typedef OVEN_STATES_T OVEN_STATEVAR_T;
 	typedef uint8_t OVEN_INST_ID_T;
 	typedef uint8_t OVEN_EV_CONSUMED_FLAG_T ;
-#endif
+#endif // PROVIDE_OWN_OVEN_STATEMACHINE_TYPES
 
 /* Instance data definition of state machine */
 typedef struct {
@@ -95,7 +95,7 @@ uint8_t ovenTimeoutPending(const OVEN_INSTANCEDATA_T * const instanceVar);
 OVEN_EV_CONSUMED_FLAG_T oven(OVEN_INSTANCEDATA_T *instanceVar, const OVEN_MSG_T *userData);
 
 
-/* Prototoye of the reset machine function */
+/* Prototype of the reset machine function */
 void ovenResetMachine(OVEN_INSTANCEDATA_T * const instanceVar);
 
 /* Helper(s) to reset history */
@@ -110,11 +110,11 @@ uint8_t ovenIsInSuper(const OVEN_INSTANCEDATA_T * const instanceVar);
 
 
 /* Macros to test if the machine is in a certain state. */
-#define OVEN_IS_IN_COMPLETED(instance)((((&instance)->stateVarSuper==Completed)&&((&instance)->stateVar==Super)) ? (1U) : (0U))
-#define OVEN_IS_IN_COOKING(instance)((((&instance)->stateVarSuper==Cooking)&&((&instance)->stateVar==Super)) ? (1U) : (0U))
-#define OVEN_IS_IN_COOKINGPAUSE(instance)((((&instance)->stateVarSuper==CookingPause)&&((&instance)->stateVar==Super)) ? (1U) : (0U))
-#define OVEN_IS_IN_IDLE(instance)((((&instance)->stateVarSuper==Idle)&&((&instance)->stateVar==Super)) ? (1U) : (0U))
-#define OVEN_IS_IN_SUPER(instance)((((&instance)->stateVar==Super)) ? (1U) : (0U))
+#define OVEN_IS_IN_COMPLETED(instance) ((((instance).stateVarSuper == Completed) && ((instance).stateVar == Super)) ? (1U) : (0U))
+#define OVEN_IS_IN_COOKING(instance) ((((instance).stateVarSuper == Cooking) && ((instance).stateVar == Super)) ? (1U) : (0U))
+#define OVEN_IS_IN_COOKINGPAUSE(instance) ((((instance).stateVarSuper == CookingPause) && ((instance).stateVar == Super)) ? (1U) : (0U))
+#define OVEN_IS_IN_IDLE(instance) ((((instance).stateVarSuper == Idle) && ((instance).stateVar == Super)) ? (1U) : (0U))
+#define OVEN_IS_IN_SUPER(instance) (((instance).stateVar == Super) ? (1U) : (0U))
 
 
 /* Helper returning the innermost active state.*/
@@ -126,4 +126,4 @@ OVEN_STATES_T ovenGetInnermostActiveState(const OVEN_INSTANCEDATA_T * const inst
 uint8_t ovenGetInnermostActiveStates(const OVEN_INSTANCEDATA_T * const instanceVar, OVEN_STATES_T * const states, uint8_t max);
 
 
-#endif
+#endif // OVEN_H

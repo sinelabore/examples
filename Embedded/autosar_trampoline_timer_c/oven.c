@@ -1,6 +1,6 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually  */
-/* Generated on: Thu Dec 03 18:25:48 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 11:59:30 CET 2026 / 8.5.5 */
 
 
 #include <stdint.h>
@@ -162,22 +162,26 @@ OVEN_EV_CONSUMED_FLAG_T oven(OVEN_INSTANCEDATA_T *instanceVar, const OVEN_MSG_T 
 							instanceVar->timerTime[OVEN_TM_COOKTIMER] = tsTimeSub(instanceVar->timerTime[OVEN_TM_COOKTIMER], smTicks);
 						}
 					}
-					ovenDisplay(((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]));
+					ovenDisplay(TS_TO_MS_UP((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]));
 
 
 				}else if(userData->msg==(OVEN_EVENT_T)evInc){
-					evConsumed=1U;
-					/* Action code for inner transition  */
-					/* cookTimer: increment(1s) */
-					{
-						const TS_TICKS_T smTicks = TS_S(1U);
-						if(!tsSetTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER, tsTimeAdd(tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER), smTicks))){ /* does not run: the time it keeps */
-							instanceVar->timerTime[OVEN_TM_COOKTIMER] = tsTimeAdd(instanceVar->timerTime[OVEN_TM_COOKTIMER], smTicks);
+					if(TS_TO_S_UP((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]) < 60U){
+						evConsumed=1U;
+						/* Action code for inner transition  */
+						/* cookTimer: increment(1s) */
+						{
+							const TS_TICKS_T smTicks = TS_S(1U);
+							if(!tsSetTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER, tsTimeAdd(tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER), smTicks))){ /* does not run: the time it keeps */
+								instanceVar->timerTime[OVEN_TM_COOKTIMER] = tsTimeAdd(instanceVar->timerTime[OVEN_TM_COOKTIMER], smTicks);
+							}
 						}
-					}
-					ovenDisplay(((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]));
+						ovenDisplay(TS_TO_MS_UP((instanceVar->timer[OVEN_TM_COOKTIMER] != TS_IDLE) ? tsTimeLeft(instanceVar->timerService, instanceVar, OVEN_TM_COOKTIMER) : instanceVar->timerTime[OVEN_TM_COOKTIMER]));
 
 
+					}else{
+						/* Intentionally left blank */
+					} /*end of event selection */
 				}else if(userData->msg==(OVEN_EVENT_T)evPwr){
 					uint16_t const pwr = userData->data.evPwr.pwr;
 					evConsumed=1U;
@@ -265,23 +269,23 @@ void ovenResetHistorySuper(OVEN_INSTANCEDATA_T * const instanceVar){
 /* Helper(s) to find out if the machine is in a certain state */
 
 uint8_t ovenIsInCompleted(const OVEN_INSTANCEDATA_T * const instanceVar) {
-	return(((instanceVar->stateVarSuper== Completed)&&(instanceVar->stateVar== Super)) ? (1U) : (0U));
+	return (((instanceVar->stateVarSuper == Completed) && (instanceVar->stateVar == Super)) ? (1U) : (0U));
 }
 
 uint8_t ovenIsInCooking(const OVEN_INSTANCEDATA_T * const instanceVar) {
-	return(((instanceVar->stateVarSuper== Cooking)&&(instanceVar->stateVar== Super)) ? (1U) : (0U));
+	return (((instanceVar->stateVarSuper == Cooking) && (instanceVar->stateVar == Super)) ? (1U) : (0U));
 }
 
 uint8_t ovenIsInCookingPause(const OVEN_INSTANCEDATA_T * const instanceVar) {
-	return(((instanceVar->stateVarSuper== CookingPause)&&(instanceVar->stateVar== Super)) ? (1U) : (0U));
+	return (((instanceVar->stateVarSuper == CookingPause) && (instanceVar->stateVar == Super)) ? (1U) : (0U));
 }
 
 uint8_t ovenIsInIdle(const OVEN_INSTANCEDATA_T * const instanceVar) {
-	return(((instanceVar->stateVarSuper== Idle)&&(instanceVar->stateVar== Super)) ? (1U) : (0U));
+	return (((instanceVar->stateVarSuper == Idle) && (instanceVar->stateVar == Super)) ? (1U) : (0U));
 }
 
 uint8_t ovenIsInSuper(const OVEN_INSTANCEDATA_T * const instanceVar) {
-	return(((instanceVar->stateVar== Super)) ? (1U) : (0U));
+	return ((instanceVar->stateVar == Super) ? (1U) : (0U));
 }
 
 
@@ -289,13 +293,13 @@ uint8_t ovenIsInSuper(const OVEN_INSTANCEDATA_T * const instanceVar) {
 OVEN_STATES_T ovenGetInnermostActiveState(const OVEN_INSTANCEDATA_T * const instanceVar) {
     	OVEN_STATES_T innermost;
 
-	if(ovenIsInIdle(instanceVar)) {
+	if(ovenIsInIdle(instanceVar) == 1U) {
     		innermost = Idle;
-	} else if(ovenIsInCookingPause(instanceVar)) {
+	} else if(ovenIsInCookingPause(instanceVar) == 1U) {
     		innermost = CookingPause;
-	} else if(ovenIsInCooking(instanceVar)) {
+	} else if(ovenIsInCooking(instanceVar) == 1U) {
     		innermost = Cooking;
-	} else if(ovenIsInCompleted(instanceVar)) {
+	} else if(ovenIsInCompleted(instanceVar) == 1U) {
     		innermost = Completed;
 	} else {
     		innermost = __OVEN_LAST_STATE__;
@@ -306,19 +310,19 @@ OVEN_STATES_T ovenGetInnermostActiveState(const OVEN_INSTANCEDATA_T * const inst
 /* Helper to get the innermost active state of each active region */
 uint8_t ovenGetInnermostActiveStates(const OVEN_INSTANCEDATA_T * const instanceVar, OVEN_STATES_T * const states, uint8_t max) {
 	uint8_t n = 0U;
-	if((n < max) && (ovenIsInCompleted(instanceVar))) {
+	if((n < max) && (ovenIsInCompleted(instanceVar) == 1U)) {
 		states[n] = Completed;
 		n++;
 	}
-	if((n < max) && (ovenIsInCooking(instanceVar))) {
+	if((n < max) && (ovenIsInCooking(instanceVar) == 1U)) {
 		states[n] = Cooking;
 		n++;
 	}
-	if((n < max) && (ovenIsInCookingPause(instanceVar))) {
+	if((n < max) && (ovenIsInCookingPause(instanceVar) == 1U)) {
 		states[n] = CookingPause;
 		n++;
 	}
-	if((n < max) && (ovenIsInIdle(instanceVar))) {
+	if((n < max) && (ovenIsInIdle(instanceVar) == 1U)) {
 		states[n] = Idle;
 		n++;
 	}

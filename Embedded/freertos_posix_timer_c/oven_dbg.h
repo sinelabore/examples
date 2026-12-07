@@ -1,6 +1,6 @@
 /* (C) Your company *//* Command line options: -p ssc -l cx -o oven oven.xml   */
 /* This file is generated from oven.xml - do not edit manually */
-/* Generated on: Thu Dec 03 18:25:38 CET 2026 / 8.5.2 */
+/* Generated on: Mon Dec 07 11:59:30 CET 2026 / 8.5.5 */
 
 
 
@@ -75,4 +75,4 @@ const char* ovenGetNameByEvent(OVEN_EVENT_T evt){
 }
 
 
-#endif
+#endif // OVEN_DBG_H
