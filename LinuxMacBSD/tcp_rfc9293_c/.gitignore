@@ -1,0 +1,10 @@
+tcpdemo
+tcpdemo.dSYM/
+check/tcp_tests.xlsx
+protocol_test
+protocol_test.dSYM/
+route_test
+route_test.dSYM/
+selftest
+selftest.dSYM/
+selftest_*.o

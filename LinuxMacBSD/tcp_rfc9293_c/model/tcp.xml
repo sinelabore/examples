@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.0">
+  <!--Command line options: -E model/tcp.xml -->
+  <!--This file is generated - do not edit manually-->
+  <!--Generated on: Fri Dec 11 09:59:19 CET 2026 / 8.6-->
+  <ssc:Dimensions H="739" W="1269" BA="37" DW="749" NO="528" TV="180" OC="no" ST="348" />
+  <ssc:Attributes>
+    <ssc:Attribute DataType="TCB_T" VariableName="tcb" DefaultValue="{0}" Visibility="public" />
+  </ssc:Attributes>
+  <ssc:Operations>
+    <ssc:Operation Name="unacked" ReturnType="bool" Visibility="public" Parameters="" />
+    <ssc:Operation Name="unsent" ReturnType="bool" Visibility="public" Parameters="" />
+    <ssc:Operation Name="retriesLeft" ReturnType="bool" Visibility="public" Parameters="" />
+    <ssc:Operation Name="remoteKnown" ReturnType="bool" Visibility="public" Parameters="" />
+    <ssc:Operation Name="activeOpen" ReturnType="bool" Visibility="public" Parameters="" />
+    <ssc:Operation Name="nothingQueued" ReturnType="bool" Visibility="public" Parameters="" />
+  </ssc:Operations>
+  <ssc:Defines>
+    <ssc:Define Name="UNACKED" Value="unacked(instanceVar)" Generate="yes" Visibility="private" />
+    <ssc:Define Name="UNSENT" Value="unsent(instanceVar)" Generate="yes" Visibility="private" />
+    <ssc:Define Name="RETRIES_LEFT" Value="retriesLeft(instanceVar)" Generate="yes" Visibility="private" />
+    <ssc:Define Name="REMOTE_KNOWN" Value="remoteKnown(instanceVar)" Generate="yes" Visibility="private" />
+    <ssc:Define Name="ACTIVE_OPEN" Value="activeOpen(instanceVar)" Generate="yes" Visibility="private" />
+    <ssc:Define Name="NOTHING_QUEUED" Value="nothingQueued(instanceVar)" Generate="yes" Visibility="private" />
+  </ssc:Defines>
+  <ssc:EventPayloads>
+    <ssc:EventPayload Event="evActiveOpen">
+      <ssc:Field Name="localIp" Type="uint32_t" />
+      <ssc:Field Name="localPort" Type="uint16_t" />
+      <ssc:Field Name="remoteIp" Type="uint32_t" />
+      <ssc:Field Name="remotePort" Type="uint16_t" />
+    </ssc:EventPayload>
+    <ssc:EventPayload Event="evPassiveOpen">
+      <ssc:Field Name="localIp" Type="uint32_t" />
+      <ssc:Field Name="localPort" Type="uint16_t" />
+    </ssc:EventPayload>
+  </ssc:EventPayloads>
+  <ssc:Header>#include &lt;stdint.h&gt;
+#include "tcp_ext.h"
+#include "tcp.h"
+#include "tcb.h"
+
+/* TCB: the TCB of this machine's connection. It is part of the instance data (Attributes:
+   TCB_T tcb), and inside the generated tcp() the instance is instanceVar. The actions get
+   it as their parameter - sndSyn(TCB) - and the timers read it - after(TCB-&gt;rto ms). The
+   guards ask the queries (Operations), which get the instance: unacked(instanceVar). */
+#define TCB (&amp;instanceVar-&gt;tcb)</ssc:Header>
+  <ssc:StateHeader />
+  <ssc:AdditionalIncludesStates />
+  <ssc:UseTimerService>yes</ssc:UseTimerService>
+  <ssc:State Name="Closed">
+    <EntryCode>deleteTcb(TCB);</EntryCode>
+    <ssc:Transition Event="evPassiveOpen" ToState="Open" FromState="Closed" Action="createTcb(TCB, localIp, localPort, 0U, 0U);" FromLayoutHint="E" />
+    <ssc:Transition Event="evActiveOpen" ToState="SynSent" FromState="Closed" Action="createTcb(TCB, localIp, localPort, remoteIp, remotePort);&#xA;sndSyn(TCB);" ToLayoutHint="W" />
+  </ssc:State>
+  <ssc:State Name="Open">
+    <ssc:Transition Event="evAbort" ToState="Closed" FromState="Open" ToLayoutHint="W" />
+    <ssc:Transition Event="evRcvRst" ToState="Closed" FromState="Open" ToLayoutHint="W" />
+    <ssc:InnerTransition Event="evRcvAck" ToState="Open" FromState="Open" Guard="UNACKED" Action="rtoTimer: set(TCB-&gt;rto ms)" />
+    <ssc:InnerTransition Event="evRcvAck" ToState="Open" FromState="Open" Guard="!UNACKED" Action="rtoTimer: stop" />
+    <ssc:InitState Id="initOpen">
+      <ssc:Transition ToState="Listen" FromState="initOpen" />
+    </ssc:InitState>
+    <ssc:State Name="Listen">
+      <ssc:Transition Event="evRcvSyn" ToState="SynRcvd" FromState="Listen" Action="preparePassiveSyn(TCB);&#xA;sndSynAck(TCB);" />
+      <ssc:Transition Event="evSend" ToState="SynSent" FromState="Listen" Guard="REMOTE_KNOWN" Action="sndSyn(TCB);" />
+      <ssc:Transition Event="evClose" ToState="Closed" FromState="Listen" />
+      <ssc:InnerTransition Event="evRcvRst" ToState="Listen" FromState="Listen" />
+    </ssc:State>
+    <ssc:State Name="SynSent">
+      <ssc:Transition Event="evRcvSynAck" ToState="Established" FromState="SynSent" Action="sndAck(TCB);" />
+      <ssc:Transition Event="evRcvSyn" ToState="SynRcvd" FromState="SynSent" Action="sndSynAck(TCB);" />
+      <ssc:Transition Event="evClose" ToState="Closed" FromState="SynSent" />
+      <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetrySynSent" FromState="SynSent" />
+      <ssc:InnerTransition Event="evSend" ToState="SynSent" FromState="SynSent" />
+    </ssc:State>
+    <ssc:ChoiceState Name="RetrySynSent" Id="RetrySynSent">
+      <ssc:Transition ToState="SynSent" FromState="RetrySynSent" Guard="RETRIES_LEFT" Action="retransmit(TCB);" />
+      <ssc:Transition ToState="Closed" FromState="RetrySynSent" Guard="else" Action="retransmissionLimit(TCB);" />
+    </ssc:ChoiceState>
+    <ssc:State Name="Connected">
+      <ssc:Transition Event="evAbort" ToState="Closed" FromState="Connected" Action="sndRst(TCB);" FromLayoutHint="E" />
+      <ssc:InitState Id="initConnected">
+        <ssc:Transition ToState="SynRcvd" FromState="initConnected" />
+      </ssc:InitState>
+      <ssc:State Name="SynRcvd">
+        <ssc:Transition Event="evRcvAckOfSyn" ToState="Established" FromState="SynRcvd" />
+        <ssc:Transition Event="evClose" ToState="FinWait1" FromState="SynRcvd" Guard="NOTHING_QUEUED" Action="sndFin(TCB);" />
+        <ssc:Transition Event="evRcvRst" ToState="Listen" FromState="SynRcvd" Guard="!ACTIVE_OPEN" />
+        <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetrySynRcvd" FromState="SynRcvd" />
+        <ssc:InnerTransition Event="evSend" ToState="SynRcvd" FromState="SynRcvd" />
+      </ssc:State>
+      <ssc:ChoiceState Name="RetrySynRcvd" Id="RetrySynRcvd">
+        <ssc:Transition ToState="SynRcvd" FromState="RetrySynRcvd" Guard="RETRIES_LEFT" Action="retransmit(TCB);" />
+        <ssc:Transition ToState="Closed" FromState="RetrySynRcvd" Guard="else" Action="retransmissionLimit(TCB);" />
+      </ssc:ChoiceState>
+      <ssc:State Name="Established">
+        <EntryCode>sndData(TCB);</EntryCode>
+        <ssc:Transition Event="evSend" ToState="Established" FromState="Established" Guard="!UNACKED" FromLayoutHint="S" ToLayoutHint="S" />
+        <ssc:InnerTransition Event="evSend" ToState="Established" FromState="Established" Guard="UNACKED" Action="sndData(TCB);" />
+        <ssc:Transition Event="evSendReady" ToState="Established" FromState="Established" Guard="!UNACKED" FromLayoutHint="S" ToLayoutHint="S" />
+        <ssc:InnerTransition Event="evSendReady" ToState="Established" FromState="Established" Guard="UNACKED" Action="sndData(TCB);" />
+        <ssc:InnerTransition Event="evRcvData" ToState="Established" FromState="Established" Action="deliverData(TCB);&#xA;sndAck(TCB);" />
+        <ssc:Transition Event="evClose" ToState="FinWait1" FromState="Established" Guard="!UNSENT" Action="sndFin(TCB);" />
+        <ssc:InnerTransition Event="evClose" ToState="Established" FromState="Established" Guard="UNSENT" Action="deferClose(TCB);" />
+        <ssc:Transition Event="evRcvFin" ToState="CloseWait" FromState="Established" Action="sndAck(TCB);" />
+        <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetryEstablished" FromState="Established" FromLayoutHint="E" />
+      </ssc:State>
+      <ssc:ChoiceState Name="RetryEstablished" Id="RetryEstablished">
+        <ssc:Transition ToState="Established" FromState="RetryEstablished" Guard="UNACKED &amp;&amp; RETRIES_LEFT" Action="retransmit(TCB);" />
+        <ssc:Transition ToState="Established" FromState="RetryEstablished" Guard="!UNACKED" />
+        <ssc:Transition ToState="Closed" FromState="RetryEstablished" Guard="else" Action="retransmissionLimit(TCB);" />
+      </ssc:ChoiceState>
+      <ssc:State Name="FinWait1">
+        <ssc:InnerTransition Event="evRcvData" ToState="FinWait1" FromState="FinWait1" Action="deliverData(TCB);&#xA;sndAck(TCB);" />
+        <ssc:Transition Event="evRcvAckOfFin" ToState="FinWait2" FromState="FinWait1" />
+        <ssc:Transition Event="evRcvFin" ToState="Closing" FromState="FinWait1" Action="sndAck(TCB);" />
+        <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetryFinWait1" FromState="FinWait1" />
+      </ssc:State>
+      <ssc:ChoiceState Name="RetryFinWait1" Id="RetryFinWait1">
+        <ssc:Transition ToState="FinWait1" FromState="RetryFinWait1" Guard="RETRIES_LEFT" Action="retransmit(TCB);" />
+        <ssc:Transition ToState="Closed" FromState="RetryFinWait1" Guard="else" Action="retransmissionLimit(TCB);" />
+      </ssc:ChoiceState>
+      <ssc:State Name="FinWait2">
+        <ssc:InnerTransition Event="evRcvData" ToState="FinWait2" FromState="FinWait2" Action="deliverData(TCB);&#xA;sndAck(TCB);" />
+        <ssc:Transition Event="evRcvFin" ToState="TimeWait" FromState="FinWait2" Action="sndAck(TCB);" />
+      </ssc:State>
+      <ssc:State Name="CloseWait">
+        <ssc:Transition Event="evSend" ToState="CloseWait" FromState="CloseWait" Guard="!UNACKED" Action="sndData(TCB);" FromLayoutHint="W" ToLayoutHint="W" />
+        <ssc:InnerTransition Event="evSend" ToState="CloseWait" FromState="CloseWait" Guard="UNACKED" Action="sndData(TCB);" />
+        <ssc:Transition Event="evSendReady" ToState="CloseWait" FromState="CloseWait" Guard="!UNACKED" Action="sndData(TCB);" FromLayoutHint="W" ToLayoutHint="W" />
+        <ssc:InnerTransition Event="evSendReady" ToState="CloseWait" FromState="CloseWait" Guard="UNACKED" Action="sndData(TCB);" />
+        <ssc:Transition Event="evClose" ToState="LastAck" FromState="CloseWait" Guard="!UNSENT" Action="sndFin(TCB);" />
+        <ssc:InnerTransition Event="evClose" ToState="CloseWait" FromState="CloseWait" Guard="UNSENT" Action="deferClose(TCB);" />
+        <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetryCloseWait" FromState="CloseWait" FromLayoutHint="S" />
+      </ssc:State>
+      <ssc:ChoiceState Name="RetryCloseWait" Id="RetryCloseWait">
+        <ssc:Transition ToState="CloseWait" FromState="RetryCloseWait" Guard="UNACKED &amp;&amp; RETRIES_LEFT" Action="retransmit(TCB);" />
+        <ssc:Transition ToState="CloseWait" FromState="RetryCloseWait" Guard="!UNACKED" />
+        <ssc:Transition ToState="Closed" FromState="RetryCloseWait" Guard="else" Action="retransmissionLimit(TCB);" />
+      </ssc:ChoiceState>
+    </ssc:State>
+    <ssc:State Name="Closing">
+      <ssc:Transition Event="evRcvAckOfFin" ToState="TimeWait" FromState="Closing" />
+      <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetryClosing" FromState="Closing" />
+    </ssc:State>
+    <ssc:ChoiceState Name="RetryClosing" Id="RetryClosing">
+      <ssc:Transition ToState="Closing" FromState="RetryClosing" Guard="RETRIES_LEFT" Action="retransmit(TCB);" />
+      <ssc:Transition ToState="Closed" FromState="RetryClosing" Guard="else" Action="retransmissionLimit(TCB);" />
+    </ssc:ChoiceState>
+    <ssc:State Name="LastAck">
+      <ssc:Transition Event="evRcvAckOfFin" ToState="Closed" FromState="LastAck" />
+      <ssc:Transition Event="rtoTimer: after(TCB-&gt;rto ms)" ToState="RetryLastAck" FromState="LastAck" />
+    </ssc:State>
+    <ssc:ChoiceState Name="RetryLastAck" Id="RetryLastAck">
+      <ssc:Transition ToState="LastAck" FromState="RetryLastAck" Guard="RETRIES_LEFT" Action="retransmit(TCB);" />
+      <ssc:Transition ToState="Closed" FromState="RetryLastAck" Guard="else" Action="retransmissionLimit(TCB);" />
+    </ssc:ChoiceState>
+    <ssc:State Name="TimeWait">
+      <ssc:Transition Event="evRcvFin" ToState="TimeWait" FromState="TimeWait" Action="sndAck(TCB);" />
+      <ssc:Transition Event="after(240s)" ToState="Closed" FromState="TimeWait" />
+    </ssc:State>
+  </ssc:State>
+  <ssc:InitState Id="init">
+    <ssc:Transition ToState="Closed" FromState="init" />
+  </ssc:InitState>
+</ssc:StateChart>

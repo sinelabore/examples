@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="674" viewBox="0 0 960 674" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a6e3d"/>
+    </marker>
+    <marker id="start" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#8a6e3d"/>
+    </marker>
+    <marker id="endIn" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f6f8f"/>
+    </marker>
+  </defs>
+
+  <!-- one computer: user space above, kernel below -->
+  <rect x="0" y="0" width="960" height="674" fill="#ffffff"/>
+  <rect x="10" y="544" width="940" height="120" fill="#f3f3f3"/>
+  <rect x="10" y="10" width="940" height="654" fill="none" stroke="#999999" stroke-width="1.5"/>
+  <line x1="10" y1="544" x2="950" y2="544" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="24" y="34" font-size="15" font-weight="bold" fill="#333333">One computer: macOS or Linux</text>
+  <text x="24" y="58" font-size="13" font-style="italic" fill="#777777">user space</text>
+  <text x="24" y="566" font-size="13" font-style="italic" fill="#777777">kernel</text>
+
+  <!-- tcpdemo -->
+  <rect x="40" y="70" width="520" height="454" rx="6" fill="#fff9e8" stroke="#8a6e3d" stroke-width="1.5"/>
+  <text x="56" y="94" font-size="14" fill="#333333"><tspan font-weight="bold">tcpdemo</tspan> - the TCP of the state machine, 10.200.0.2</text>
+
+  <g font-size="12" fill="#333333">
+    <rect x="70" y="110" width="310" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="82" y="130" font-size="13" font-weight="bold">app.c</text>
+    <text x="82" y="148">the application: calls connPoll() in a loop</text>
+
+    <rect x="400" y="110" width="130" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="412" y="130" font-size="13" font-weight="bold">timer_service</text>
+    <text x="412" y="148">after(): RTO, 2 MSL</text>
+
+    <rect x="70" y="190" width="460" height="62" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="82" y="210" font-size="13" font-weight="bold">connection.c</text>
+    <text x="82" y="228">turns user calls, arriving segments and timeouts into events</text>
+    <text x="82" y="244">connPoll(): waits up to 10 ms for a packet, then checks the timers</text>
+
+    <rect x="115" y="284" width="195" height="62" rx="6" fill="#f7e5b7" stroke="#8a6e3d" stroke-width="2"/>
+    <text x="127" y="304" font-size="13" font-weight="bold">tcp.c - the state machine</text>
+    <text x="127" y="322">generated from</text>
+    <text x="127" y="338">model/tcp.xml</text>
+
+    <rect x="355" y="284" width="175" height="62" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="367" y="304" font-size="13" font-weight="bold">tcb.c</text>
+    <text x="367" y="322">the TCB and the actions:</text>
+    <text x="367" y="338">sndSyn(), sndAck(), ...</text>
+
+    <rect x="70" y="378" width="460" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="82" y="398" font-size="13" font-weight="bold">segment.c</text>
+    <text x="82" y="416">TCP segments in IPv4 packets</text>
+
+    <rect x="70" y="458" width="460" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="82" y="478" font-size="13" font-weight="bold">tun_macos.c, tun_linux.c</text>
+    <text x="82" y="496">read and write the virtual interface</text>
+  </g>
+
+  <!-- calls and the way out: brown -->
+  <g stroke="#8a6e3d" stroke-width="1.5" fill="none">
+    <line x1="110" y1="158" x2="110" y2="190" marker-end="url(#end)"/>
+    <line x1="480" y1="158" x2="480" y2="190" marker-end="url(#end)"/>
+    <line x1="225" y1="252" x2="225" y2="284" marker-end="url(#end)"/>
+    <line x1="310" y1="315" x2="355" y2="315" marker-end="url(#end)"/>
+    <line x1="445" y1="346" x2="445" y2="378" marker-end="url(#end)"/>
+    <line x1="445" y1="426" x2="445" y2="458" marker-end="url(#end)"/>
+    <line x1="445" y1="506" x2="445" y2="574" marker-end="url(#end)"/>
+  </g>
+  <g font-size="11" fill="#6b5530">
+    <text x="118" y="178">OPEN SEND CLOSE ABORT, connPoll()</text>
+    <text x="488" y="178">timeouts</text>
+    <text x="233" y="272">events: tcp(&amp;machine, &amp;msg)</text>
+    <text x="332" y="308" text-anchor="middle">actions</text>
+    <text x="453" y="366">segments to send</text>
+    <text x="453" y="446">IP packets</text>
+    <text x="453" y="562">write()</text>
+  </g>
+
+  <!-- the way in: blue, from the interface up to the application -->
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">
+    <line x1="95" y1="574" x2="95" y2="506" marker-end="url(#endIn)"/>
+    <line x1="95" y1="458" x2="95" y2="426" marker-end="url(#endIn)"/>
+    <line x1="95" y1="378" x2="95" y2="252" marker-end="url(#endIn)"/>
+    <line x1="375" y1="190" x2="375" y2="158" marker-end="url(#endIn)"/>
+  </g>
+  <g font-size="11" fill="#2f6f8f">
+    <text x="103" y="562">select(), read(): a packet</text>
+    <text x="103" y="446">an IP packet</text>
+    <text x="86" y="315" text-anchor="middle" transform="rotate(-90 86 315)">arriving segments</text>
+    <text x="383" y="178">received data</text>
+  </g>
+
+  <!-- the other end -->
+  <g font-size="12" fill="#333333">
+    <rect x="650" y="110" width="280" height="78" rx="6" fill="#ffffff" stroke="#555555"/>
+    <text x="662" y="130" font-size="13" font-weight="bold">the host's application</text>
+    <text x="662" y="150">self-test: a thread of selftest (host.c)</text>
+    <text x="662" y="170">server, client: nc in a second terminal</text>
+  </g>
+
+  <!-- kernel -->
+  <g font-size="12" fill="#333333">
+    <rect x="70" y="574" width="460" height="56" rx="6" fill="#ffffff" stroke="#555555"/>
+    <text x="82" y="596" font-size="13" font-weight="bold">utun (macOS), tun (Linux)</text>
+    <text x="82" y="615">the virtual interface, made by tcpdemo</text>
+
+    <rect x="650" y="574" width="280" height="56" rx="6" fill="#ffffff" stroke="#555555"/>
+    <text x="662" y="596" font-size="13" font-weight="bold">the host's own TCP/IP</text>
+    <text x="662" y="615">10.200.0.1</text>
+  </g>
+
+  <g stroke="#8a6e3d" stroke-width="1.5" fill="none">
+    <line x1="530" y1="602" x2="650" y2="602" marker-start="url(#start)" marker-end="url(#end)"/>
+    <line x1="790" y1="188" x2="790" y2="574" marker-start="url(#start)" marker-end="url(#end)"/>
+  </g>
+  <g font-size="11" fill="#6b5530">
+    <text x="590" y="594" text-anchor="middle">IP packets</text>
+    <text x="590" y="618" text-anchor="middle">point-to-point link</text>
+    <text x="798" y="380">ordinary sockets</text>
+  </g>
+</svg>

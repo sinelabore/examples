@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1791.6" height="1750.0" viewBox="-8.0 -8.0 1791.6 1750.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="895.3" y="74.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fffbef" stroke="#000" stroke-width="1.5"/>
+  <path d="M896.3,99.0 L896.3,86.0 Q896.3,75.0 907.3,75.0 L1075.3,75.0 Q1086.3,75.0 1086.3,86.0 L1086.3,99.0 Z" fill="#faedce"/>
+  <text x="991.3" y="92.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Closed</text>
+  <line x1="896.3" y1="99.0" x2="1086.3" y2="99.0" stroke="#000" stroke-width="1"/>
+  <text x="903.3" y="112.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: deleteTcb(TCB);</text>
+  <rect x="895.3" y="74.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="16.0" y="242.0" width="1730.6" height="1476.0" rx="10.0" ry="10.0" fill="#fffbef" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,267.0 L17.0,252.0 Q17.0,243.0 26.0,243.0 L1736.6,243.0 Q1745.6,243.0 1745.6,252.0 L1745.6,267.0 Z" fill="#faedce"/>
+  <text x="881.3" y="260.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Open</text>
+  <line x1="17.0" y1="267.0" x2="1745.6" y2="267.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="280.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evRcvAck[UNACKED] / rtoTimer: set(TCB-&gt;rto ms)</text>
+  <text x="24.0" y="296.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evRcvAck[!UNACKED] / rtoTimer: stop</text>
+  <line x1="17.0" y1="303.0" x2="1745.6" y2="303.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="242.0" width="1730.6" height="1476.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="1281.4" cy="342.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="1209.4" y="391.0" width="144.0" height="60.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M1210.4,416.0 L1210.4,403.0 Q1210.4,392.0 1221.4,392.0 L1341.4,392.0 Q1352.4,392.0 1352.4,403.0 L1352.4,416.0 Z" fill="#f8e9c3"/>
+  <text x="1281.4" y="409.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Listen</text>
+  <line x1="1210.4" y1="416.0" x2="1352.4" y2="416.0" stroke="#000" stroke-width="1"/>
+  <text x="1217.4" y="429.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evRcvRst</text>
+  <rect x="1209.4" y="391.0" width="144.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="1196.1" y="573.0" width="128.0" height="60.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M1197.1,598.0 L1197.1,585.0 Q1197.1,574.0 1208.1,574.0 L1312.1,574.0 Q1323.1,574.0 1323.1,585.0 L1323.1,598.0 Z" fill="#f8e9c3"/>
+  <text x="1260.1" y="591.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">SynSent</text>
+  <line x1="1197.1" y1="598.0" x2="1323.1" y2="598.0" stroke="#000" stroke-width="1"/>
+  <text x="1204.1" y="611.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evSend</text>
+  <rect x="1196.1" y="573.0" width="128.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="38.0" y="765.0" width="1686.6" height="931.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M39.0,790.0 L39.0,775.0 Q39.0,766.0 48.0,766.0 L1714.6,766.0 Q1723.6,766.0 1723.6,775.0 L1723.6,790.0 Z" fill="#f8e9c3"/>
+  <text x="881.3" y="783.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Connected</text>
+  <line x1="39.0" y1="790.0" x2="1723.6" y2="790.0" stroke="#000" stroke-width="1"/>
+  <rect x="38.0" y="765.0" width="1686.6" height="931.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="351.0" cy="827.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="287.0" y="876.0" width="128.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M288.0,901.0 L288.0,888.0 Q288.0,877.0 299.0,877.0 L403.0,877.0 Q414.0,877.0 414.0,888.0 L414.0,901.0 Z" fill="#f7e5b7"/>
+  <text x="351.0" y="894.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">SynRcvd</text>
+  <line x1="288.0" y1="901.0" x2="414.0" y2="901.0" stroke="#000" stroke-width="1"/>
+  <text x="295.0" y="914.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evSend</text>
+  <rect x="287.0" y="876.0" width="128.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="610.5" y="1046.0" width="384.0" height="140.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M611.5,1071.0 L611.5,1058.0 Q611.5,1047.0 622.5,1047.0 L982.5,1047.0 Q993.5,1047.0 993.5,1058.0 L993.5,1071.0 Z" fill="#f7e5b7"/>
+  <text x="802.5" y="1064.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Established</text>
+  <line x1="611.5" y1="1071.0" x2="993.5" y2="1071.0" stroke="#000" stroke-width="1"/>
+  <text x="618.5" y="1084.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: sndData(TCB);</text>
+  <text x="618.5" y="1100.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evSend[UNACKED] / sndData(TCB);</text>
+  <text x="618.5" y="1116.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evSendReady[UNACKED] / sndData(TCB);</text>
+  <text x="618.5" y="1132.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evRcvData / deliverData(TCB);</text>
+  <text x="656.0" y="1148.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sndAck(TCB);</text>
+  <text x="618.5" y="1164.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evClose[UNSENT] / deferClose(TCB);</text>
+  <rect x="610.5" y="1046.0" width="384.0" height="140.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="244.6" y="1405.6" width="288.0" height="76.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M245.6,1430.6 L245.6,1417.6 Q245.6,1406.6 256.6,1406.6 L520.6,1406.6 Q531.6,1406.6 531.6,1417.6 L531.6,1430.6 Z" fill="#f7e5b7"/>
+  <text x="388.6" y="1424.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">FinWait1</text>
+  <line x1="245.6" y1="1430.6" x2="531.6" y2="1430.6" stroke="#000" stroke-width="1"/>
+  <text x="252.6" y="1443.6" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evRcvData / deliverData(TCB);</text>
+  <text x="290.2" y="1459.6" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sndAck(TCB);</text>
+  <rect x="244.6" y="1405.6" width="288.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="587.3" y="1598.0" width="288.0" height="76.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M588.3,1623.0 L588.3,1610.0 Q588.3,1599.0 599.3,1599.0 L863.3,1599.0 Q874.3,1599.0 874.3,1610.0 L874.3,1623.0 Z" fill="#f7e5b7"/>
+  <text x="731.3" y="1616.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">FinWait2</text>
+  <line x1="588.3" y1="1623.0" x2="874.3" y2="1623.0" stroke="#000" stroke-width="1"/>
+  <text x="595.3" y="1636.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evRcvData / deliverData(TCB);</text>
+  <text x="632.9" y="1652.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sndAck(TCB);</text>
+  <rect x="587.3" y="1598.0" width="288.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="843.6" y="1396.0" width="384.0" height="92.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M844.6,1421.0 L844.6,1408.0 Q844.6,1397.0 855.6,1397.0 L1215.6,1397.0 Q1226.6,1397.0 1226.6,1408.0 L1226.6,1421.0 Z" fill="#f7e5b7"/>
+  <text x="1035.6" y="1414.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">CloseWait</text>
+  <line x1="844.6" y1="1421.0" x2="1226.6" y2="1421.0" stroke="#000" stroke-width="1"/>
+  <text x="851.6" y="1434.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evSend[UNACKED] / sndData(TCB);</text>
+  <text x="851.6" y="1450.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evSendReady[UNACKED] / sndData(TCB);</text>
+  <text x="851.6" y="1466.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">inner: evClose[UNSENT] / deferClose(TCB);</text>
+  <rect x="843.6" y="1396.0" width="384.0" height="92.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="360.8,1046.0 369.8,1055.0 360.8,1064.0 351.8,1055.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <polygon points="1614.1,1396.0 1623.1,1405.0 1614.1,1414.0 1605.1,1405.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <polygon points="385.6,1598.0 394.6,1607.0 385.6,1616.0 376.6,1607.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <polygon points="1476.6,1598.0 1485.6,1607.0 1476.6,1616.0 1467.6,1607.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="882.5" y="333.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M883.5,358.0 L883.5,345.0 Q883.5,334.0 894.5,334.0 L950.5,334.0 Q961.5,334.0 961.5,345.0 L961.5,358.0 Z" fill="#f8e9c3"/>
+  <text x="922.5" y="351.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Closing</text>
+  <rect x="882.5" y="333.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="155.9" y="333.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M156.9,358.0 L156.9,345.0 Q156.9,334.0 167.9,334.0 L223.9,334.0 Q234.9,334.0 234.9,345.0 L234.9,358.0 Z" fill="#f8e9c3"/>
+  <text x="195.9" y="351.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">LastAck</text>
+  <rect x="155.9" y="333.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="894.5" y="479.0" width="96.0" height="36.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M895.5,504.0 L895.5,491.0 Q895.5,480.0 906.5,480.0 L978.5,480.0 Q989.5,480.0 989.5,491.0 L989.5,504.0 Z" fill="#f8e9c3"/>
+  <text x="942.5" y="497.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">TimeWait</text>
+  <rect x="894.5" y="479.0" width="96.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="1158.1,727.0 1167.1,736.0 1158.1,745.0 1149.1,736.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <polygon points="596.8,479.0 605.8,488.0 596.8,497.0 587.8,488.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <polygon points="185.6,477.0 194.6,486.0 185.6,495.0 176.6,486.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <circle cx="991.3" cy="25.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <path d="M1087.3,104.0 L1314.0,104.0 L1314.0,242.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1087.3,117.2 L1181.1,117.2 L1181.1,603.0 L1195.4,603.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M881.3,242.0 L881.3,114.0 L895.3,114.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M448.7,242.0 L448.7,94.0 L895.3,94.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1313.1,391.0 L1313.1,358.0 L1338.1,358.0 L1338.1,90.8 L1087.3,90.8" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1195.4,616.2 L1033.6,616.2 L1033.6,134.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1149.1,736.0 L1004.5,736.0 L1004.5,148.0 L991.3,148.0 L991.3,134.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1724.6,1230.5 L1760.6,1230.5 L1760.6,60.0 L1033.6,60.0 L1033.6,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M369.8,1055.0 L383.8,1055.0 L383.8,943.0 L429.0,943.0 L429.0,365.0 L868.5,365.0 L868.5,104.0 L895.3,104.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1623.1,1405.0 L1637.1,1405.0 L1637.1,372.0 L1304.4,372.0 L1304.4,117.2 L1087.3,117.2" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M376.6,1607.0 L162.6,1607.0 L162.6,509.0 L408.6,509.0 L408.6,60.0 L949.1,60.0 L949.1,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1485.6,1607.0 L1775.6,1607.0 L1775.6,48.0 L1033.6,48.0 L1033.6,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M587.8,488.0 L573.3,488.0 L573.3,377.0 L868.5,377.0 L868.5,365.0 L880.5,365.0 L880.5,319.0 L889.3,319.0 L889.3,148.0 L949.1,148.0 L949.1,134.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M235.9,351.0 L383.8,351.0 L383.8,48.0 L949.1,48.0 L949.1,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M176.6,486.0 L141.9,486.0 L141.9,2.0 L949.1,2.0 L949.1,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M963.6,479.0 L963.6,377.0 L990.5,377.0 L990.5,134.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M991.3,34.0 L991.3,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1281.4,351.0 L1281.4,391.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1313.1,451.0 L1313.1,559.0 L1338.1,559.0 L1338.1,906.0 L415.0,906.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1281.4,451.0 L1281.4,573.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1288.3,633.0 L1288.3,950.0 L718.0,950.0 L718.0,1046.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1231.9,633.0 L1231.9,892.8 L415.0,892.8" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1260.1,633.0 L1260.1,701.0 L1161.1,701.0 L1161.1,727.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1155.1,727.0 L1155.1,547.0 L1238.8,547.0 L1238.8,573.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M415.0,919.2 L1367.4,919.2 L1367.4,421.0 L1353.4,421.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M388.6,1405.6 L388.6,1025.0 L619.8,1025.0 L619.8,463.0 L922.5,463.0 L922.5,369.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M794.7,1598.0 L794.7,1495.6 L596.5,1495.6 L596.5,1039.0 L668.0,1039.0 L668.0,529.0 L942.5,529.0 L942.5,515.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M951.2,1488.0 L951.2,1710.0 L155.9,1710.0 L155.9,383.0 L178.3,383.0 L178.3,369.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M942.5,369.0 L942.5,479.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M922.5,369.0 L922.5,397.0 L599.8,397.0 L599.8,479.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M593.8,479.0 L593.8,453.0 L584.8,453.0 L584.8,383.0 L902.5,383.0 L902.5,369.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M209.3,369.0 L209.3,383.0 L197.6,383.0 L197.6,451.0 L188.6,451.0 L188.6,477.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M182.6,477.0 L182.6,369.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M894.5,491.0 L880.5,491.0 L880.5,503.0 L894.5,503.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M351.0,836.0 L351.0,876.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M389.4,936.0 L389.4,957.0 L706.5,957.0 L706.5,1046.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M312.6,936.0 L312.6,950.0 L189.2,950.0 L189.2,1340.0 L340.6,1340.0 L340.6,1405.6" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M363.8,936.0 L363.8,1046.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M357.8,1046.0 L357.8,1018.0 L348.8,1018.0 L348.8,950.0 L338.2,950.0 L338.2,936.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M720.2,1186.0 L720.2,1200.0 L775.1,1200.0 L775.1,1186.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M665.4,1186.0 L665.4,1214.0 L829.9,1214.0 L829.9,1186.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M884.8,1186.0 L884.8,1258.0 L436.6,1258.0 L436.6,1405.6" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M939.6,1186.0 L939.6,1396.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M994.5,1116.0 L1603.6,1116.0 L1603.6,1340.0 L1614.1,1340.0 L1614.1,1396.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1609.6,1396.0 L1609.6,1354.0 L1368.0,1354.0 L1368.0,1032.0 L898.5,1032.0 L898.5,1046.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1618.6,1396.0 L1618.6,1018.0 L802.5,1018.0 L802.5,1046.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M460.6,1481.6 L460.6,1502.0 L731.3,1502.0 L731.3,1598.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M388.6,1481.6 L388.6,1598.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M382.6,1598.0 L382.6,1570.0 L373.6,1570.0 L373.6,1502.0 L316.6,1502.0 L316.6,1481.6" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M843.6,1432.8 L829.6,1432.8 L829.6,1451.2 L843.6,1451.2" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M843.6,1414.4 L694.1,1414.4 L694.1,1469.6 L843.6,1469.6" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1035.6,1488.0 L1035.6,1584.0 L1472.1,1584.0 L1472.1,1598.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1476.6,1598.0 L1476.6,1570.0 L1466.1,1570.0 L1466.1,1382.0 L1131.6,1382.0 L1131.6,1396.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1481.1,1598.0 L1481.1,1368.0 L1035.6,1368.0 L1035.6,1396.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="1318.9" y="169.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evPassiveOpen</text>
+  <text x="1318.9" y="183.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ createTcb(TCB, localIp, localPort, 0U, 0U);</text>
+  <line x1="1318.9" y1="171.8" x2="1314.0" y2="171.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1314.0" cy="171.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1186.0" y="296.2" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evActiveOpen</text>
+  <text x="1186.0" y="310.2" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ createTcb(TCB, localIp, localPort, remoteIp, remotePort);</text>
+  <text x="1186.0" y="324.2" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sndSyn(TCB);</text>
+  <line x1="1186.0" y1="306.0" x2="1181.1" y2="306.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1181.1" cy="306.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="886.2" y="181.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evAbort</text>
+  <line x1="886.2" y1="176.8" x2="881.3" y2="176.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="881.3" cy="176.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="672.0" y="89.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvRst</text>
+  <text x="1343.0" y="227.4" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evClose</text>
+  <line x1="1343.0" y1="223.2" x2="1338.1" y2="223.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1338.1" cy="223.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="1038.5" y="378.1" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evClose</text>
+  <line x1="1038.5" y1="373.9" x2="1033.6" y2="373.9" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1033.6" cy="373.9" r="2.8" fill="#000" stroke="none"/>
+  <text x="999.6" y="614.4" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="999.6" y="628.4" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <line x1="999.6" y1="617.2" x2="1004.5" y2="617.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1004.5" cy="617.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="1397.1" y="76.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evAbort</text>
+  <text x="1397.1" y="90.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndRst(TCB);</text>
+  <line x1="1397.1" y1="64.9" x2="1397.1" y2="60.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1397.1" cy="60.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="424.1" y="650.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="424.1" y="664.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <line x1="424.1" y1="652.8" x2="429.0" y2="652.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="429.0" cy="652.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1632.2" y="884.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1632.2" y="898.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <line x1="1632.2" y1="887.3" x2="1637.1" y2="887.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1637.1" cy="887.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="413.5" y="280.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="413.5" y="294.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <line x1="413.5" y1="283.3" x2="408.6" y2="283.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="408.6" cy="283.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="1404.6" y="29.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1404.6" y="43.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <text x="768.1" y="330.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="768.1" y="344.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <line x1="865.7" y1="322.8" x2="880.5" y2="322.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="880.5" cy="322.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="666.4" y="43.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvAckOfFin</text>
+  <text x="416.4" y="18.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="416.4" y="32.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ retransmissionLimit(TCB);</text>
+  <line x1="416.4" y1="6.9" x2="416.4" y2="2.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="416.4" cy="2.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="985.6" y="297.4" text-anchor="end" font-family="Arial, sans-serif" font-size="14">after(240s)</text>
+  <line x1="985.6" y1="293.2" x2="990.5" y2="293.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="990.5" cy="293.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="1343.0" y="721.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evRcvSyn</text>
+  <text x="1343.0" y="735.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ preparePassiveSyn(TCB);</text>
+  <text x="1343.0" y="749.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sndSynAck(TCB);</text>
+  <line x1="1343.0" y1="731.3" x2="1338.1" y2="731.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1338.1" cy="731.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="1276.5" y="501.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evSend</text>
+  <text x="1276.5" y="515.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[REMOTE_KNOWN]</text>
+  <text x="1276.5" y="529.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ sndSyn(TCB);</text>
+  <line x1="1276.5" y1="510.8" x2="1281.4" y2="510.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1281.4" cy="510.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1003.1" y="966.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvSynAck</text>
+  <text x="1003.1" y="980.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndAck(TCB);</text>
+  <line x1="1003.1" y1="954.9" x2="1003.1" y2="950.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1003.1" cy="950.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="823.5" y="873.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvSyn</text>
+  <text x="823.5" y="887.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndSynAck(TCB);</text>
+  <text x="1156.2" y="717.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <line x1="1156.2" y1="712.8" x2="1161.1" y2="712.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1161.1" cy="712.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1150.2" y="633.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[RETRIES_LEFT]</text>
+  <text x="1150.2" y="647.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="1150.2" y1="635.8" x2="1155.1" y2="635.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1155.1" cy="635.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1372.3" y="666.1" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evRcvRst</text>
+  <text x="1372.3" y="680.1" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[!ACTIVE_OPEN]</text>
+  <line x1="1372.3" y1="668.9" x2="1367.4" y2="668.9" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1367.4" cy="668.9" r="2.8" fill="#000" stroke="none"/>
+  <text x="614.9" y="740.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evRcvFin</text>
+  <text x="614.9" y="754.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ sndAck(TCB);</text>
+  <line x1="614.9" y1="742.8" x2="619.8" y2="742.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="619.8" cy="742.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="805.2" y="510.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvFin</text>
+  <text x="805.2" y="524.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndAck(TCB);</text>
+  <text x="151.0" y="1035.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evClose</text>
+  <text x="151.0" y="1049.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[!UNSENT]</text>
+  <text x="151.0" y="1063.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ sndFin(TCB);</text>
+  <line x1="151.0" y1="1045.3" x2="155.9" y2="1045.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="155.9" cy="1045.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="937.6" y="427.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evRcvAckOfFin</text>
+  <line x1="937.6" y1="422.8" x2="942.5" y2="422.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="942.5" cy="422.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="604.7" y="441.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <line x1="604.7" y1="436.8" x2="599.8" y2="436.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="599.8" cy="436.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="579.9" y="414.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[RETRIES_LEFT]</text>
+  <text x="579.9" y="428.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="579.9" y1="416.8" x2="584.8" y2="416.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="584.8" cy="416.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="193.5" y="467.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <line x1="197.6" y1="455.8" x2="197.6" y2="451.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="197.6" cy="451.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="187.5" y="419.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[RETRIES_LEFT]</text>
+  <text x="187.5" y="433.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="187.5" y1="421.8" x2="182.6" y2="421.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="182.6" cy="421.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="887.5" y="547.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvFin</text>
+  <text x="887.5" y="561.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndAck(TCB);</text>
+  <line x1="884.0" y1="535.9" x2="884.0" y2="503.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="884.0" cy="503.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="548.0" y="952.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvAckOfSyn</text>
+  <text x="194.1" y="1134.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evClose</text>
+  <text x="194.1" y="1148.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[NOTHING_QUEUED]</text>
+  <text x="194.1" y="1162.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ sndFin(TCB);</text>
+  <line x1="194.1" y1="1143.8" x2="189.2" y2="1143.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="189.2" cy="1143.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="368.7" y="994.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <line x1="368.7" y1="989.8" x2="363.8" y2="989.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="363.8" cy="989.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="343.9" y="980.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[RETRIES_LEFT]</text>
+  <text x="343.9" y="994.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="343.9" y1="982.8" x2="348.8" y2="982.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="348.8" cy="982.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="715.3" y="1203.2" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evSend</text>
+  <text x="715.3" y="1217.2" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[!UNACKED]</text>
+  <line x1="715.3" y1="1200.0" x2="720.2" y2="1200.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="720.2" cy="1200.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="774.0" y="1230.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evSendReady</text>
+  <text x="774.0" y="1244.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[!UNACKED]</text>
+  <line x1="774.0" y1="1218.9" x2="774.0" y2="1214.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="774.0" cy="1214.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="660.7" y="1274.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evClose</text>
+  <text x="660.7" y="1288.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[!UNSENT]</text>
+  <text x="660.7" y="1302.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndFin(TCB);</text>
+  <line x1="660.7" y1="1262.9" x2="660.7" y2="1258.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="660.7" cy="1258.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="944.5" y="1287.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evRcvFin</text>
+  <text x="944.5" y="1301.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ sndAck(TCB);</text>
+  <line x1="944.5" y1="1289.8" x2="939.6" y2="1289.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="939.6" cy="1289.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1598.7" y="1231.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <line x1="1598.7" y1="1226.8" x2="1603.6" y2="1226.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1603.6" cy="1226.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1133.3" y="1048.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[UNACKED &amp;&amp; RETRIES_LEFT]</text>
+  <text x="1133.3" y="1062.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="1133.3" y1="1036.9" x2="1133.3" y2="1032.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1133.3" cy="1032.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="1210.6" y="1013.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[!UNACKED]</text>
+  <text x="596.0" y="1518.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRcvAckOfFin</text>
+  <line x1="596.0" y1="1506.9" x2="596.0" y2="1502.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="596.0" cy="1502.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="393.5" y="1542.8" text-anchor="start" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <line x1="393.5" y1="1538.6" x2="388.6" y2="1538.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="388.6" cy="1538.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="368.7" y="1532.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[RETRIES_LEFT]</text>
+  <text x="368.7" y="1546.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="368.7" y1="1534.8" x2="373.6" y2="1534.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="373.6" cy="1534.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="824.7" y="1431.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evSend</text>
+  <text x="824.7" y="1445.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[!UNACKED]</text>
+  <text x="824.7" y="1459.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ sndData(TCB);</text>
+  <line x1="824.7" y1="1440.8" x2="829.6" y2="1440.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="829.6" cy="1440.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="768.9" y="1381.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evSendReady</text>
+  <text x="768.9" y="1395.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[!UNACKED]</text>
+  <text x="768.9" y="1409.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sndData(TCB);</text>
+  <text x="1253.9" y="1579.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">rtoTimer: after(TCB-&gt;rto ms)</text>
+  <text x="1461.2" y="1528.4" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[UNACKED &amp;&amp; RETRIES_LEFT]</text>
+  <text x="1461.2" y="1542.4" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ retransmit(TCB);</text>
+  <line x1="1461.2" y1="1531.2" x2="1466.1" y2="1531.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1466.1" cy="1531.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="1258.4" y="1363.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[!UNACKED]</text>
+</svg>

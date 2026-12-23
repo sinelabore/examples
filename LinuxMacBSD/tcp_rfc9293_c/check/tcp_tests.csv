@@ -1,0 +1,164 @@
+Route,From,To,Trigger,ConstraintsFrom,ConstraintsTo,Values
+0,Closed,SynSent,evActiveOpen,,,
+0,SynSent,Closed,evAbort,,,
+1,Closed,SynSent,evActiveOpen,,,
+1,SynSent,Closed,evClose,,,
+2,Closed,SynSent,evActiveOpen,,,
+2,SynSent,SynSent,evRcvAck (Open: evRcvAck[UNACKED] with unacked(instanceVar) = true),,,Open: unacked(instanceVar) = true
+3,Closed,SynSent,evActiveOpen,,,
+3,SynSent,SynSent,evRcvAck (Open: evRcvAck[!UNACKED] with unacked(instanceVar) = false),,,Open: unacked(instanceVar) = false
+4,Closed,SynSent,evActiveOpen,,,
+4,SynSent,Closed,evRcvRst,,,
+5,Closed,SynSent,evActiveOpen,,,
+5,SynSent,SynSent,evSend,,,
+6,Closed,SynSent,evActiveOpen,,,
+6,SynSent,SynSent,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[RETRIES_LEFT] with retriesLeft(instanceVar) = true",,,rtoTimer: retriesLeft(instanceVar) = true
+7,Closed,SynSent,evActiveOpen,,,
+7,SynSent,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false",,,rtoTimer: retriesLeft(instanceVar) = false
+8,Closed,Listen,evPassiveOpen,,,
+8,Listen,Closed,evClose,,,
+9,Closed,Listen,evPassiveOpen,,,
+9,Listen,Listen,evRcvRst,,,
+10,Closed,Listen,evPassiveOpen,,,
+10,Listen,SynRcvd,evRcvSyn,,,
+11,Closed,Listen,evPassiveOpen,,,
+11,Listen,SynSent,evSend (Listen: evSend[REMOTE_KNOWN] with remoteKnown(instanceVar) = true),,,Listen: remoteKnown(instanceVar) = true
+12,Closed,SynSent,evActiveOpen,,,
+12,SynSent,SynRcvd,evRcvSyn,,,
+12,SynRcvd,Closed,evAbort,,,
+13,Closed,SynSent,evActiveOpen,,,
+13,SynSent,SynRcvd,evRcvSyn,,,
+13,SynRcvd,Established,evRcvAckOfSyn,,,
+14,Closed,SynSent,evActiveOpen,,,
+14,SynSent,SynRcvd,evRcvSyn,,,
+14,SynRcvd,Listen,evRcvRst (SynRcvd: evRcvRst[!ACTIVE_OPEN] with activeOpen(instanceVar) = false),,,SynRcvd: activeOpen(instanceVar) = false
+15,Closed,SynSent,evActiveOpen,,,
+15,SynSent,SynRcvd,evRcvSyn,,,
+15,SynRcvd,SynRcvd,evSend,,,
+16,Closed,SynSent,evActiveOpen,,,
+16,SynSent,SynRcvd,evRcvSyn,,,
+16,SynRcvd,SynRcvd,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[RETRIES_LEFT] with retriesLeft(instanceVar) = true",,,rtoTimer: retriesLeft(instanceVar) = true
+17,Closed,SynSent,evActiveOpen,,,
+17,SynSent,SynRcvd,evRcvSyn,,,
+17,SynRcvd,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false",,,rtoTimer: retriesLeft(instanceVar) = false
+18,Closed,SynSent,evActiveOpen,,,
+18,SynSent,Established,evRcvSynAck,,,
+18,Established,Established,evClose (Established: evClose[UNSENT] with unsent(instanceVar) = true),,,Established: unsent(instanceVar) = true
+19,Closed,SynSent,evActiveOpen,,,
+19,SynSent,Established,evRcvSynAck,,,
+19,Established,FinWait1,evClose (Established: evClose[!UNSENT] with unsent(instanceVar) = false),,,Established: unsent(instanceVar) = false
+20,Closed,SynSent,evActiveOpen,,,
+20,SynSent,Established,evRcvSynAck,,,
+20,Established,Established,evRcvData,,,
+21,Closed,SynSent,evActiveOpen,,,
+21,SynSent,Established,evRcvSynAck,,,
+21,Established,Established,evSend (Established: evSend[!UNACKED] with unacked(instanceVar) = false),,,Established: unacked(instanceVar) = false
+22,Closed,SynSent,evActiveOpen,,,
+22,SynSent,Established,evRcvSynAck,,,
+22,Established,Established,evSend (Established: evSend[UNACKED] with unacked(instanceVar) = true),,,Established: unacked(instanceVar) = true
+23,Closed,SynSent,evActiveOpen,,,
+23,SynSent,Established,evRcvSynAck,,,
+23,Established,Established,evSendReady (Established: evSendReady[!UNACKED] with unacked(instanceVar) = false),,,Established: unacked(instanceVar) = false
+24,Closed,SynSent,evActiveOpen,,,
+24,SynSent,Established,evRcvSynAck,,,
+24,Established,Established,evSendReady (Established: evSendReady[UNACKED] with unacked(instanceVar) = true),,,Established: unacked(instanceVar) = true
+25,Closed,SynSent,evActiveOpen,,,
+25,SynSent,Established,evRcvSynAck,,,
+25,Established,Established,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[UNACKED && RETRIES_LEFT] with retriesLeft(instanceVar) = true, unacked(instanceVar) = true",,,"rtoTimer: retriesLeft(instanceVar) = true, unacked(instanceVar) = true"
+26,Closed,SynSent,evActiveOpen,,,
+26,SynSent,Established,evRcvSynAck,,,
+26,Established,Established,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[!UNACKED] with unacked(instanceVar) = false",,,rtoTimer: unacked(instanceVar) = false
+27,Closed,SynSent,evActiveOpen,,,
+27,SynSent,Established,evRcvSynAck,,,
+27,Established,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false, unacked(instanceVar) = true",,,"rtoTimer: retriesLeft(instanceVar) = false, unacked(instanceVar) = true"
+28,Closed,SynSent,evActiveOpen,,,
+28,SynSent,SynRcvd,evRcvSyn,,,
+28,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+28,FinWait1,FinWait1,evRcvData,,,
+29,Closed,SynSent,evActiveOpen,,,
+29,SynSent,SynRcvd,evRcvSyn,,,
+29,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+29,FinWait1,FinWait1,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[RETRIES_LEFT] with retriesLeft(instanceVar) = true",,,rtoTimer: retriesLeft(instanceVar) = true
+30,Closed,SynSent,evActiveOpen,,,
+30,SynSent,SynRcvd,evRcvSyn,,,
+30,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+30,FinWait1,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false",,,rtoTimer: retriesLeft(instanceVar) = false
+31,Closed,SynSent,evActiveOpen,,,
+31,SynSent,Established,evRcvSynAck,,,
+31,Established,CloseWait,evRcvFin,,,
+31,CloseWait,CloseWait,evClose (CloseWait: evClose[UNSENT] with unsent(instanceVar) = true),,,CloseWait: unsent(instanceVar) = true
+32,Closed,SynSent,evActiveOpen,,,
+32,SynSent,Established,evRcvSynAck,,,
+32,Established,CloseWait,evRcvFin,,,
+32,CloseWait,CloseWait,evSend (CloseWait: evSend[!UNACKED] with unacked(instanceVar) = false),,,CloseWait: unacked(instanceVar) = false
+33,Closed,SynSent,evActiveOpen,,,
+33,SynSent,Established,evRcvSynAck,,,
+33,Established,CloseWait,evRcvFin,,,
+33,CloseWait,CloseWait,evSend (CloseWait: evSend[UNACKED] with unacked(instanceVar) = true),,,CloseWait: unacked(instanceVar) = true
+34,Closed,SynSent,evActiveOpen,,,
+34,SynSent,Established,evRcvSynAck,,,
+34,Established,CloseWait,evRcvFin,,,
+34,CloseWait,CloseWait,evSendReady (CloseWait: evSendReady[!UNACKED] with unacked(instanceVar) = false),,,CloseWait: unacked(instanceVar) = false
+35,Closed,SynSent,evActiveOpen,,,
+35,SynSent,Established,evRcvSynAck,,,
+35,Established,CloseWait,evRcvFin,,,
+35,CloseWait,CloseWait,evSendReady (CloseWait: evSendReady[UNACKED] with unacked(instanceVar) = true),,,CloseWait: unacked(instanceVar) = true
+36,Closed,SynSent,evActiveOpen,,,
+36,SynSent,Established,evRcvSynAck,,,
+36,Established,CloseWait,evRcvFin,,,
+36,CloseWait,CloseWait,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[UNACKED && RETRIES_LEFT] with retriesLeft(instanceVar) = true, unacked(instanceVar) = true",,,"rtoTimer: retriesLeft(instanceVar) = true, unacked(instanceVar) = true"
+37,Closed,SynSent,evActiveOpen,,,
+37,SynSent,Established,evRcvSynAck,,,
+37,Established,CloseWait,evRcvFin,,,
+37,CloseWait,CloseWait,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[!UNACKED] with unacked(instanceVar) = false",,,rtoTimer: unacked(instanceVar) = false
+38,Closed,SynSent,evActiveOpen,,,
+38,SynSent,Established,evRcvSynAck,,,
+38,Established,CloseWait,evRcvFin,,,
+38,CloseWait,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false, unacked(instanceVar) = true",,,"rtoTimer: retriesLeft(instanceVar) = false, unacked(instanceVar) = true"
+39,Closed,SynSent,evActiveOpen,,,
+39,SynSent,SynRcvd,evRcvSyn,,,
+39,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+39,FinWait1,FinWait2,evRcvAckOfFin,,,
+39,FinWait2,FinWait2,evRcvData,,,
+40,Closed,SynSent,evActiveOpen,,,
+40,SynSent,SynRcvd,evRcvSyn,,,
+40,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+40,FinWait1,Closing,evRcvFin,,,
+40,Closing,TimeWait,evRcvAckOfFin,,,
+41,Closed,SynSent,evActiveOpen,,,
+41,SynSent,SynRcvd,evRcvSyn,,,
+41,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+41,FinWait1,Closing,evRcvFin,,,
+41,Closing,Closing,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[RETRIES_LEFT] with retriesLeft(instanceVar) = true",,,rtoTimer: retriesLeft(instanceVar) = true
+42,Closed,SynSent,evActiveOpen,,,
+42,SynSent,SynRcvd,evRcvSyn,,,
+42,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+42,FinWait1,Closing,evRcvFin,,,
+42,Closing,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false",,,rtoTimer: retriesLeft(instanceVar) = false
+43,Closed,SynSent,evActiveOpen,,,
+43,SynSent,Established,evRcvSynAck,,,
+43,Established,CloseWait,evRcvFin,,,
+43,CloseWait,LastAck,evClose (CloseWait: evClose[!UNSENT] with unsent(instanceVar) = false),,,CloseWait: unsent(instanceVar) = false
+43,LastAck,Closed,evRcvAckOfFin,,,
+44,Closed,SynSent,evActiveOpen,,,
+44,SynSent,Established,evRcvSynAck,,,
+44,Established,CloseWait,evRcvFin,,,
+44,CloseWait,LastAck,evClose (CloseWait: evClose[!UNSENT] with unsent(instanceVar) = false),,,CloseWait: unsent(instanceVar) = false
+44,LastAck,LastAck,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[RETRIES_LEFT] with retriesLeft(instanceVar) = true",,,rtoTimer: retriesLeft(instanceVar) = true
+45,Closed,SynSent,evActiveOpen,,,
+45,SynSent,Established,evRcvSynAck,,,
+45,Established,CloseWait,evRcvFin,,,
+45,CloseWait,LastAck,evClose (CloseWait: evClose[!UNSENT] with unsent(instanceVar) = false),,,CloseWait: unsent(instanceVar) = false
+45,LastAck,Closed,"wait 1000 ms, rtoTimer: rtoTimer: after(TCB->rto ms)[else] with retriesLeft(instanceVar) = false",,,rtoTimer: retriesLeft(instanceVar) = false
+46,Closed,SynSent,evActiveOpen,,,
+46,SynSent,SynRcvd,evRcvSyn,,,
+46,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+46,FinWait1,FinWait2,evRcvAckOfFin,,,
+46,FinWait2,TimeWait,evRcvFin,,,
+46,TimeWait,TimeWait,evRcvFin,,,
+47,Closed,SynSent,evActiveOpen,,,
+47,SynSent,SynRcvd,evRcvSyn,,,
+47,SynRcvd,FinWait1,evClose (SynRcvd: evClose[NOTHING_QUEUED] with nothingQueued(instanceVar) = true),,,SynRcvd: nothingQueued(instanceVar) = true
+47,FinWait1,FinWait2,evRcvAckOfFin,,,
+47,FinWait2,TimeWait,evRcvFin,,,
+47,TimeWait,Closed,wait 240000 ms,,,
