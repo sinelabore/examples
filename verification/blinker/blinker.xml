@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.0">
+  <ssc:UseTimerService>yes</ssc:UseTimerService>
+  <ssc:InitState Id="init"><ssc:Transition ToState="Off" FromState="init"/></ssc:InitState>
+  <ssc:State Name="Off" Id="Off">
+    <ssc:Transition Event="evOn" ToState="Blinking" FromState="Off"/>
+  </ssc:State>
+  <ssc:State Name="Blinking" Id="Blinking">
+    <ssc:Transition Event="after(2s)" ToState="Off" FromState="Blinking"/>
+    <ssc:InitState Id="initB"><ssc:Transition ToState="LedOn" FromState="initB"/></ssc:InitState>
+    <ssc:State Name="LedOn" Id="LedOn">
+      <ssc:Transition Event="after(5s)" ToState="LedOff" FromState="LedOn"/>
+    </ssc:State>
+    <ssc:State Name="LedOff" Id="LedOff">
+      <ssc:Transition Event="after(300ms)" ToState="LedOn" FromState="LedOff"/>
+    </ssc:State>
+  </ssc:State>
+</ssc:StateChart>

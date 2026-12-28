@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.0">
+  <ssc:UseTimerService>yes</ssc:UseTimerService>
+  <ssc:InitState Id="init"><ssc:Transition ToState="S" FromState="init"/></ssc:InitState>
+  <ssc:State Name="S" Id="S">
+    <ssc:Region Name="R1">
+      <ssc:InitState Id="init1"><ssc:Transition ToState="A" FromState="init1"/></ssc:InitState>
+      <ssc:State Name="A" Id="A"><ssc:Transition Event="after(100ms)" ToState="B" FromState="A"/></ssc:State>
+      <ssc:State Name="B" Id="B"/>
+    </ssc:Region>
+    <ssc:Region Name="R2">
+      <ssc:InitState Id="init2"><ssc:Transition ToState="C" FromState="init2"/></ssc:InitState>
+      <ssc:State Name="C" Id="C"><ssc:Transition Event="after(300ms)" ToState="D" FromState="C"/></ssc:State>
+      <ssc:State Name="D" Id="D"/>
+    </ssc:Region>
+  </ssc:State>
+</ssc:StateChart>

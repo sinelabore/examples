@@ -12,10 +12,11 @@ Use your existing favourite modelling tool and generate code from it with an eas
 
 Download & Try it! There are examples for various UML modelling tools and target languages for having a quick start
 
-- LinuxMacBSD: Folder of examples that can be built on the command line with Make and gcc and friends.
+- LinuxMacBSD: Folder of examples that can be built on the command line with Make and gcc and friends. tcp_rfc9293_c is the connection state machine of TCP (RFC 9293), run against the TCP of macOS or Linux.
 - OS_neutral: Folder with OS independent examples.
 - Windows: Folder with Windows nmake/cmake examples
 - Embedded: Folder with examples running on various microcontroller boards
 - lib: Code the examples share. lib/timer_service is the timer service for state machines with time events (after, every), in C and C++, and in C on FreeRTOS and AUTOSAR OS, there for timeouts as flags or as events, and on embOS-Ultra for timeouts as events. MIT licence.
+- verification: Three small models from the Verify-and-test pages: a blinker whose off state the clock never reaches (`-c2`), a dead end (M1075), and a microwave whose power guards overlap (M1078). Each Makefile runs the guard check and `-c2`.
 
 See more at www.sinelabore.com

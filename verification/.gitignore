@@ -1,0 +1,8 @@
+**/*.c
+**/*.h
+**/*_tests.csv
+**/*_tests.xlsx
+**/*.svg
+**/*.xlsx
+**/*.csv
+!**/codegen.cfg

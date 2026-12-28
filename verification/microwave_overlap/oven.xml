@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.0">
+  <!--Command line options: -p ssc -E -l cx -o oven oven.xml -->
+  <!--This file is generated - do not edit manually-->
+  <!--Generated on: Thu Dec 03 18:21:04 CET 2026 / 8.5.2-->
+  <ssc:Dimensions H="800" W="1382" BA="37" DW="774" NO="660" TV="398" OC="yes" ST="458" />
+  <ssc:Defines>
+    <ssc:Define Name="PWR_MEDIUM_W" Value="400u" Generate="yes" Visibility="public" />
+    <ssc:Define Name="PWR_HIGH_W" Value="1200u" Generate="yes" Visibility="public" />
+  </ssc:Defines>
+  <ssc:EventPayloads>
+    <ssc:EventPayload Event="evPwr">
+      <ssc:Field Name="pwr" Type="uint16_t" />
+    </ssc:EventPayload>
+  </ssc:EventPayloads>
+  <ssc:Header>#include "mydefs.h"
+#include "oven_ext.h"
+#include "oven.h"
+#include "oven_hlp.h"
+#include &lt;stdio.h&gt;</ssc:Header>
+  <ssc:Action>/* just a comment */</ssc:Action>
+  <ssc:StateHeader />
+  <ssc:AdditionalIncludesStates />
+  <ssc:UseTimerService>yes</ssc:UseTimerService>
+  <ssc:State Name="Super" History="Flat">
+    <ssc:InnerTransition Event="evInc" Guard="TIME_LEFT_S(cookTimer) &lt; 60U" ToState="Super" FromState="Super" Action="cookTimer: increment(1s)&#xA;ovenDisplay(TIME_LEFT_MS(cookTimer));" />
+    <ssc:InnerTransition Event="evDec" ToState="Super" FromState="Super" Action="cookTimer: decrement(1s)&#xA;ovenDisplay(TIME_LEFT_MS(cookTimer));" />
+    <ssc:State Name="Completed">
+      <ssc:InnerTransition Event="evPwr" ToState="Completed" FromState="Completed" Action="ovenSetPwr(pwr);" />
+      <ssc:Transition Event="evDoorOpen" ToState="Idle" FromState="Completed" />
+    </ssc:State>
+    <ssc:State Name="Cooking">
+      <EntryCode>ovenOn();</EntryCode>
+      <ssc:Transition Event="cookTimer: after()" ToState="Completed" FromState="Cooking" Action="ovenOff();" />
+      <ssc:Transition Event="evDoorOpen" ToState="CookingPause" FromState="Cooking" Action="ovenOff();" />
+      <ssc:InnerTransition Event="evPwr" ToState="Cooking" FromState="Cooking" Guard="pwr &gt; PWR_MEDIUM_W" Action="ovenSetPwr(pwr);" />
+      <ssc:InnerTransition Event="evPwr" ToState="Cooking" FromState="Cooking" Guard="pwr &gt;= PWR_MEDIUM_W" Action="ovenSetPwr(pwr);" />
+      <ssc:InnerTransition Event="every(1 s)" ToState="Cooking" FromState="Cooking" Action="printf(&quot;.&quot;);&#xA;fflush(stdout);" />
+    </ssc:State>
+    <ssc:State Name="CookingPause">
+      <ssc:InnerTransition Event="evPwr" ToState="CookingPause" FromState="CookingPause" Action="ovenSetPwr(pwr);" />
+      <ssc:Transition Event="evDoorClosed" ToState="Cooking" FromState="CookingPause" />
+    </ssc:State>
+    <ssc:State Name="Idle">
+      <EntryCode>ovenOff();</EntryCode>
+      <ssc:InnerTransition Event="evPwr" ToState="Idle" FromState="Idle" Action="ovenSetPwr(pwr);" />
+      <ssc:Transition Event="evDoorClosed" ToState="Cooking" FromState="Idle" Guard="TIME_LEFT_S(cookTimer) &gt; 0U" />
+    </ssc:State>
+    <ssc:InitState Id="EAID_42B3BCA3_B7F6_4585_8598_EC705B12DF9F">
+      <ssc:Transition ToState="Idle" FromState="EAID_42B3BCA3_B7F6_4585_8598_EC705B12DF9F" />
+    </ssc:InitState>
+  </ssc:State>
+  <ssc:InitState Id="EAID_0A58F362_3AC3_41b4_861F_9D4749BA1D48">
+    <ssc:Transition ToState="Super" FromState="EAID_0A58F362_3AC3_41b4_861F_9D4749BA1D48" />
+  </ssc:InitState>
+</ssc:StateChart>
