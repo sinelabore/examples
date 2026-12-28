@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.0">
+  <!--Command line options: -p ssc -E model/gear_shifting.xml -->
+  <!--This file is generated - do not edit manually-->
+  <!--Generated on: Fri Dec 11 19:09:03 CET 2026 / 8.6-->
+  <ssc:Dimensions H="826" W="1405" BA="37" DW="621" NO="686" TV="444" OC="yes" ST="385" />
+  <ssc:Attributes />
+  <ssc:Defines>
+    <ssc:Define Name="GEAR_CH_DELAY" Value="2000" Generate="yes" Visibility="public" />
+    <ssc:Define Name="FIRST2SECOND" Value="10" Generate="yes" Visibility="public" />
+    <ssc:Define Name="SECOND2THIRD" Value="20" Generate="yes" Visibility="public" />
+    <ssc:Define Name="THIRD2FORTH" Value="50" Generate="yes" Visibility="public" />
+    <ssc:Define Name="SECOND2FIRST" Value="8" Generate="yes" Visibility="public" />
+    <ssc:Define Name="THIRD2SECOND" Value="15" Generate="yes" Visibility="public" />
+    <ssc:Define Name="FORTH2THIRD" Value="30" Generate="yes" Visibility="public" />
+  </ssc:Defines>
+  <ssc:Header />
+  <ssc:Action />
+  <ssc:StateHeader />
+  <ssc:AdditionalIncludesStates />
+  <ssc:UseTimerService>yes</ssc:UseTimerService>
+  <ssc:InitState Id="6fb5e18e-ce5b-4edd-bbe2-e0e73bf178b0">
+    <ssc:Transition ToState="FIRST" FromState="6fb5e18e-ce5b-4edd-bbe2-e0e73bf178b0" />
+  </ssc:InitState>
+  <ssc:ChoiceState Name="C_SECOND" Id="C_SECOND">
+    <ssc:Transition ToState="FIRST" FromState="C_SECOND" Guard="userData-&gt;speed &lt; SECOND2FIRST" />
+    <ssc:Transition ToState="SECOND" FromState="C_SECOND" Guard="else" />
+  </ssc:ChoiceState>
+  <ssc:ChoiceState Name="C_THIRD" Id="C_THIRD">
+    <ssc:Transition ToState="SECOND" FromState="C_THIRD" Guard="userData-&gt;speed &lt; THIRD2SECOND" />
+    <ssc:Transition ToState="THIRD" FromState="C_THIRD" Guard="else" />
+  </ssc:ChoiceState>
+  <ssc:ChoiceState Name="C_FORTH" Id="C_FORTH">
+    <ssc:Transition ToState="THIRD" FromState="C_FORTH" Guard="userData-&gt;speed &lt; FORTH2THIRD" />
+    <ssc:Transition ToState="FORTH" FromState="C_FORTH" Guard="else" />
+  </ssc:ChoiceState>
+  <ssc:State Name="FIRST">
+    <Color>fff9e8</Color>
+    <ssc:Transition Event="userData-&gt;speed &gt; FIRST2SECOND" IsConditional="true" ToState="SECOND" FromState="FIRST" />
+  </ssc:State>
+  <ssc:State Name="SECOND">
+    <Color>fff9e8</Color>
+    <ssc:Transition Event="after(GEAR_CH_DELAY ms)" ToState="C_SECOND" FromState="SECOND" />
+    <ssc:Transition Event="userData-&gt;speed &gt; SECOND2THIRD" IsConditional="true" ToState="THIRD" FromState="SECOND" />
+  </ssc:State>
+  <ssc:State Name="THIRD">
+    <Color>fff9e8</Color>
+    <ssc:Transition Event="userData-&gt;speed &gt; THIRD2FORTH" IsConditional="true" ToState="FORTH" FromState="THIRD" />
+    <ssc:Transition Event="after(GEAR_CH_DELAY ms)" ToState="C_THIRD" FromState="THIRD" />
+  </ssc:State>
+  <ssc:State Name="FORTH">
+    <Color>fff9e8</Color>
+    <ssc:Transition Event="after(GEAR_CH_DELAY ms)" ToState="C_FORTH" FromState="FORTH" />
+  </ssc:State>
+</ssc:StateChart>
