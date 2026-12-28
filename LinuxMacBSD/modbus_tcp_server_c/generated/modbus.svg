@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="628.6" height="1028.0" viewBox="-8.0 -8.0 628.6 1028.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <circle cx="230.9" cy="25.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="166.9" y="74.0" width="128.0" height="36.0" rx="12.0" ry="12.0" fill="#fffbef" stroke="#000" stroke-width="1.5"/>
+  <path d="M167.9,99.0 L167.9,86.0 Q167.9,75.0 178.9,75.0 L282.9,75.0 Q293.9,75.0 293.9,86.0 L293.9,99.0 Z" fill="#faedce"/>
+  <text x="230.9" y="92.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Disconnected</text>
+  <rect x="166.9" y="74.0" width="128.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="16.0" y="204.0" width="580.6" height="792.0" rx="10.0" ry="10.0" fill="#fffbef" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,229.0 L17.0,214.0 Q17.0,205.0 26.0,205.0 L586.6,205.0 Q595.6,205.0 595.6,214.0 L595.6,229.0 Z" fill="#faedce"/>
+  <text x="306.3" y="222.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Connected</text>
+  <line x1="17.0" y1="229.0" x2="595.6" y2="229.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="242.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">exit: closeConnection(instanceVar-&gt;inst_id);</text>
+  <line x1="17.0" y1="249.0" x2="595.6" y2="249.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="204.0" width="580.6" height="792.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="306.3" cy="288.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="218.3" y="337.0" width="176.0" height="76.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M219.3,362.0 L219.3,349.0 Q219.3,338.0 230.3,338.0 L382.3,338.0 Q393.3,338.0 393.3,349.0 L393.3,362.0 Z" fill="#f8e9c3"/>
+  <text x="306.3" y="355.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Idle</text>
+  <line x1="219.3" y1="362.0" x2="393.3" y2="362.0" stroke="#000" stroke-width="1"/>
+  <text x="226.3" y="375.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: received = 0U;</text>
+  <text x="226.3" y="391.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: wanted = 1U;</text>
+  <rect x="218.3" y="337.0" width="176.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="38.0" y="521.0" width="536.6" height="453.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M39.0,546.0 L39.0,531.0 Q39.0,522.0 48.0,522.0 L564.6,522.0 Q573.6,522.0 573.6,531.0 L573.6,546.0 Z" fill="#f8e9c3"/>
+  <text x="306.3" y="539.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Receiving</text>
+  <line x1="39.0" y1="546.0" x2="573.6" y2="546.0" stroke="#000" stroke-width="1"/>
+  <rect x="38.0" y="521.0" width="536.6" height="453.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="512.6" cy="583.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="472.6" y="632.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M473.6,657.0 L473.6,644.0 Q473.6,633.0 484.6,633.0 L540.6,633.0 Q551.6,633.0 551.6,644.0 L551.6,657.0 Z" fill="#f7e5b7"/>
+  <text x="512.6" y="650.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Header</text>
+  <rect x="472.6" y="632.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="476.6" y="916.0" width="72.0" height="36.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M477.6,941.0 L477.6,928.0 Q477.6,917.0 488.6,917.0 L536.6,917.0 Q547.6,917.0 547.6,928.0 L547.6,941.0 Z" fill="#f7e5b7"/>
+  <text x="512.6" y="934.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Body</text>
+  <rect x="476.6" y="916.0" width="72.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="512.6,790.0 521.6,799.0 512.6,808.0 503.6,799.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M230.9,34.0 L230.9,74.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M252.2,110.0 L252.2,178.0 L403.1,178.0 L403.1,204.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M209.5,204.0 L209.5,110.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M188.2,521.0 L188.2,124.0 L202.7,124.0 L202.7,110.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M503.6,799.0 L408.3,799.0 L408.3,92.0 L294.9,92.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M306.3,297.0 L306.3,337.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M306.3,413.0 L306.3,521.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M476.6,934.0 L345.0,934.0 L345.0,413.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M512.6,592.0 L512.6,632.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M512.6,668.0 L512.6,790.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M512.6,808.0 L512.6,916.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="327.6" y="173.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evConnected</text>
+  <text x="204.6" y="160.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evClosed</text>
+  <line x1="204.6" y1="155.8" x2="209.5" y2="155.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="209.5" cy="155.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="193.1" y="325.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">after(2s)</text>
+  <line x1="193.1" y1="321.3" x2="188.2" y2="321.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="188.2" cy="321.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="413.2" y="448.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <line x1="413.2" y1="444.3" x2="408.3" y2="444.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="408.3" cy="444.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="301.4" y="463.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evData</text>
+  <text x="301.4" y="477.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ wanted = MBAP_SIZE;</text>
+  <line x1="301.4" y1="465.8" x2="306.3" y2="465.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="306.3" cy="465.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="340.1" y="662.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evData</text>
+  <text x="340.1" y="676.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[received == wanted]</text>
+  <text x="340.1" y="690.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ handleRequest(instanceVar);</text>
+  <line x1="340.1" y1="672.3" x2="345.0" y2="672.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="345.0" cy="672.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="507.7" y="718.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evData</text>
+  <text x="507.7" y="732.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[received == wanted]</text>
+  <text x="507.7" y="746.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ readHeader(instanceVar);</text>
+  <line x1="507.7" y1="727.8" x2="512.6" y2="727.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="512.6" cy="727.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="507.7" y="858.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[protocolId == 0U &amp;&amp; length &gt;= 2U &amp;&amp; length &lt;= LENGTH_MAX]</text>
+  <text x="507.7" y="872.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ wanted = 6U + length;</text>
+  <line x1="507.7" y1="860.8" x2="512.6" y2="860.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="512.6" cy="860.8" r="2.8" fill="#000" stroke="none"/>
+</svg>

@@ -1,0 +1,13 @@
+Route,From,To,Trigger,ConstraintsFrom,ConstraintsTo,Values
+0,Disconnected,Idle,evConnected,,,
+0,Idle,Disconnected,evClosed,,,
+1,Disconnected,Idle,evConnected,,,
+1,Idle,Header,evData,,,
+1,Header,Disconnected,"evData (Header: evData[received == wanted]->CheckHeader[else] with length = 0, protocolId = 1, received = 0, wanted = 0)",,,"Header: length = 0, protocolId = 1, received = 0, wanted = 0"
+2,Disconnected,Idle,evConnected,,,
+2,Idle,Header,evData,,,
+2,Header,Disconnected,wait 2000 ms,,,
+3,Disconnected,Idle,evConnected,,,
+3,Idle,Header,evData,,,
+3,Header,Body,"evData (Header: evData[received == wanted]->CheckHeader[protocolId == 0U && length >= 2U && length <= LENGTH_MAX] with length = 2, protocolId = 0, received = 0, wanted = 0)",,,"Header: length = 2, protocolId = 0, received = 0, wanted = 0"
+3,Body,Idle,"evData (Body: evData[received == wanted] with received = 0, wanted = 0)",,,"Body: received = 0, wanted = 0"

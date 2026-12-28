@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.1">
+  <ssc:Attributes>
+    <ssc:Attribute DataType="ADU_T" VariableName="request" DefaultValue="{{0U}, 0U}" Visibility="public" />
+    <ssc:Attribute DataType="ADU_T" VariableName="reply" DefaultValue="{{0U}, 0U}" Visibility="public" />
+    <ssc:Attribute DataType="uint16_t" VariableName="received" DefaultValue="0U" Visibility="public" />
+    <ssc:Attribute DataType="uint16_t" VariableName="wanted" DefaultValue="1U" Visibility="public" />
+    <ssc:Attribute DataType="uint16_t" VariableName="protocolId" DefaultValue="0U" Visibility="public" />
+    <ssc:Attribute DataType="uint16_t" VariableName="length" DefaultValue="0U" Visibility="public" />
+    <ssc:Attribute DataType="uint8_t" VariableName="functionCode" DefaultValue="0U" Visibility="public" />
+  </ssc:Attributes>
+  <ssc:Operations>
+    <ssc:Operation Name="readHeader" ReturnType="void" Visibility="public" Parameters="">
+      <ssc:Body>protocolId = getU16(&amp;request, 2U);
+length = getU16(&amp;request, 4U);</ssc:Body>
+    </ssc:Operation>
+    <ssc:Operation Name="handleRequest" ReturnType="void" Visibility="public" Parameters="">
+      <ssc:Activity>
+        <ssc:Locals>PROBLEM_T problem = NoProblem;</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Action" Id="start" Name="start the reply">
+          <ssc:Code>functionCode = request.bytes[7];
+reply.count = MBAP_SIZE;
+putU8(&amp;reply, functionCode);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Decision" Id="d" Name="which function?" />
+        <ssc:Node Kind="Call" Id="r1" Name="function 1" Operation="readBits" Arguments="Coils" Result="problem" />
+        <ssc:Node Kind="Call" Id="r2" Name="function 2" Operation="readBits" Arguments="DiscreteInputs" Result="problem" />
+        <ssc:Node Kind="Call" Id="r" Name="function 3" Operation="readRegisters" Arguments="HoldingRegisters" Result="problem" />
+        <ssc:Node Kind="Call" Id="r4" Name="function 4" Operation="readRegisters" Arguments="InputRegisters" Result="problem" />
+        <ssc:Node Kind="Call" Id="w5" Name="function 5" Operation="writeCoil" Arguments="" Result="problem" />
+        <ssc:Node Kind="Call" Id="w1" Name="function 6" Operation="writeRegister" Arguments="" Result="problem" />
+        <ssc:Node Kind="Call" Id="w15" Name="function 15" Operation="writeCoils" Arguments="" Result="problem" />
+        <ssc:Node Kind="Call" Id="wn" Name="function 16" Operation="writeRegisters" Arguments="" Result="problem" />
+        <ssc:Node Kind="Action" Id="u" Name="unknown">
+          <ssc:Code>problem = IllegalFunction;</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Merge" Id="m" />
+        <ssc:Node Kind="Decision" Id="p" Name="done?" />
+        <ssc:Node Kind="Action" Id="x" Name="exception reply">
+          <ssc:Code>reply.count = MBAP_SIZE;
+putU8(&amp;reply, functionCode | 0x80U);
+putU8(&amp;reply, (uint8_t)problem);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Merge" Id="m2" />
+        <ssc:Node Kind="Action" Id="send" Name="send">
+          <ssc:Code>putHeader(&amp;reply, &amp;request);
+sendReply(instanceVar-&gt;inst_id, &amp;reply);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" />
+        <ssc:Edge Id="e1" From="s" To="start" />
+        <ssc:Edge Id="e2" From="start" To="d" />
+        <ssc:Edge Id="e22" From="d" To="r1" Guard="functionCode == 1U" />
+        <ssc:Edge Id="e23" From="d" To="r2" Guard="functionCode == 2U" />
+        <ssc:Edge Id="e3" From="d" To="r" Guard="functionCode == 3U" />
+        <ssc:Edge Id="e20" From="d" To="r4" Guard="functionCode == 4U" />
+        <ssc:Edge Id="e24" From="d" To="w5" Guard="functionCode == 5U" />
+        <ssc:Edge Id="e4" From="d" To="w1" Guard="functionCode == 6U" />
+        <ssc:Edge Id="e25" From="d" To="w15" Guard="functionCode == 15U" />
+        <ssc:Edge Id="e5" From="d" To="wn" Guard="functionCode == 16U" />
+        <ssc:Edge Id="e6" From="d" To="u" Guard="else" />
+        <ssc:Edge Id="e26" From="r1" To="m" />
+        <ssc:Edge Id="e27" From="r2" To="m" />
+        <ssc:Edge Id="e7" From="r" To="m" />
+        <ssc:Edge Id="e21" From="r4" To="m" />
+        <ssc:Edge Id="e28" From="w5" To="m" />
+        <ssc:Edge Id="e8" From="w1" To="m" />
+        <ssc:Edge Id="e29" From="w15" To="m" />
+        <ssc:Edge Id="e9" From="wn" To="m" />
+        <ssc:Edge Id="e10" From="u" To="m" />
+        <ssc:Edge Id="e11" From="m" To="p" />
+        <ssc:Edge Id="e12" From="p" To="x" Guard="problem != NoProblem" />
+        <ssc:Edge Id="e13" From="p" To="m2" Guard="else" />
+        <ssc:Edge Id="e14" From="x" To="m2" />
+        <ssc:Edge Id="e15" From="m2" To="send" />
+        <ssc:Edge Id="e16" From="send" To="f" />
+      </ssc:Activity>
+    </ssc:Operation>
+    <ssc:Operation Name="readRegisters" ReturnType="PROBLEM_T" Visibility="public" Parameters="REGISTER_KIND_T kind">
+      <ssc:Activity>
+        <ssc:Locals>uint16_t i = 0U;
+uint16_t address = getU16(&amp;request, 8U);
+uint16_t quantity = getU16(&amp;request, 10U);
+uint16_t count = kind == InputRegisters ? INPUT_REGISTER_COUNT : REGISTER_COUNT;</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Decision" Id="d1" Name="valid?" />
+        <ssc:Node Kind="Final" Id="f1" Result="IllegalValue" />
+        <ssc:Node Kind="Decision" Id="d2" Name="in range?" />
+        <ssc:Node Kind="Final" Id="f2" Result="IllegalAddress" />
+        <ssc:Node Kind="Action" Id="a" Name="byte count">
+          <ssc:Code>putU8(&amp;reply, (uint8_t)(2U * quantity));</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Merge" Id="m" />
+        <ssc:Node Kind="Decision" Id="d3" Name="more?" />
+        <ssc:Node Kind="Action" Id="b" Name="next register">
+          <ssc:Code>putU16(&amp;reply, kind == InputRegisters ? readInputRegister(address + i) : readRegister(address + i));
+i++;</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" Result="NoProblem" />
+        <ssc:Edge Id="e1" From="s" To="d1" />
+        <ssc:Edge Id="e2" From="d1" To="f1" Guard="length != 6U || quantity &lt; 1U || quantity &gt; 125U" />
+        <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+        <ssc:Edge Id="e4" From="d2" To="f2" Guard="address + quantity &gt; count" />
+        <ssc:Edge Id="e5" From="d2" To="a" Guard="else" />
+        <ssc:Edge Id="e6" From="a" To="m" />
+        <ssc:Edge Id="e7" From="m" To="d3" />
+        <ssc:Edge Id="e8" From="d3" To="b" Guard="i &lt; quantity" />
+        <ssc:Edge Id="e9" From="d3" To="f" Guard="else" />
+        <ssc:Edge Id="e10" From="b" To="m" />
+      </ssc:Activity>
+    </ssc:Operation>
+    <ssc:Operation Name="writeRegister" ReturnType="PROBLEM_T" Visibility="public" Parameters="">
+      <ssc:Activity>
+        <ssc:Locals>uint16_t address = getU16(&amp;request, 8U);
+uint16_t value = getU16(&amp;request, 10U);</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Decision" Id="d1" Name="valid?" />
+        <ssc:Node Kind="Final" Id="f1" Result="IllegalValue" />
+        <ssc:Node Kind="Decision" Id="d2" Name="in range?" />
+        <ssc:Node Kind="Final" Id="f2" Result="IllegalAddress" />
+        <ssc:Node Kind="Action" Id="a" Name="write and confirm">
+          <ssc:Code>storeRegister(address, value);
+putU16(&amp;reply, address);
+putU16(&amp;reply, value);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" Result="NoProblem" />
+        <ssc:Edge Id="e1" From="s" To="d1" />
+        <ssc:Edge Id="e2" From="d1" To="f1" Guard="length != 6U" />
+        <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+        <ssc:Edge Id="e4" From="d2" To="f2" Guard="address &gt;= REGISTER_COUNT" />
+        <ssc:Edge Id="e5" From="d2" To="a" Guard="else" />
+        <ssc:Edge Id="e6" From="a" To="f" />
+      </ssc:Activity>
+    </ssc:Operation>
+    <ssc:Operation Name="writeRegisters" ReturnType="PROBLEM_T" Visibility="public" Parameters="">
+      <ssc:Activity>
+        <ssc:Locals>uint16_t i = 0U;
+uint16_t address = getU16(&amp;request, 8U);
+uint16_t quantity = getU16(&amp;request, 10U);
+uint16_t byteCount = request.bytes[12];</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Decision" Id="d1" Name="valid?" />
+        <ssc:Node Kind="Final" Id="f1" Result="IllegalValue" />
+        <ssc:Node Kind="Decision" Id="d2" Name="in range?" />
+        <ssc:Node Kind="Final" Id="f2" Result="IllegalAddress" />
+        <ssc:Node Kind="Merge" Id="m" />
+        <ssc:Node Kind="Decision" Id="d3" Name="more?" />
+        <ssc:Node Kind="Action" Id="b" Name="next register">
+          <ssc:Code>storeRegister(address + i, getU16(&amp;request, 13U + 2U * i));
+i++;</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Action" Id="c" Name="confirm">
+          <ssc:Code>putU16(&amp;reply, address);
+putU16(&amp;reply, quantity);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" Result="NoProblem" />
+        <ssc:Edge Id="e1" From="s" To="d1" />
+        <ssc:Edge Id="e2" From="d1" To="f1" Guard="quantity &lt; 1U || quantity &gt; 123U || length != 7U + 2U * quantity || byteCount != 2U * quantity" />
+        <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+        <ssc:Edge Id="e4" From="d2" To="f2" Guard="address + quantity &gt; REGISTER_COUNT" />
+        <ssc:Edge Id="e5" From="d2" To="m" Guard="else" />
+        <ssc:Edge Id="e6" From="m" To="d3" />
+        <ssc:Edge Id="e7" From="d3" To="b" Guard="i &lt; quantity" />
+        <ssc:Edge Id="e8" From="d3" To="c" Guard="else" />
+        <ssc:Edge Id="e9" From="b" To="m" />
+        <ssc:Edge Id="e10" From="c" To="f" />
+      </ssc:Activity>
+    </ssc:Operation>
+    <ssc:Operation Name="readBits" ReturnType="PROBLEM_T" Visibility="public" Parameters="BIT_KIND_T kind">
+      <ssc:Activity>
+        <ssc:Locals>uint16_t i = 0U;
+uint16_t address = getU16(&amp;request, 8U);
+uint16_t quantity = getU16(&amp;request, 10U);
+uint16_t count = kind == DiscreteInputs ? DISCRETE_INPUT_COUNT : COIL_COUNT;
+uint8_t bits = 0U;
+bool on = false;</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Decision" Id="d1" Name="valid?" />
+        <ssc:Node Kind="Final" Id="f1" Result="IllegalValue" />
+        <ssc:Node Kind="Decision" Id="d2" Name="in range?" />
+        <ssc:Node Kind="Final" Id="f2" Result="IllegalAddress" />
+        <ssc:Node Kind="Action" Id="a" Name="byte count">
+          <ssc:Code>putU8(&amp;reply, (uint8_t)((quantity + 7U) / 8U));</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Merge" Id="m" />
+        <ssc:Node Kind="Decision" Id="d3" Name="more?" />
+        <ssc:Node Kind="Action" Id="b" Name="read one">
+          <ssc:Code>on = kind == DiscreteInputs ? readDiscreteInput(address + i) : readCoil(address + i);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Decision" Id="d4" Name="is it on?" />
+        <ssc:Node Kind="Action" Id="c" Name="set its bit">
+          <ssc:Code>bits |= (uint8_t)(1U &lt;&lt; (i % 8U));</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Merge" Id="m2" />
+        <ssc:Node Kind="Action" Id="n" Name="next">
+          <ssc:Code>i++;</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Decision" Id="d5" Name="byte complete?" />
+        <ssc:Node Kind="Action" Id="e" Name="append the byte">
+          <ssc:Code>putU8(&amp;reply, bits);
+bits = 0U;</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" Result="NoProblem" />
+        <ssc:Edge Id="e1" From="s" To="d1" />
+        <ssc:Edge Id="e2" From="d1" To="f1" Guard="length != 6U || quantity &lt; 1U || quantity &gt; 2000U" />
+        <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+        <ssc:Edge Id="e4" From="d2" To="f2" Guard="address + quantity &gt; count" />
+        <ssc:Edge Id="e5" From="d2" To="a" Guard="else" />
+        <ssc:Edge Id="e6" From="a" To="m" />
+        <ssc:Edge Id="e7" From="m" To="d3" />
+        <ssc:Edge Id="e8" From="d3" To="b" Guard="i &lt; quantity" />
+        <ssc:Edge Id="e9" From="d3" To="f" Guard="else" />
+        <ssc:Edge Id="e10" From="b" To="d4" />
+        <ssc:Edge Id="e11" From="d4" To="c" Guard="on" />
+        <ssc:Edge Id="e12" From="d4" To="m2" Guard="else" />
+        <ssc:Edge Id="e13" From="c" To="m2" />
+        <ssc:Edge Id="e14" From="m2" To="n" />
+        <ssc:Edge Id="e15" From="n" To="d5" />
+        <ssc:Edge Id="e16" From="d5" To="e" Guard="i % 8U == 0U || i == quantity" />
+        <ssc:Edge Id="e17" From="d5" To="m" Guard="else" />
+        <ssc:Edge Id="e18" From="e" To="m" />
+      </ssc:Activity>
+    </ssc:Operation>
+    <ssc:Operation Name="writeCoil" ReturnType="PROBLEM_T" Visibility="public" Parameters="">
+      <ssc:Activity>
+        <ssc:Locals>uint16_t address = getU16(&amp;request, 8U);
+uint16_t value = getU16(&amp;request, 10U);</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Decision" Id="d1" Name="valid?" />
+        <ssc:Node Kind="Final" Id="f1" Result="IllegalValue" />
+        <ssc:Node Kind="Decision" Id="d2" Name="in range?" />
+        <ssc:Node Kind="Final" Id="f2" Result="IllegalAddress" />
+        <ssc:Node Kind="Action" Id="a" Name="write and confirm">
+          <ssc:Code>storeCoil(address, value == COIL_ON);
+putU16(&amp;reply, address);
+putU16(&amp;reply, value);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" Result="NoProblem" />
+        <ssc:Edge Id="e1" From="s" To="d1" />
+        <ssc:Edge Id="e2" From="d1" To="f1" Guard="length != 6U || (value != COIL_ON &amp;&amp; value != COIL_OFF)" />
+        <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+        <ssc:Edge Id="e4" From="d2" To="f2" Guard="address &gt;= COIL_COUNT" />
+        <ssc:Edge Id="e5" From="d2" To="a" Guard="else" />
+        <ssc:Edge Id="e6" From="a" To="f" />
+      </ssc:Activity>
+    </ssc:Operation>
+    <ssc:Operation Name="writeCoils" ReturnType="PROBLEM_T" Visibility="public" Parameters="">
+      <ssc:Activity>
+        <ssc:Locals>uint16_t i = 0U;
+uint16_t address = getU16(&amp;request, 8U);
+uint16_t quantity = getU16(&amp;request, 10U);
+uint16_t byteCount = request.bytes[12];</ssc:Locals>
+        <ssc:Node Kind="Initial" Id="s" />
+        <ssc:Node Kind="Decision" Id="d1" Name="valid?" />
+        <ssc:Node Kind="Final" Id="f1" Result="IllegalValue" />
+        <ssc:Node Kind="Decision" Id="d2" Name="in range?" />
+        <ssc:Node Kind="Final" Id="f2" Result="IllegalAddress" />
+        <ssc:Node Kind="Merge" Id="m" />
+        <ssc:Node Kind="Decision" Id="d3" Name="more?" />
+        <ssc:Node Kind="Action" Id="b" Name="next coil">
+          <ssc:Code>storeCoil(address + i, ((request.bytes[13U + i / 8U] &gt;&gt; (i % 8U)) &amp; 1U) != 0U);
+i++;</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Action" Id="c" Name="confirm">
+          <ssc:Code>putU16(&amp;reply, address);
+putU16(&amp;reply, quantity);</ssc:Code>
+        </ssc:Node>
+        <ssc:Node Kind="Final" Id="f" Result="NoProblem" />
+        <ssc:Edge Id="e1" From="s" To="d1" />
+        <ssc:Edge Id="e2" From="d1" To="f1" Guard="quantity &lt; 1U || quantity &gt; 1968U || byteCount != (quantity + 7U) / 8U || length != 7U + byteCount" />
+        <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+        <ssc:Edge Id="e4" From="d2" To="f2" Guard="address + quantity &gt; COIL_COUNT" />
+        <ssc:Edge Id="e5" From="d2" To="m" Guard="else" />
+        <ssc:Edge Id="e6" From="m" To="d3" />
+        <ssc:Edge Id="e7" From="d3" To="b" Guard="i &lt; quantity" />
+        <ssc:Edge Id="e8" From="d3" To="c" Guard="else" />
+        <ssc:Edge Id="e9" From="b" To="m" />
+        <ssc:Edge Id="e10" From="c" To="f" />
+      </ssc:Activity>
+    </ssc:Operation>
+  </ssc:Operations>
+  <ssc:Defines>
+    <ssc:Define Name="MBAP_SIZE" Value="7U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="LENGTH_MAX" Value="254U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="REGISTER_COUNT" Value="100U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="INPUT_REGISTER_COUNT" Value="2U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="COIL_COUNT" Value="100U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="DISCRETE_INPUT_COUNT" Value="2U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="COIL_ON" Value="0xFF00U" Generate="yes" Visibility="public" />
+    <ssc:Define Name="COIL_OFF" Value="0U" Generate="yes" Visibility="public" />
+  </ssc:Defines>
+  <ssc:Enums>
+    <ssc:Enum Name="PROBLEM_T" Literals="NoProblem = 0, IllegalFunction = 1, IllegalAddress = 2, IllegalValue = 3" Generate="yes" Visibility="public" />
+    <ssc:Enum Name="REGISTER_KIND_T" Literals="HoldingRegisters, InputRegisters" Generate="yes" Visibility="public" />
+    <ssc:Enum Name="BIT_KIND_T" Literals="Coils, DiscreteInputs" Generate="yes" Visibility="public" />
+  </ssc:Enums>
+  <ssc:Header>#include "modbus_ext.h"
+#include "modbus.h"
+#include "connection.h"
+#include "registers.h"</ssc:Header>
+  <ssc:UseTimerService>yes</ssc:UseTimerService>
+  <ssc:InitState Id="i0">
+    <ssc:Transition FromState="i0" ToState="Disconnected" />
+  </ssc:InitState>
+  <ssc:State Name="Disconnected" Id="Disconnected">
+    <ssc:Transition Event="evConnected" FromState="Disconnected" ToState="Connected" />
+  </ssc:State>
+  <ssc:State Name="Connected" Id="Connected">
+    <ssc:Transition Event="evClosed" FromState="Connected" ToState="Disconnected" />
+    <ssc:ExitCode>closeConnection(instanceVar-&gt;inst_id);</ssc:ExitCode>
+    <ssc:InitState Id="i1">
+      <ssc:Transition FromState="i1" ToState="Idle" />
+    </ssc:InitState>
+    <ssc:State Name="Idle" Id="Idle">
+      <ssc:EntryCode>received = 0U;
+wanted = 1U;</ssc:EntryCode>
+      <ssc:Transition Event="evData" FromState="Idle" ToState="Receiving" Action="wanted = MBAP_SIZE;" />
+    </ssc:State>
+    <ssc:State Name="Receiving" Id="Receiving">
+      <ssc:Transition Event="after(2s)" FromState="Receiving" ToState="Disconnected" />
+      <ssc:InitState Id="i2">
+        <ssc:Transition FromState="i2" ToState="Header" />
+      </ssc:InitState>
+      <ssc:State Name="Header" Id="Header">
+        <ssc:Transition Event="evData" FromState="Header" ToState="CheckHeader" Guard="received == wanted" Action="readHeader(instanceVar);" />
+      </ssc:State>
+      <ssc:ChoiceState Name="CheckHeader" Id="CheckHeader">
+        <ssc:Transition FromState="CheckHeader" ToState="Body" Guard="protocolId == 0U &amp;&amp; length &gt;= 2U &amp;&amp; length &lt;= LENGTH_MAX" Action="wanted = 6U + length;" />
+        <ssc:Transition FromState="CheckHeader" ToState="Disconnected" Guard="else" />
+      </ssc:ChoiceState>
+      <ssc:State Name="Body" Id="Body">
+        <ssc:Transition Event="evData" FromState="Body" ToState="Idle" Guard="received == wanted" Action="handleRequest(instanceVar);" />
+      </ssc:State>
+    </ssc:State>
+  </ssc:State>
+</ssc:StateChart>

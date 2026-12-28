@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1545.1" height="700.0" viewBox="-8.0 -8.0 1545.1 700.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="1497.1" height="652.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L1503.1,17.0 Q1512.1,17.0 1512.1,26.0 L1512.1,41.0 Z" fill="#f8e9c3"/>
+  <text x="764.5" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">PROBLEM_T writeRegisters()</text>
+  <line x1="17.0" y1="41.0" x2="1512.1" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint16_t i = 0U;</text>
+  <text x="24.0" y="70.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint16_t address = getU16(&amp;request, 8U);</text>
+  <text x="24.0" y="86.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint16_t quantity = getU16(&amp;request, 10U);</text>
+  <text x="24.0" y="102.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint16_t byteCount = request.bytes[12];</text>
+  <line x1="17.0" y1="109.0" x2="1512.1" y2="109.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="1497.1" height="652.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="783.2" cy="148.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <polygon points="783.2,178.0 792.2,187.0 783.2,196.0 774.2,187.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="783.2" cy="262.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="783.2" cy="262.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="783.2" y="291.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return IllegalValue</text>
+  <polygon points="887.1,264.5 896.1,273.5 887.1,282.5 878.1,273.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="887.1" cy="369.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="887.1" cy="369.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="887.1" y="398.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return IllegalAddress</text>
+  <polygon points="1107.7,368.3 1116.7,377.3 1107.7,386.3 1098.7,377.3" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <polygon points="1107.7,424.0 1116.7,433.0 1107.7,442.0 1098.7,433.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="809.1" y="505.0" width="448.0" height="76.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M810.1,530.0 L810.1,517.0 Q810.1,506.0 821.1,506.0 L1245.1,506.0 Q1256.1,506.0 1256.1,517.0 L1256.1,530.0 Z" fill="#f7e5b7"/>
+  <text x="1033.1" y="523.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">next register</text>
+  <line x1="810.1" y1="530.0" x2="1256.1" y2="530.0" stroke="#000" stroke-width="1"/>
+  <text x="817.1" y="543.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">storeRegister(address + i, getU16(&amp;request, 13U + 2U * i));</text>
+  <text x="817.1" y="559.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">i++;</text>
+  <rect x="809.1" y="505.0" width="448.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="1283.1" y="505.0" width="208.0" height="76.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1284.1,530.0 L1284.1,517.0 Q1284.1,506.0 1295.1,506.0 L1479.1,506.0 Q1490.1,506.0 1490.1,517.0 L1490.1,530.0 Z" fill="#f7e5b7"/>
+  <text x="1387.1" y="523.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">confirm</text>
+  <line x1="1284.1" y1="530.0" x2="1490.1" y2="530.0" stroke="#000" stroke-width="1"/>
+  <text x="1291.1" y="543.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">putU16(&amp;reply, address);</text>
+  <text x="1291.1" y="559.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">putU16(&amp;reply, quantity);</text>
+  <rect x="1283.1" y="505.0" width="208.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="1387.1" cy="612.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="1387.1" cy="612.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="1387.1" y="641.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return NoProblem</text>
+  <path d="M783.2,157.0 L783.2,177.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M783.2,197.0 L783.2,251.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M793.2,187.0 L887.1,187.0 L887.1,263.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M887.1,283.5 L887.1,358.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M897.1,273.5 L1107.7,273.5 L1107.7,367.3" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1107.7,387.3 L1107.7,423.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1107.7,443.0 L1107.7,505.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1117.7,433.0 L1387.1,433.0 L1387.1,505.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M958.4,505.0 L958.4,491.0 L978.9,491.0 L978.9,377.3 L1098.7,377.3" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1387.1,581.0 L1387.1,601.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="778.3" y="227.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[quantity &lt; 1U || quantity &gt; 123U || length != 7U + 2U * quantity || byteCount != 2U * quantity]</text>
+  <line x1="778.3" y1="222.8" x2="783.2" y2="222.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="783.2" cy="222.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="840.1" y="182.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="882.2" y="323.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[address + quantity &gt; REGISTER_COUNT]</text>
+  <line x1="882.2" y1="319.6" x2="887.1" y2="319.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="887.1" cy="319.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="1002.4" y="268.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1112.6" y="477.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[i &lt; quantity]</text>
+  <line x1="1112.6" y1="472.8" x2="1107.7" y2="472.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1107.7" cy="472.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1252.4" y="428.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>
