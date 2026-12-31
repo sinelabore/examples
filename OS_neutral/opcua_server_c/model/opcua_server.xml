@@ -1,0 +1,2952 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ssc:StateChart xmlns:ssc="http://www.sinelabore.com/SSC/1_0" Version="1.2">
+  <!--This file is generated - do not edit manually-->
+  <!--Generated on: Thu Dec 31 07:50:43 CET 2026 / 8.7-->
+  <ssc:Dimensions H="792" W="1482" BA="37" DW="634" NO="581" TV="180" OC="no" ST="376" />
+  <ssc:Class Name="opcua">
+    <ssc:Attributes>
+      <ssc:Attribute DataType="BUFFER_T" VariableName="request" DefaultValue="{{0U}, 0U, 0U, 0U, false}" Visibility="public" />
+      <ssc:Attribute DataType="BUFFER_T" VariableName="reply" DefaultValue="{{0U}, 0U, 0U, 0U, false}" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="wanted" DefaultValue="HEADER_SIZE" Visibility="public" />
+      <ssc:Attribute DataType="VERDICT_T" VariableName="verdict" DefaultValue="Accepted" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="error" DefaultValue="Good" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="clientVersion" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="receiveSize" DefaultValue="BUFFER_SIZE" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="sendSize" DefaultValue="BUFFER_SIZE" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="channelId" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="tokenId" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="tokenExpires" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="previousToken" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="previousExpires" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="lifetime" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="channelLife" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="bool" VariableName="sequenceKnown" DefaultValue="false" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="receiveSequence" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="sendSequence" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="requestId" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="requestHandle" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="authToken" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="patience" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="service" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="BROWSE_T" VariableName="query" DefaultValue="{0U, NULL, 0U, 0U, false, 0U, 0U, 0U, 0U}" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="login" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="bool" VariableName="pointUsed" DefaultValue="false" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="stamps" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="SECURITY_T" VariableName="security" DefaultValue="{0}" Visibility="public" />
+    </ssc:Attributes>
+    <ssc:Operations>
+      <ssc:Operation Name="startConnection" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>wanted = HEADER_SIZE;
+request.count = 0U;
+channelId = 0U;
+tokenId = 0U;
+previousToken = 0U;
+sequenceKnown = false;
+sendSequence = 0U;
+endSecurity(&amp;security);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="refuse" ReturnType="VERDICT_T" Visibility="public" Parameters="uint32_t status">
+        <ssc:Body>error = status;
+return Refused;</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="fault" ReturnType="VERDICT_T" Visibility="public" Parameters="uint32_t status">
+        <ssc:Body>error = status;
+return Faulted;</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="nextMessage" ReturnType="OPCUA_EVENT_T" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t size = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="enough bytes?" />
+          <ssc:Node Kind="Final" Id="f1" Result="OPCUA_NO_MSG" />
+          <ssc:Node Kind="Decision" Id="d2" Name="only the header?" />
+          <ssc:Node Kind="Action" Id="h" Name="read the size">
+            <ssc:Code>request.bad = false;
+request.size = HEADER_SIZE;
+request.at = 4U;
+size = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d3" Name="known type?" />
+          <ssc:Node Kind="Action" Id="x1" Name="type invalid">
+            <ssc:Code>error = BadTcpMessageTypeInvalid;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d4" Name="size possible?" />
+          <ssc:Node Kind="Action" Id="x2" Name="too large">
+            <ssc:Code>error = BadTcpMessageTooLarge;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="x3" Name="too small">
+            <ssc:Code>error = BadDecodingError;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="fx" Result="evInvalid" />
+          <ssc:Node Kind="Action" Id="r" Name="wait for the rest">
+            <ssc:Code>wanted = size;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f2" Result="OPCUA_NO_MSG" />
+          <ssc:Node Kind="Action" Id="c" Name="complete">
+            <ssc:Code>request.size = request.count;
+request.at = HEADER_SIZE;
+request.count = 0U;
+wanted = HEADER_SIZE;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d5" Name="which type?" />
+          <ssc:Node Kind="Final" Id="t1" Result="evHello" />
+          <ssc:Node Kind="Final" Id="t2" Result="evOpen" />
+          <ssc:Node Kind="Final" Id="t3" Result="evClose" />
+          <ssc:Node Kind="Final" Id="t4" Result="evMessage" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="f1" Guard="request.count &lt; wanted" />
+          <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+          <ssc:Edge Id="e4" From="d2" To="h" Guard="wanted == HEADER_SIZE" />
+          <ssc:Edge Id="e5" From="h" To="d3" />
+          <ssc:Edge Id="e6" From="d3" To="x1" Guard="!isKnownType(&amp;request)" />
+          <ssc:Edge Id="e7" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e8" From="d4" To="x2" Guard="size &gt; BUFFER_SIZE" />
+          <ssc:Edge Id="e9" From="d4" To="x3" Guard="size &lt;= HEADER_SIZE" />
+          <ssc:Edge Id="e10" From="d4" To="r" Guard="else" />
+          <ssc:Edge Id="e11" From="x1" To="m" />
+          <ssc:Edge Id="e12" From="x2" To="m" />
+          <ssc:Edge Id="e13" From="x3" To="m" />
+          <ssc:Edge Id="e14" From="m" To="fx" />
+          <ssc:Edge Id="e15" From="r" To="f2" />
+          <ssc:Edge Id="e16" From="d2" To="c" Guard="else" />
+          <ssc:Edge Id="e17" From="c" To="d5" />
+          <ssc:Edge Id="e18" From="d5" To="t1" Guard="isType(&amp;request, &quot;HEL&quot;)" />
+          <ssc:Edge Id="e19" From="d5" To="t2" Guard="isType(&amp;request, &quot;OPN&quot;)" />
+          <ssc:Edge Id="e20" From="d5" To="t3" Guard="isType(&amp;request, &quot;CLO&quot;)" />
+          <ssc:Edge Id="e21" From="d5" To="t4" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="checkHello" ReturnType="VERDICT_T" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t clientReceives = 0U;
+uint32_t clientSends = 0U;
+bool urlValid = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read">
+            <ssc:Code>clientVersion = getU32(&amp;request);
+clientReceives = getU32(&amp;request);
+clientSends = getU32(&amp;request);
+(void)getU32(&amp;request); /* the largest message and the most chunks: ours always fit */
+(void)getU32(&amp;request);
+urlValid = getEndpointUrl(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="refuse(instanceVar, BadDecodingError)" />
+          <ssc:Node Kind="Decision" Id="d3" Name="URL valid?" />
+          <ssc:Node Kind="Final" Id="f3" Result="refuse(instanceVar, BadTcpEndpointUrlInvalid)" />
+          <ssc:Node Kind="Decision" Id="d4" Name="buffers large enough?" />
+          <ssc:Node Kind="Final" Id="f4" Result="refuse(instanceVar, BadTcpMessageTooLarge)" />
+          <ssc:Node Kind="Action" Id="n5" Name="agree on the sizes">
+            <ssc:Code>receiveSize = clientSends &lt; BUFFER_SIZE ? clientSends : BUFFER_SIZE;
+sendSize = clientReceives &lt; BUFFER_SIZE ? clientReceives : BUFFER_SIZE;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Accepted" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="!urlValid" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="clientReceives &lt; BUFFER_SIZE_MIN || clientSends &lt; BUFFER_SIZE_MIN" />
+          <ssc:Edge Id="e8" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e9" From="n5" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="checkOpen" ReturnType="VERDICT_T" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t id = 0U;
+SECURITY_HEADER_T header = {POLICY_NONE, NULL, 0U, NULL, 0U};
+uint32_t problem = Good;
+bool nonceValid = false;
+bool inSequence = false;
+uint32_t type = 0U;
+uint32_t version = 0U;
+uint32_t requestType = 0U;
+uint32_t mode = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="security header">
+            <ssc:Code>id = getU32(&amp;request);
+getSecurityHeader(&amp;request, &amp;header);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="refuse(instanceVar, BadDecodingError)" />
+          <ssc:Node Kind="Decision" Id="d3" Name="this channel?" />
+          <ssc:Node Kind="Final" Id="f3" Result="refuse(instanceVar, BadTcpSecureChannelUnknown)" />
+          <ssc:Node Kind="Call" Id="n4" Name="may it be opened, and decrypted?" Operation="unlockOpen" Arguments="&amp;header" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="unlocked?" />
+          <ssc:Node Kind="Final" Id="f5" Result="refuse(instanceVar, problem)" />
+          <ssc:Node Kind="Call" Id="n6" Name="sequence number" Operation="checkSequence" Result="inSequence" />
+          <ssc:Node Kind="Decision" Id="d7" Name="in sequence?" />
+          <ssc:Node Kind="Final" Id="f7" Result="refuse(instanceVar, BadSecurityChecksFailed)" />
+          <ssc:Node Kind="Action" Id="n8" Name="read the request">
+            <ssc:Code>type = getTypeId(&amp;request);
+requestHandle = getRequestHeader(&amp;request, &amp;authToken, &amp;patience);
+version = getU32(&amp;request);
+requestType = getU32(&amp;request);
+mode = getU32(&amp;request);
+nonceValid = getOpenNonce(&amp;request, &amp;security) || !security.on; /* no meaning without encryption */
+lifetime = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d9" Name="an OpenSecureChannel request?" />
+          <ssc:Node Kind="Final" Id="f9" Result="fault(instanceVar, BadDecodingError)" />
+          <ssc:Node Kind="Decision" Id="d10" Name="version of the Hello?" />
+          <ssc:Node Kind="Final" Id="f10" Result="refuse(instanceVar, BadProtocolVersionUnsupported)" />
+          <ssc:Node Kind="Decision" Id="d11" Name="open once, then renew?" />
+          <ssc:Node Kind="Final" Id="f11" Result="fault(instanceVar, BadRequestTypeInvalid)" />
+          <ssc:Node Kind="Decision" Id="d12" Name="the mode that belongs to it?" />
+          <ssc:Node Kind="Final" Id="f12" Result="fault(instanceVar, BadSecurityModeRejected)" />
+          <ssc:Node Kind="Decision" Id="d13" Name="nonce valid?" />
+          <ssc:Node Kind="Final" Id="f13" Result="fault(instanceVar, BadNonceInvalid)" />
+          <ssc:Node Kind="Final" Id="end" Result="Accepted" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="id != channelId" />
+          <ssc:Edge Id="e6" From="d3" To="n4" Guard="else" />
+          <ssc:Edge Id="e7" From="n4" To="d5" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="problem != Good" />
+          <ssc:Edge Id="e9" From="d5" To="n6" Guard="else" />
+          <ssc:Edge Id="e10" From="n6" To="d7" />
+          <ssc:Edge Id="e11" From="d7" To="f7" Guard="!inSequence" />
+          <ssc:Edge Id="e12" From="d7" To="n8" Guard="else" />
+          <ssc:Edge Id="e13" From="n8" To="d9" />
+          <ssc:Edge Id="e14" From="d9" To="f9" Guard="request.bad || type != OPEN_REQUEST" />
+          <ssc:Edge Id="e15" From="d9" To="d10" Guard="else" />
+          <ssc:Edge Id="e16" From="d10" To="f10" Guard="version != clientVersion" />
+          <ssc:Edge Id="e17" From="d10" To="d11" Guard="else" />
+          <ssc:Edge Id="e18" From="d11" To="f11" Guard="requestType != (channelId == 0U ? TOKEN_ISSUE : TOKEN_RENEW)" />
+          <ssc:Edge Id="e19" From="d11" To="d12" Guard="else" />
+          <ssc:Edge Id="e20" From="d12" To="f12" Guard="mode != (security.on ? MODE_SIGN_AND_ENCRYPT : MODE_NONE)" />
+          <ssc:Edge Id="e21" From="d12" To="d13" Guard="else" />
+          <ssc:Edge Id="e22" From="d13" To="f13" Guard="!nonceValid" />
+          <ssc:Edge Id="e23" From="d13" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="unlockOpen" ReturnType="uint32_t" Visibility="public" Parameters="const SECURITY_HEADER_T * header">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t problem = Good;
+bool opened = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="as when the channel was opened?" />
+          <ssc:Node Kind="Final" Id="f1" Result="BadSecurityPolicyRejected" />
+          <ssc:Node Kind="Decision" Id="d2" Name="encrypted?" />
+          <ssc:Node Kind="Final" Id="f2" Result="Good" />
+          <ssc:Node Kind="Decision" Id="d3" Name="the encryption we have and want?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadSecurityPolicyRejected" />
+          <ssc:Node Kind="Decision" Id="d4" Name="can the client take our answer?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadTcpMessageTooLarge" />
+          <ssc:Node Kind="Decision" Id="d5" Name="for our certificate?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadCertificateInvalid" />
+          <ssc:Node Kind="Decision" Id="d6" Name="still the same client?" />
+          <ssc:Node Kind="Final" Id="f6" Result="refuseMessage()" />
+          <ssc:Node Kind="Action" Id="n7" Name="look at its certificate">
+            <ssc:Code>problem = admitClient(&amp;security, header);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="trusted and valid?" />
+          <ssc:Node Kind="Final" Id="f8" Result="refuseClient(header, problem)" />
+          <ssc:Node Kind="Action" Id="n9" Name="decrypt it and check the signature">
+            <ssc:Code>opened = openAsymmetric(&amp;request, ownKey(), &amp;security.client);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d10" Name="encrypted for us and signed by it?" />
+          <ssc:Node Kind="Final" Id="f10" Result="refuseMessage()" />
+          <ssc:Node Kind="Action" Id="n11" Name="from now on everything is encrypted">
+            <ssc:Code>startSecurity(&amp;security, header);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="f1" Guard="channelId != 0U &amp;&amp; (header-&gt;policy != POLICY_NONE) != security.on" />
+          <ssc:Edge Id="e3" From="d1" To="d2" Guard="else" />
+          <ssc:Edge Id="e4" From="d2" To="f2" Guard="header-&gt;policy == POLICY_NONE" />
+          <ssc:Edge Id="e5" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e6" From="d3" To="f3" Guard="header-&gt;policy == POLICY_OTHER || !isEncryptionRequired()" />
+          <ssc:Edge Id="e7" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e8" From="d4" To="f4" Guard="channelId == 0U &amp;&amp; sendSize &lt; BUFFER_SIZE" />
+          <ssc:Edge Id="e9" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e10" From="d5" To="f5" Guard="!isOurThumbprint(header)" />
+          <ssc:Edge Id="e11" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e12" From="d6" To="f6" Guard="channelId != 0U &amp;&amp; !isSameClient(&amp;security, header-&gt;certificate, header-&gt;certificateLength)" />
+          <ssc:Edge Id="e13" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e14" From="n7" To="d8" />
+          <ssc:Edge Id="e15" From="d8" To="f8" Guard="problem != Good" />
+          <ssc:Edge Id="e16" From="d8" To="n9" Guard="else" />
+          <ssc:Edge Id="e17" From="n9" To="d10" />
+          <ssc:Edge Id="e18" From="d10" To="f10" Guard="!opened" />
+          <ssc:Edge Id="e19" From="d10" To="n11" Guard="else" />
+          <ssc:Edge Id="e20" From="n11" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="checkMessage" ReturnType="VERDICT_T" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t id = 0U;
+uint32_t token = 0U;
+bool tokenValid = false;
+bool opened = false;
+bool inSequence = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="security header">
+            <ssc:Code>id = getU32(&amp;request);
+token = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="refuse(instanceVar, BadDecodingError)" />
+          <ssc:Node Kind="Decision" Id="d3" Name="this channel?" />
+          <ssc:Node Kind="Final" Id="f3" Result="refuse(instanceVar, BadTcpSecureChannelUnknown)" />
+          <ssc:Node Kind="Call" Id="n4" Name="token" Operation="checkToken" Arguments="token" Result="tokenValid" />
+          <ssc:Node Kind="Decision" Id="d5" Name="token valid?" />
+          <ssc:Node Kind="Final" Id="f5" Result="refuse(instanceVar, BadSecureChannelTokenUnknown)" />
+          <ssc:Node Kind="Action" Id="n6" Name="decrypt it and check the signature">
+            <ssc:Code>opened = !security.on || openSymmetric(&amp;request, token == tokenId ? &amp;security.receive : &amp;security.previousReceive);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d7" Name="encrypted and signed with its keys?" />
+          <ssc:Node Kind="Final" Id="f7" Result="refuse(instanceVar, refuseMessage())" />
+          <ssc:Node Kind="Action" Id="n8" Name="the client uses this token">
+            <ssc:Code>if (token == tokenId) {
+	previousToken = 0U;
+}</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="n9" Name="sequence number" Operation="checkSequence" Result="inSequence" />
+          <ssc:Node Kind="Decision" Id="d10" Name="in sequence?" />
+          <ssc:Node Kind="Final" Id="f10" Result="refuse(instanceVar, BadSecurityChecksFailed)" />
+          <ssc:Node Kind="Decision" Id="d11" Name="aborted by the client?" />
+          <ssc:Node Kind="Final" Id="f11" Result="Ignored" />
+          <ssc:Node Kind="Decision" Id="d12" Name="in one chunk?" />
+          <ssc:Node Kind="Final" Id="f12" Result="refuse(instanceVar, BadRequestTooLarge)" />
+          <ssc:Node Kind="Action" Id="n13" Name="read the request">
+            <ssc:Code>service = getTypeId(&amp;request);
+requestHandle = getRequestHeader(&amp;request, &amp;authToken, &amp;patience);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d14" Name="request readable?" />
+          <ssc:Node Kind="Final" Id="f14" Result="fault(instanceVar, BadDecodingError)" />
+          <ssc:Node Kind="Final" Id="end" Result="Accepted" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="id != channelId" />
+          <ssc:Edge Id="e6" From="d3" To="n4" Guard="else" />
+          <ssc:Edge Id="e7" From="n4" To="d5" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="!tokenValid" />
+          <ssc:Edge Id="e9" From="d5" To="n6" Guard="else" />
+          <ssc:Edge Id="e10" From="n6" To="d7" />
+          <ssc:Edge Id="e11" From="d7" To="f7" Guard="!opened" />
+          <ssc:Edge Id="e12" From="d7" To="n8" Guard="else" />
+          <ssc:Edge Id="e13" From="n8" To="n9" />
+          <ssc:Edge Id="e14" From="n9" To="d10" />
+          <ssc:Edge Id="e15" From="d10" To="f10" Guard="!inSequence" />
+          <ssc:Edge Id="e16" From="d10" To="d11" Guard="else" />
+          <ssc:Edge Id="e17" From="d11" To="f11" Guard="request.bytes[3] == 'A'" />
+          <ssc:Edge Id="e18" From="d11" To="d12" Guard="else" />
+          <ssc:Edge Id="e19" From="d12" To="f12" Guard="request.bytes[3] == 'C'" />
+          <ssc:Edge Id="e20" From="d12" To="n13" Guard="else" />
+          <ssc:Edge Id="e21" From="n13" To="d14" />
+          <ssc:Edge Id="e22" From="d14" To="f14" Guard="request.bad" />
+          <ssc:Edge Id="e23" From="d14" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="checkToken" ReturnType="bool" Visibility="public" Parameters="uint32_t token">
+        <ssc:Activity>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="which token?" />
+          <ssc:Node Kind="Final" Id="f1" Result="!isOver(tokenExpires)" />
+          <ssc:Node Kind="Final" Id="f2" Result="!isOver(previousExpires)" />
+          <ssc:Node Kind="Final" Id="f3" Result="false" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="f1" Guard="token == tokenId" />
+          <ssc:Edge Id="e3" From="d1" To="f2" Guard="previousToken != 0U &amp;&amp; token == previousToken" />
+          <ssc:Edge Id="e4" From="d1" To="f3" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="checkSequence" ReturnType="bool" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t number = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="read">
+            <ssc:Code>number = getU32(&amp;request);
+requestId = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d1" Name="the next one?" />
+          <ssc:Node Kind="Final" Id="f1" Result="false" />
+          <ssc:Node Kind="Action" Id="b" Name="keep it">
+            <ssc:Code>receiveSequence = number;
+sequenceKnown = true;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f2" Result="!request.bad" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="d1" />
+          <ssc:Edge Id="e3" From="d1" To="f1" Guard="sequenceKnown &amp;&amp; number != receiveSequence + 1U &amp;&amp; !(receiveSequence &gt; SEQUENCE_WRAP &amp;&amp; number &lt; 1024U)" />
+          <ssc:Edge Id="e4" From="d1" To="b" Guard="else" />
+          <ssc:Edge Id="e5" From="b" To="f2" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="grantToken" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="new channel?" />
+          <ssc:Node Kind="Action" Id="a" Name="open it">
+            <ssc:Code>channelId = newChannelId();
+if (security.on) {
+	sendSize -= SEAL_SIZE; /* a message grows by so much */
+}</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="b" Name="keep the old token until the new one is used">
+            <ssc:Code>previousToken = tokenId;
+previousExpires = tokenExpires;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Action" Id="c" Name="new token">
+            <ssc:Code>tokenId++;
+if (lifetime == 0U || lifetime &gt; LIFETIME_MAX) {
+	lifetime = LIFETIME_MAX;
+} else if (lifetime &lt; LIFETIME_MIN) {
+	lifetime = LIFETIME_MIN;
+}
+tokenExpires = clockMs() + lifetime;
+channelLife = lifetime + lifetime / 4U;
+if (security.on) {
+	renewKeys(&amp;security);
+}</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="a" Guard="channelId == 0U" />
+          <ssc:Edge Id="e3" From="d1" To="b" Guard="else" />
+          <ssc:Edge Id="e4" From="a" To="m" />
+          <ssc:Edge Id="e5" From="b" To="m" />
+          <ssc:Edge Id="e6" From="m" To="c" />
+          <ssc:Edge Id="e7" From="c" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="sendAcknowledge" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>beginMessage(&amp;reply, "ACK");
+putU32(&amp;reply, PROTOCOL_VERSION);
+putU32(&amp;reply, receiveSize);
+putU32(&amp;reply, sendSize);
+putU32(&amp;reply, receiveSize); /* the largest message: one chunk */
+putU32(&amp;reply, 1U);
+endMessage(&amp;reply);
+sendReply(instanceVar-&gt;inst_id, &amp;reply);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="sendError" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>beginMessage(&amp;reply, "ERR");
+putU32(&amp;reply, error);
+putNullString(&amp;reply); /* the reason: the code says it */
+endMessage(&amp;reply);
+sendReply(instanceVar-&gt;inst_id, &amp;reply);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="beginOpenReply" ReturnType="void" Visibility="public" Parameters="uint32_t type, uint32_t result">
+        <ssc:Body>beginMessage(&amp;reply, "OPN");
+putU32(&amp;reply, channelId);
+putSecurityHeader(&amp;reply, &amp;security);
+putU32(&amp;reply, nextSequence(&amp;sendSequence));
+putU32(&amp;reply, requestId);
+putTypeId(&amp;reply, type);
+putResponseHeader(&amp;reply, requestHandle, result);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="sendOpenResponse" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>beginOpenReply(instanceVar, OPEN_RESPONSE, Good);
+putU32(&amp;reply, PROTOCOL_VERSION);
+putU32(&amp;reply, channelId);
+putU32(&amp;reply, tokenId);
+putNow(&amp;reply);
+putU32(&amp;reply, lifetime);
+if (security.on) {
+	putNonce(&amp;reply, &amp;security.serverNonce);
+} else {
+	putNullString(&amp;reply);
+}
+finishOpenReply(instanceVar);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="finishOpenReply" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>endMessage(&amp;reply);
+if (security.on) {
+	sealAsymmetric(&amp;reply, ownKey(), &amp;security.client);
+}
+sendReply(instanceVar-&gt;inst_id, &amp;reply);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="sendOpenFault" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>beginOpenReply(instanceVar, SERVICE_FAULT, error);
+finishOpenReply(instanceVar);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="beginReply" ReturnType="void" Visibility="public" Parameters="uint32_t type, uint32_t result">
+        <ssc:Body>beginMessage(&amp;reply, "MSG");
+putU32(&amp;reply, channelId);
+putU32(&amp;reply, previousToken != 0U ? previousToken : tokenId);
+putU32(&amp;reply, 0U); /* the sequence number: when it is sent */
+putU32(&amp;reply, requestId);
+putTypeId(&amp;reply, type);
+putResponseHeader(&amp;reply, requestHandle, result);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="sendFault" ReturnType="void" Visibility="public" Parameters="uint32_t status">
+        <ssc:Body>beginReply(instanceVar, SERVICE_FAULT, status);
+finishReply(instanceVar);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="finishReply" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>setU32(&amp;reply, SEQUENCE_AT, nextSequence(&amp;sendSequence)); /* only now: a reply begun may be given up */
+endMessage(&amp;reply);
+if (security.on) {
+	sealSymmetric(&amp;reply, previousToken != 0U ? &amp;security.previousSend : &amp;security.send);
+}
+sendReply(instanceVar-&gt;inst_id, &amp;reply);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="handleService" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t problem = Good;
+SESSION_INSTANCEDATA_T *s = NULL;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="which service?" />
+          <ssc:Node Kind="Call" Id="e" Name="GetEndpoints" Operation="getEndpoints" Result="problem" />
+          <ssc:Node Kind="Call" Id="c" Name="CreateSession" Operation="createSession" Result="problem" />
+          <ssc:Node Kind="Call" Id="a" Name="ActivateSession" Operation="activateSession" Result="problem" />
+          <ssc:Node Kind="Call" Id="x" Name="CloseSession" Operation="closeSession" Result="problem" />
+          <ssc:Node Kind="Call" Id="b" Name="Browse" Operation="browse" Result="problem" />
+          <ssc:Node Kind="Call" Id="bn" Name="BrowseNext" Operation="browseNext" Result="problem" />
+          <ssc:Node Kind="Call" Id="rd" Name="Read" Operation="readValues" Result="problem" />
+          <ssc:Node Kind="Call" Id="wr" Name="Write" Operation="writeValues" Result="problem" />
+          <ssc:Node Kind="Call" Id="fs" Name="FindServers" Operation="findServers" Result="problem" />
+          <ssc:Node Kind="Call" Id="tr" Name="TranslateBrowsePathsToNodeIds" Operation="translatePaths" Result="problem" />
+          <ssc:Node Kind="Call" Id="rn" Name="RegisterNodes" Operation="registerNodes" Result="problem" />
+          <ssc:Node Kind="Call" Id="un" Name="UnregisterNodes" Operation="unregisterNodes" Result="problem" />
+          <ssc:Node Kind="Call" Id="cs" Name="CreateSubscription" Operation="createSubscription" Result="problem" />
+          <ssc:Node Kind="Call" Id="ms" Name="ModifySubscription" Operation="modifySubscription" Result="problem" />
+          <ssc:Node Kind="Call" Id="sp" Name="SetPublishingMode" Operation="setPublishingMode" Result="problem" />
+          <ssc:Node Kind="Call" Id="pu" Name="Publish" Operation="publish" Result="problem" />
+          <ssc:Node Kind="Call" Id="rp" Name="Republish" Operation="republish" Result="problem" />
+          <ssc:Node Kind="Call" Id="ds" Name="DeleteSubscriptions" Operation="deleteSubscriptions" Result="problem" />
+          <ssc:Node Kind="Call" Id="ci" Name="CreateMonitoredItems" Operation="createItems" Result="problem" />
+          <ssc:Node Kind="Call" Id="mi" Name="ModifyMonitoredItems" Operation="modifyItems" Result="problem" />
+          <ssc:Node Kind="Call" Id="sm" Name="SetMonitoringMode" Operation="setMonitoringMode" Result="problem" />
+          <ssc:Node Kind="Call" Id="di" Name="DeleteMonitoredItems" Operation="deleteItems" Result="problem" />
+          <ssc:Node Kind="Call" Id="o" Name="any other" Operation="otherService" Result="problem" />
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Decision" Id="d2" Name="done?" />
+          <ssc:Node Kind="Action" Id="f1" Name="service fault">
+            <ssc:Code>sendFault(instanceVar, problem);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="f2" Name="reply too large">
+            <ssc:Code>sendFault(instanceVar, BadResponseTooLarge);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="send" Name="send the reply">
+            <ssc:Code>finishReply(instanceVar);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m2" />
+          <ssc:Node Kind="Action" Id="who" Name="whose request was it?">
+            <ssc:Code>s = findSession(authToken);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d3" Name="may a Publish request be answered now?" />
+          <ssc:Node Kind="Action" Id="serve" Name="answer it">
+            <ssc:Code>servePublish(s);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m3" />
+          <ssc:Node Kind="Final" Id="end" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="e" Guard="service == GET_ENDPOINTS_REQUEST" />
+          <ssc:Edge Id="e3" From="d1" To="c" Guard="service == CREATE_SESSION_REQUEST" />
+          <ssc:Edge Id="e4" From="d1" To="a" Guard="service == ACTIVATE_SESSION_REQUEST" />
+          <ssc:Edge Id="e5" From="d1" To="x" Guard="service == CLOSE_SESSION_REQUEST" />
+          <ssc:Edge Id="e6" From="d1" To="b" Guard="service == BROWSE_REQUEST" />
+          <ssc:Edge Id="e7" From="d1" To="bn" Guard="service == BROWSE_NEXT_REQUEST" />
+          <ssc:Edge Id="e8" From="d1" To="rd" Guard="service == READ_REQUEST" />
+          <ssc:Edge Id="e9" From="d1" To="wr" Guard="service == WRITE_REQUEST" />
+          <ssc:Edge Id="e10" From="d1" To="fs" Guard="service == FIND_SERVERS_REQUEST" />
+          <ssc:Edge Id="e11" From="d1" To="tr" Guard="service == TRANSLATE_REQUEST" />
+          <ssc:Edge Id="e12" From="d1" To="rn" Guard="service == REGISTER_NODES_REQUEST" />
+          <ssc:Edge Id="e13" From="d1" To="un" Guard="service == UNREGISTER_NODES_REQUEST" />
+          <ssc:Edge Id="e14" From="d1" To="cs" Guard="service == CREATE_SUBSCRIPTION_REQUEST" />
+          <ssc:Edge Id="e15" From="d1" To="ms" Guard="service == MODIFY_SUBSCRIPTION_REQUEST" />
+          <ssc:Edge Id="e16" From="d1" To="sp" Guard="service == SET_PUBLISHING_MODE_REQUEST" />
+          <ssc:Edge Id="e17" From="d1" To="pu" Guard="service == PUBLISH_REQUEST" />
+          <ssc:Edge Id="e18" From="d1" To="rp" Guard="service == REPUBLISH_REQUEST" />
+          <ssc:Edge Id="e19" From="d1" To="ds" Guard="service == DELETE_SUBSCRIPTIONS_REQUEST" />
+          <ssc:Edge Id="e20" From="d1" To="ci" Guard="service == CREATE_ITEMS_REQUEST" />
+          <ssc:Edge Id="e21" From="d1" To="mi" Guard="service == MODIFY_ITEMS_REQUEST" />
+          <ssc:Edge Id="e22" From="d1" To="sm" Guard="service == SET_MONITORING_MODE_REQUEST" />
+          <ssc:Edge Id="e23" From="d1" To="di" Guard="service == DELETE_ITEMS_REQUEST" />
+          <ssc:Edge Id="e24" From="d1" To="o" Guard="else" />
+          <ssc:Edge Id="e25" From="e" To="m" />
+          <ssc:Edge Id="e26" From="c" To="m" />
+          <ssc:Edge Id="e27" From="a" To="m" />
+          <ssc:Edge Id="e28" From="x" To="m" />
+          <ssc:Edge Id="e29" From="b" To="m" />
+          <ssc:Edge Id="e30" From="bn" To="m" />
+          <ssc:Edge Id="e31" From="rd" To="m" />
+          <ssc:Edge Id="e32" From="wr" To="m" />
+          <ssc:Edge Id="e33" From="fs" To="m" />
+          <ssc:Edge Id="e34" From="tr" To="m" />
+          <ssc:Edge Id="e35" From="rn" To="m" />
+          <ssc:Edge Id="e36" From="un" To="m" />
+          <ssc:Edge Id="e37" From="cs" To="m" />
+          <ssc:Edge Id="e38" From="ms" To="m" />
+          <ssc:Edge Id="e39" From="sp" To="m" />
+          <ssc:Edge Id="e40" From="pu" To="m" />
+          <ssc:Edge Id="e41" From="rp" To="m" />
+          <ssc:Edge Id="e42" From="ds" To="m" />
+          <ssc:Edge Id="e43" From="ci" To="m" />
+          <ssc:Edge Id="e44" From="mi" To="m" />
+          <ssc:Edge Id="e45" From="sm" To="m" />
+          <ssc:Edge Id="e46" From="di" To="m" />
+          <ssc:Edge Id="e47" From="o" To="m" />
+          <ssc:Edge Id="e48" From="m" To="d2" />
+          <ssc:Edge Id="e49" From="d2" To="m2" Guard="problem == LATER" />
+          <ssc:Edge Id="e50" From="d2" To="f1" Guard="problem != Good" />
+          <ssc:Edge Id="e51" From="d2" To="f2" Guard="reply.bad || reply.count &gt; sendSize" />
+          <ssc:Edge Id="e52" From="d2" To="send" Guard="else" />
+          <ssc:Edge Id="e53" From="f1" To="m2" />
+          <ssc:Edge Id="e54" From="f2" To="m2" />
+          <ssc:Edge Id="e55" From="send" To="m2" />
+          <ssc:Edge Id="e56" From="m2" To="who" />
+          <ssc:Edge Id="e57" From="who" To="d3" />
+          <ssc:Edge Id="e58" From="d3" To="serve" Guard="s != NULL &amp;&amp; (service == PUBLISH_REQUEST || service == DELETE_SUBSCRIPTIONS_REQUEST)" />
+          <ssc:Edge Id="e59" From="d3" To="m3" Guard="else" />
+          <ssc:Edge Id="e60" From="serve" To="m3" />
+          <ssc:Edge Id="e61" From="m3" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="getEndpoints" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>bool served = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="read the request">
+            <ssc:Code>takeClientUrl(&amp;request);
+skipStrings(&amp;request); /* languages */
+served = getProfileUris(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d1" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f1" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="b" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, GET_ENDPOINTS_RESPONSE, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="our transport wanted?" />
+          <ssc:Node Kind="Action" Id="c" Name="the endpoint">
+            <ssc:Code>putEndpoints(&amp;reply, true);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n" Name="none">
+            <ssc:Code>putU32(&amp;reply, 0U);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="f2" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="d1" />
+          <ssc:Edge Id="e3" From="d1" To="f1" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d1" To="b" Guard="else" />
+          <ssc:Edge Id="e5" From="b" To="d2" />
+          <ssc:Edge Id="e6" From="d2" To="c" Guard="served" />
+          <ssc:Edge Id="e7" From="d2" To="n" Guard="else" />
+          <ssc:Edge Id="e8" From="c" To="m" />
+          <ssc:Edge Id="e9" From="n" To="m" />
+          <ssc:Edge Id="e10" From="m" To="f2" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="createSession" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>CLIENT_T client = {NULL, 0U, NULL, 0U, NULL, 0U};
+uint32_t timeout = 0U;
+SESSION_INSTANCEDATA_T *s = NULL;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>getClient(&amp;request, &amp;client);
+timeout = getDuration(&amp;request);
+(void)getU32(&amp;request); /* largest response */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Decision" Id="d3" Name="encrypted, if it has to be?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadSecurityModeInsufficient" />
+          <ssc:Node Kind="Decision" Id="d4" Name="length of the nonce?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadNonceInvalid" />
+          <ssc:Node Kind="Decision" Id="d5" Name="the certificate of the channel?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadCertificateInvalid" />
+          <ssc:Node Kind="Decision" Id="d6" Name="does the client bear its name?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadCertificateUriInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="find a place">
+            <ssc:Code>s = placeForSession();</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="is there one?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadTooManySessions" />
+          <ssc:Node Kind="Action" Id="n9" Name="create it">
+            <ssc:Code>s-&gt;channel = channelId;
+s-&gt;timeout = limitTimeout(timeout);
+s-&gt;token = newSessionToken();
+s-&gt;client = security.print;
+dispatchSession(s, evCreate);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n10" Name="write the reply">
+            <ssc:Code>beginReply(instanceVar, CREATE_SESSION_RESPONSE, Good);
+putNodeId(&amp;reply, 1U, s-&gt;number);
+putNodeId(&amp;reply, 0U, s-&gt;token);
+putDuration(&amp;reply, s-&gt;timeout);
+newNonce(&amp;s-&gt;nonce);
+putNonce(&amp;reply, &amp;s-&gt;nonce);
+putCertificate(&amp;reply);
+putEndpoints(&amp;reply, false); /* it has just been given */
+putNullString(&amp;reply); /* no software certificates */
+putProof(&amp;reply, &amp;security, &amp;client);
+putU32(&amp;reply, receiveSize);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="isEncryptionRequired() &amp;&amp; !security.on" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="(security.on || client.nonceLength != 0U) &amp;&amp; (client.nonceLength &lt; NONCE_MIN || client.nonceLength &gt; NONCE_MAX)" />
+          <ssc:Edge Id="e8" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e9" From="d5" To="f5" Guard="security.on &amp;&amp; !isSameClient(&amp;security, client.certificate, client.certificateLength)" />
+          <ssc:Edge Id="e10" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e11" From="d6" To="f6" Guard="security.on &amp;&amp; !isUriOfClient(&amp;client)" />
+          <ssc:Edge Id="e12" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e13" From="n7" To="d8" />
+          <ssc:Edge Id="e14" From="d8" To="f8" Guard="s == NULL" />
+          <ssc:Edge Id="e15" From="d8" To="n9" Guard="else" />
+          <ssc:Edge Id="e16" From="n9" To="n10" />
+          <ssc:Edge Id="e17" From="n10" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="activateSession" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>USER_TOKEN_T token = {TOKEN_OTHER, NULL, 0U, NULL, 0U};
+SIGNATURE_T signature = {NULL, 0U, NULL, 0U};
+SECRET_T secret = {{0U}, 0U};
+SESSION_INSTANCEDATA_T *s = NULL;
+bool valid = false;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>getSignature(&amp;request, &amp;signature);
+skipCertificates(&amp;request);
+skipStrings(&amp;request); /* languages */
+getUserToken(&amp;request, &amp;token);
+skipString(&amp;request); /* signature of the user token */
+skipString(&amp;request);
+s = findSession(authToken);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Decision" Id="d3" Name="is there a session?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadSessionIdInvalid" />
+          <ssc:Node Kind="Decision" Id="d4" Name="the client that created it?" />
+          <ssc:Node Kind="Final" Id="f4" Result="refuseLogin(s, &amp;token, SESSION_REFUSED, BadSecurityChecksFailed)" />
+          <ssc:Node Kind="Decision" Id="d5" Name="signed by it?" />
+          <ssc:Node Kind="Final" Id="f5" Result="refuseLogin(s, &amp;token, SESSION_REFUSED, BadApplicationSignatureInvalid)" />
+          <ssc:Node Kind="Decision" Id="d6" Name="a kind of token we take?" />
+          <ssc:Node Kind="Final" Id="f6" Result="refuseLogin(s, &amp;token, LOGIN_MISSING, BadIdentityTokenRejected)" />
+          <ssc:Node Kind="Decision" Id="d7" Name="password encrypted as we want it?" />
+          <ssc:Node Kind="Final" Id="f7" Result="refuseLogin(s, &amp;token, LOGIN_CLEAR_TEXT, BadIdentityTokenInvalid)" />
+          <ssc:Node Kind="Decision" Id="d8" Name="too many wrong ones lately?" />
+          <ssc:Node Kind="Final" Id="f8" Result="refuseLogin(s, &amp;token, LOGIN_LOCKED, BadUserAccessDenied)" />
+          <ssc:Node Kind="Action" Id="n9" Name="decrypt the password">
+            <ssc:Code>valid = token.kind == TOKEN_ANONYMOUS
+        || (decryptSecret(token.secret, token.secretLength, &amp;secret) &amp;&amp; takePassword(&amp;secret, &amp;s-&gt;nonce));</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d10" Name="for our key and this session?" />
+          <ssc:Node Kind="Final" Id="f10" Result="refuseLogin(s, &amp;token, LOGIN_UNREADABLE, BadIdentityTokenInvalid)" />
+          <ssc:Node Kind="Action" Id="n11" Name="who is it?">
+            <ssc:Code>login = findUser(token.name, token.nameLength, secret.bytes, secret.length);
+forgetSecret(&amp;secret);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d12" Name="in without logging in?" />
+          <ssc:Node Kind="Final" Id="f12" Result="refuseLogin(s, &amp;token, LOGIN_MISSING, BadIdentityTokenRejected)" />
+          <ssc:Node Kind="Decision" Id="d13" Name="right name and password?" />
+          <ssc:Node Kind="Final" Id="f13" Result="refuseLogin(s, &amp;token, LOGIN_WRONG, BadUserAccessDenied)" />
+          <ssc:Node Kind="Call" Id="n14" Name="ask the session" Operation="askSession" Arguments="evActivate" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d15" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f15" Result="refuseLogin(s, &amp;token, SESSION_REFUSED, problem)" />
+          <ssc:Node Kind="Action" Id="n16" Name="log it">
+            <ssc:Code>logLogin(s, &amp;token, LOGIN_ACCEPTED);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n17" Name="write the reply">
+            <ssc:Code>beginReply(instanceVar, ACTIVATE_SESSION_RESPONSE, Good);
+newNonce(&amp;s-&gt;nonce); /* the last one is used up */
+putNonce(&amp;reply, &amp;s-&gt;nonce);
+putNullString(&amp;reply); /* no results */
+putNullString(&amp;reply); /* no diagnostics */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="s == NULL" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="!isSamePrint(&amp;s-&gt;client, &amp;security.print)" />
+          <ssc:Edge Id="e8" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e9" From="d5" To="f5" Guard="security.on &amp;&amp; !isProof(&amp;security, &amp;signature, &amp;s-&gt;nonce)" />
+          <ssc:Edge Id="e10" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e11" From="d6" To="f6" Guard="token.kind == TOKEN_OTHER" />
+          <ssc:Edge Id="e12" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e13" From="d7" To="f7" Guard="token.kind == TOKEN_UNREADABLE" />
+          <ssc:Edge Id="e14" From="d7" To="d8" Guard="else" />
+          <ssc:Edge Id="e15" From="d8" To="f8" Guard="token.kind == TOKEN_USER &amp;&amp; isLoginLocked()" />
+          <ssc:Edge Id="e16" From="d8" To="n9" Guard="else" />
+          <ssc:Edge Id="e17" From="n9" To="d10" />
+          <ssc:Edge Id="e18" From="d10" To="f10" Guard="!valid" />
+          <ssc:Edge Id="e19" From="d10" To="n11" Guard="else" />
+          <ssc:Edge Id="e20" From="n11" To="d12" />
+          <ssc:Edge Id="e21" From="d12" To="f12" Guard="login == NOBODY &amp;&amp; token.kind == TOKEN_ANONYMOUS" />
+          <ssc:Edge Id="e22" From="d12" To="d13" Guard="else" />
+          <ssc:Edge Id="e23" From="d13" To="f13" Guard="login == NOBODY" />
+          <ssc:Edge Id="e24" From="d13" To="n14" Guard="else" />
+          <ssc:Edge Id="e25" From="n14" To="d15" />
+          <ssc:Edge Id="e26" From="d15" To="f15" Guard="problem != Good" />
+          <ssc:Edge Id="e27" From="d15" To="n16" Guard="else" />
+          <ssc:Edge Id="e28" From="n16" To="n17" />
+          <ssc:Edge Id="e29" From="n17" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="closeSession" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>skipBytes(&amp;request, 1U); /* delete the subscriptions? they end with the session anyway */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evCloseSession" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="write the reply">
+            <ssc:Code>beginReply(instanceVar, CLOSE_SESSION_RESPONSE, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="otherService" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="with a session?" />
+          <ssc:Node Kind="Final" Id="f1" Result="BadServiceUnsupported" />
+          <ssc:Node Kind="Call" Id="n2" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d3" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f3" Result="problem" />
+          <ssc:Node Kind="Final" Id="end" Result="BadServiceUnsupported" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="f1" Guard="authToken == 0U" />
+          <ssc:Edge Id="e3" From="d1" To="n2" Guard="else" />
+          <ssc:Edge Id="e4" From="n2" To="d3" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="problem != Good" />
+          <ssc:Edge Id="e6" From="d3" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="askSession" ReturnType="uint32_t" Visibility="public" Parameters="SESSION_EVENT_T event">
+        <ssc:Activity>
+          <ssc:Locals>SESSION_INSTANCEDATA_T *s = NULL;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="find it">
+            <ssc:Code>s = findSession(authToken);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="is there one?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadSessionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n3" Name="let its machine decide">
+            <ssc:Code>s-&gt;asking = channelId;
+s-&gt;login = login;
+s-&gt;result = BadSecureChannelIdInvalid; /* unless a transition accepts the event */
+dispatchSession(s, event);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="s-&gt;result" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="s == NULL" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="browse" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>bool all = false;
+uint32_t left = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>all = getView(&amp;request);
+query.max = getU32(&amp;request);
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="all nodes, not a view?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadViewIdUnknown" />
+          <ssc:Node Kind="Decision" Id="d6" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d7" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f7" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n8" Name="begin the reply">
+            <ssc:Code>pointUsed = false;
+beginReply(instanceVar, BROWSE_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="ok" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="bad" Result="BadDecodingError" />
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="take one">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="q" Name="read what to browse" Operation="checkQuery" Result="problem" />
+          <ssc:Node Kind="Decision" Id="fine" Name="possible?" />
+          <ssc:Node Kind="Call" Id="refs" Name="its references" Operation="putReferences" Arguments="left" />
+          <ssc:Node Kind="Action" Id="no" Name="say why not">
+            <ssc:Code>putBadResult(&amp;reply, problem);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="!all" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e11" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e12" From="d7" To="f7" Guard="left &gt; BROWSE_MAX" />
+          <ssc:Edge Id="e13" From="d7" To="n8" Guard="else" />
+          <ssc:Edge Id="e14" From="n8" To="again" />
+          <ssc:Edge Id="e15" From="again" To="more" />
+          <ssc:Edge Id="e16" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e17" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e18" From="diag" To="ok" />
+          <ssc:Edge Id="e19" From="ok" To="bad" Guard="request.bad" />
+          <ssc:Edge Id="e20" From="ok" To="good" Guard="else" />
+          <ssc:Edge Id="e21" From="take" To="q" />
+          <ssc:Edge Id="e22" From="q" To="fine" />
+          <ssc:Edge Id="e23" From="fine" To="refs" Guard="problem == Good" />
+          <ssc:Edge Id="e24" From="fine" To="no" Guard="else" />
+          <ssc:Edge Id="e25" From="refs" To="again" />
+          <ssc:Edge Id="e26" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="checkQuery" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>bool typeKnown = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read it">
+            <ssc:Code>query.node = findNode(getNodeId(&amp;request));
+query.direction = getU32(&amp;request);
+typeKnown = getReferenceType(&amp;request, &amp;query);
+query.subtypes = getU8(&amp;request) != 0U;
+query.classMask = getU32(&amp;request);
+query.resultMask = getU32(&amp;request);
+query.position = 0U;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Decision" Id="d3" Name="known node?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadNodeIdUnknown" />
+          <ssc:Node Kind="Decision" Id="d4" Name="known direction?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadBrowseDirectionInvalid" />
+          <ssc:Node Kind="Decision" Id="d5" Name="known type of reference?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadReferenceTypeIdInvalid" />
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="query.node == NULL" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="query.direction &gt; 2U" />
+          <ssc:Edge Id="e8" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e9" From="d5" To="f5" Guard="!typeKnown" />
+          <ssc:Edge Id="e10" From="d5" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="putReferences" ReturnType="void" Visibility="public" Parameters="uint32_t left">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t limit = sendSize - RESULT_SIZE * left - 8U; /* room for the other results and the end */
+uint32_t start = 0U;
+uint32_t found = 0U;
+bool more = false;
+bool written = false;
+REFERENCE_T reference;
+SESSION_INSTANCEDATA_T *s = findSession(authToken);</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="begin the result">
+            <ssc:Code>start = beginResult(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Action" Id="next" Name="look for the next one">
+            <ssc:Code>more = nextReference(&amp;query, &amp;reference);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d1" Name="found one?" />
+          <ssc:Node Kind="Action" Id="all" Name="that was all">
+            <ssc:Code>endResult(&amp;reply, start, found, 0U);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="as many as wanted?" />
+          <ssc:Node Kind="Action" Id="put" Name="write it">
+            <ssc:Code>written = putReference(&amp;reply, query.resultMask, &amp;reference, limit);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d3" Name="did it fit?" />
+          <ssc:Node Kind="Action" Id="cnt" Name="count it">
+            <ssc:Code>found++;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="stop" />
+          <ssc:Node Kind="Decision" Id="d4" Name="continuation point free?" />
+          <ssc:Node Kind="Action" Id="keep" Name="keep the place">
+            <ssc:Code>pointUsed = true;
+s-&gt;paused = query;
+s-&gt;paused.position = reference.position;
+s-&gt;paused.number = newPoint();
+endResult(&amp;reply, start, found, s-&gt;paused.number);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="none" Name="none left">
+            <ssc:Code>reply.count = start;
+putBadResult(&amp;reply, BadNoContinuationPoints);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="f" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="again" />
+          <ssc:Edge Id="e3" From="again" To="next" />
+          <ssc:Edge Id="e4" From="next" To="d1" />
+          <ssc:Edge Id="e5" From="d1" To="all" Guard="!more" />
+          <ssc:Edge Id="e6" From="d1" To="d2" Guard="else" />
+          <ssc:Edge Id="e7" From="d2" To="stop" Guard="query.max != 0U &amp;&amp; found == query.max" />
+          <ssc:Edge Id="e8" From="d2" To="put" Guard="else" />
+          <ssc:Edge Id="e9" From="put" To="d3" />
+          <ssc:Edge Id="e10" From="d3" To="cnt" Guard="written" />
+          <ssc:Edge Id="e11" From="d3" To="stop" Guard="else" />
+          <ssc:Edge Id="e12" From="cnt" To="again" />
+          <ssc:Edge Id="e13" From="stop" To="d4" />
+          <ssc:Edge Id="e14" From="d4" To="none" Guard="pointUsed" />
+          <ssc:Edge Id="e15" From="d4" To="keep" Guard="else" />
+          <ssc:Edge Id="e16" From="all" To="m" />
+          <ssc:Edge Id="e17" From="keep" To="m" />
+          <ssc:Edge Id="e18" From="none" To="m" />
+          <ssc:Edge Id="e19" From="m" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="browseNext" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>bool release = false;
+bool valid = false;
+uint32_t left = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>release = getU8(&amp;request) != 0U;
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Decision" Id="d7" Name="go on, not give up?" />
+          <ssc:Node Kind="Final" Id="f7" Result="releasePoints(instanceVar, left)" />
+          <ssc:Node Kind="Action" Id="n8" Name="begin the reply">
+            <ssc:Code>pointUsed = false;
+beginReply(instanceVar, BROWSE_NEXT_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="ok" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="bad" Result="BadDecodingError" />
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="take one">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="q" Name="find its place" Operation="takePoint" Result="valid" />
+          <ssc:Node Kind="Decision" Id="fine" Name="valid?" />
+          <ssc:Node Kind="Call" Id="refs" Name="the next references" Operation="putReferences" Arguments="left" />
+          <ssc:Node Kind="Action" Id="no" Name="say why not">
+            <ssc:Code>putBadResult(&amp;reply, BadContinuationPointInvalid);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; BROWSE_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e12" From="d7" To="f7" Guard="release" />
+          <ssc:Edge Id="e13" From="d7" To="n8" Guard="else" />
+          <ssc:Edge Id="e14" From="n8" To="again" />
+          <ssc:Edge Id="e15" From="again" To="more" />
+          <ssc:Edge Id="e16" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e17" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e18" From="diag" To="ok" />
+          <ssc:Edge Id="e19" From="ok" To="bad" Guard="request.bad" />
+          <ssc:Edge Id="e20" From="ok" To="good" Guard="else" />
+          <ssc:Edge Id="e21" From="take" To="q" />
+          <ssc:Edge Id="e22" From="q" To="fine" />
+          <ssc:Edge Id="e23" From="fine" To="refs" Guard="valid" />
+          <ssc:Edge Id="e24" From="fine" To="no" Guard="else" />
+          <ssc:Edge Id="e25" From="refs" To="again" />
+          <ssc:Edge Id="e26" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="takePoint" ReturnType="bool" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SESSION_INSTANCEDATA_T *s = findSession(authToken);
+uint32_t point = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="read its number">
+            <ssc:Code>point = getPoint(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d" Name="the one kept?" />
+          <ssc:Node Kind="Final" Id="f1" Result="false" />
+          <ssc:Node Kind="Action" Id="b" Name="go on from there">
+            <ssc:Code>query = s-&gt;paused;
+s-&gt;paused.number = 0U;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f2" Result="true" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="d" />
+          <ssc:Edge Id="e3" From="d" To="f1" Guard="point == 0U || point != s-&gt;paused.number" />
+          <ssc:Edge Id="e4" From="d" To="b" Guard="else" />
+          <ssc:Edge Id="e5" From="b" To="f2" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="releasePoints" ReturnType="uint32_t" Visibility="public" Parameters="uint32_t left">
+        <ssc:Activity>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="d" Name="another one?" />
+          <ssc:Node Kind="Call" Id="t" Name="give it up" Operation="takePoint" />
+          <ssc:Node Kind="Action" Id="l" Name="count">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="ok" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="bad" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="a" Name="an empty reply">
+            <ssc:Code>beginReply(instanceVar, BROWSE_NEXT_RESPONSE, Good);
+putNullString(&amp;reply); /* no results */
+putNullString(&amp;reply); /* no diagnostics */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="again" />
+          <ssc:Edge Id="e2" From="again" To="d" />
+          <ssc:Edge Id="e3" From="d" To="t" Guard="left &gt; 0U" />
+          <ssc:Edge Id="e4" From="t" To="l" />
+          <ssc:Edge Id="e5" From="l" To="again" />
+          <ssc:Edge Id="e6" From="d" To="ok" Guard="else" />
+          <ssc:Edge Id="e7" From="ok" To="bad" Guard="request.bad" />
+          <ssc:Edge Id="e8" From="ok" To="a" Guard="else" />
+          <ssc:Edge Id="e9" From="a" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="readValues" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>double maxAge = 0.0;
+uint32_t left = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>maxAge = getDouble(&amp;request);
+stamps = getU32(&amp;request);
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="age possible?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadMaxAgeInvalid" />
+          <ssc:Node Kind="Decision" Id="d6" Name="known kind of time stamps?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTimestampsToReturnInvalid" />
+          <ssc:Node Kind="Decision" Id="d7" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f7" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d8" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n9" Name="begin the reply">
+            <ssc:Code>updateServer();
+updateDevice(); /* once, so the values belong together */
+beginReply(instanceVar, READ_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="ok" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="bad" Result="BadDecodingError" />
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="take one">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="q" Name="read it" Operation="readNode" Result="problem" />
+          <ssc:Node Kind="Decision" Id="fine" Name="possible?" />
+          <ssc:Node Kind="Action" Id="no" Name="say why not">
+            <ssc:Code>putBadValue(&amp;reply, problem, stamps);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="maxAge &lt; 0.0" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="stamps &gt; 3U" />
+          <ssc:Edge Id="e11" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e12" From="d7" To="f7" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e13" From="d7" To="d8" Guard="else" />
+          <ssc:Edge Id="e14" From="d8" To="f8" Guard="left &gt; READ_MAX" />
+          <ssc:Edge Id="e15" From="d8" To="n9" Guard="else" />
+          <ssc:Edge Id="e16" From="n9" To="again" />
+          <ssc:Edge Id="e17" From="again" To="more" />
+          <ssc:Edge Id="e18" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e19" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e20" From="diag" To="ok" />
+          <ssc:Edge Id="e21" From="ok" To="bad" Guard="request.bad" />
+          <ssc:Edge Id="e22" From="ok" To="good" Guard="else" />
+          <ssc:Edge Id="e23" From="take" To="q" />
+          <ssc:Edge Id="e24" From="q" To="fine" />
+          <ssc:Edge Id="e25" From="fine" To="again" Guard="problem == Good" />
+          <ssc:Edge Id="e26" From="fine" To="no" Guard="else" />
+          <ssc:Edge Id="e27" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="readNode" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>const NODE_T *node = NULL;
+uint32_t attribute = 0U;
+bool part = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="which one?">
+            <ssc:Code>node = findNode(getNodeId(&amp;request));
+attribute = getU32(&amp;request);
+part = getRange(&amp;request);
+skipQualifiedName(&amp;request); /* the encoding: no longer used */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="known node?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadNodeIdUnknown" />
+          <ssc:Node Kind="Decision" Id="d3" Name="does it have this attribute?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadAttributeIdInvalid" />
+          <ssc:Node Kind="Decision" Id="d4" Name="the whole value?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadIndexRangeInvalid" />
+          <ssc:Node Kind="Action" Id="n5" Name="write the value">
+            <ssc:Code>putDataValue(&amp;reply, node, attribute, stamps, mayWrite(userOf(authToken)));</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="node == NULL" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="!hasAttribute(node, attribute)" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="part" />
+          <ssc:Edge Id="e8" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e9" From="n5" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="writeValues" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t left = 0U;
+uint32_t start = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n7" Name="look through all of it">
+            <ssc:Code>start = request.at;
+skipWriteValues(&amp;request, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="all readable, before anything is changed?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="n9" Name="back, and begin the reply">
+            <ssc:Code>request.at = start;
+updateServer();
+beginReply(instanceVar, WRITE_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Call" Id="q" Name="write it" Operation="writeNode" Result="problem" />
+          <ssc:Node Kind="Action" Id="res" Name="its result">
+            <ssc:Code>putU32(&amp;reply, problem);
+left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; WRITE_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e12" From="n7" To="d8" />
+          <ssc:Edge Id="e13" From="d8" To="f8" Guard="request.bad" />
+          <ssc:Edge Id="e14" From="d8" To="n9" Guard="else" />
+          <ssc:Edge Id="e15" From="n9" To="again" />
+          <ssc:Edge Id="e16" From="again" To="more" />
+          <ssc:Edge Id="e17" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e18" From="more" To="q" Guard="else" />
+          <ssc:Edge Id="e19" From="diag" To="good" />
+          <ssc:Edge Id="e20" From="q" To="res" />
+          <ssc:Edge Id="e21" From="res" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="writeNode" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>const NODE_T *node = NULL;
+uint32_t attribute = 0U;
+bool part = false;
+NEW_VALUE_T value;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="what, and which value?">
+            <ssc:Code>node = findNode(getNodeId(&amp;request));
+attribute = getU32(&amp;request);
+part = getRange(&amp;request);
+getNewValue(&amp;request, &amp;value);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="known node?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadNodeIdUnknown" />
+          <ssc:Node Kind="Decision" Id="d3" Name="does it have this attribute?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadAttributeIdInvalid" />
+          <ssc:Node Kind="Decision" Id="d4" Name="may it be written?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadNotWritable" />
+          <ssc:Node Kind="Decision" Id="d5" Name="by this user?" />
+          <ssc:Node Kind="Final" Id="f5" Result="refuseWrite(findSession(authToken), node-&gt;id)" />
+          <ssc:Node Kind="Decision" Id="d6" Name="the whole value?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadWriteNotSupported" />
+          <ssc:Node Kind="Decision" Id="d7" Name="a value, with no more than its time?" />
+          <ssc:Node Kind="Final" Id="f7" Result="BadWriteNotSupported" />
+          <ssc:Node Kind="Decision" Id="d8" Name="right type?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadTypeMismatch" />
+          <ssc:Node Kind="Decision" Id="d9" Name="in range?" />
+          <ssc:Node Kind="Final" Id="f9" Result="BadOutOfRange" />
+          <ssc:Node Kind="Final" Id="end" Result="storeValue(&amp;request, node, &amp;value)" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="node == NULL" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="!hasAttribute(node, attribute)" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="!isWritable(node, attribute)" />
+          <ssc:Edge Id="e8" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e9" From="d5" To="f5" Guard="!mayWrite(userOf(authToken))" />
+          <ssc:Edge Id="e10" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e11" From="d6" To="f6" Guard="part" />
+          <ssc:Edge Id="e12" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e13" From="d7" To="f7" Guard="value.extra || value.status != Good" />
+          <ssc:Edge Id="e14" From="d7" To="d8" Guard="else" />
+          <ssc:Edge Id="e15" From="d8" To="f8" Guard="!isRightType(node, &amp;value)" />
+          <ssc:Edge Id="e16" From="d8" To="d9" Guard="else" />
+          <ssc:Edge Id="e17" From="d9" To="f9" Guard="!isInRange(&amp;request, node, &amp;value)" />
+          <ssc:Edge Id="e18" From="d9" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="findServers" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>bool wantedHere = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="read the request">
+            <ssc:Code>takeClientUrl(&amp;request);
+skipStrings(&amp;request); /* languages */
+wantedHere = getServerUris(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d1" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f1" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="b" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, FIND_SERVERS_RESPONSE, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="this server wanted?" />
+          <ssc:Node Kind="Action" Id="c" Name="this one">
+            <ssc:Code>putU32(&amp;reply, 1U);
+putServer(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n" Name="none">
+            <ssc:Code>putU32(&amp;reply, 0U);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="f2" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="d1" />
+          <ssc:Edge Id="e3" From="d1" To="f1" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d1" To="b" Guard="else" />
+          <ssc:Edge Id="e5" From="b" To="d2" />
+          <ssc:Edge Id="e6" From="d2" To="c" Guard="wantedHere" />
+          <ssc:Edge Id="e7" From="d2" To="n" Guard="else" />
+          <ssc:Edge Id="e8" From="c" To="m" />
+          <ssc:Edge Id="e9" From="n" To="m" />
+          <ssc:Edge Id="e10" From="m" To="f2" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="registerNodes" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t left = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n7" Name="return them as they are">
+            <ssc:Code>beginReply(instanceVar, REGISTER_NODES_RESPONSE, Good);
+putU32(&amp;reply, left);
+copyNodeIds(&amp;request, &amp;reply, left); /* there is no faster way to them */
+putNullString(&amp;reply); /* no diagnostics */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadDecodingError" />
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; REGISTER_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e12" From="n7" To="d8" />
+          <ssc:Edge Id="e13" From="d8" To="f8" Guard="request.bad" />
+          <ssc:Edge Id="e14" From="d8" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="unregisterNodes" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t left = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n7" Name="nothing to give back">
+            <ssc:Code>beginReply(instanceVar, UNREGISTER_NODES_RESPONSE, Good);
+skipNodeIds(&amp;request, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadDecodingError" />
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; REGISTER_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e12" From="n7" To="d8" />
+          <ssc:Edge Id="e13" From="d8" To="f8" Guard="request.bad" />
+          <ssc:Edge Id="e14" From="d8" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="translatePaths" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>uint32_t left = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n7" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, TRANSLATE_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="ok" Name="all readable?" />
+          <ssc:Node Kind="Final" Id="bad" Result="BadDecodingError" />
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="take one">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="q" Name="follow the path" Operation="translatePath" Result="problem" />
+          <ssc:Node Kind="Decision" Id="fine" Name="found?" />
+          <ssc:Node Kind="Action" Id="no" Name="say why not">
+            <ssc:Code>putNoMatch(&amp;reply, problem);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; TRANSLATE_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e12" From="n7" To="again" />
+          <ssc:Edge Id="e13" From="again" To="more" />
+          <ssc:Edge Id="e14" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e15" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e16" From="diag" To="ok" />
+          <ssc:Edge Id="e17" From="ok" To="bad" Guard="request.bad" />
+          <ssc:Edge Id="e18" From="ok" To="good" Guard="else" />
+          <ssc:Edge Id="e19" From="take" To="q" />
+          <ssc:Edge Id="e20" From="q" To="fine" />
+          <ssc:Edge Id="e21" From="fine" To="again" Guard="problem == Good" />
+          <ssc:Edge Id="e22" From="fine" To="no" Guard="else" />
+          <ssc:Edge Id="e23" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="translatePath" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>MATCHES_T matches = {{NULL}, 1U};
+STEP_T step;
+uint32_t steps = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="where it begins">
+            <ssc:Code>matches.nodes[0] = findNode(getNodeId(&amp;request));
+steps = getCount(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d1" Name="known node, and a way?" />
+          <ssc:Node Kind="Action" Id="x1" Name="unknown node">
+            <ssc:Code>problem = BadNodeIdUnknown;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="x2" Name="no steps">
+            <ssc:Code>problem = BadNothingToDo;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another step?" />
+          <ssc:Node Kind="Action" Id="rd" Name="read it">
+            <ssc:Code>steps--;
+getStep(&amp;request, &amp;step);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="on" Name="still on the way?" />
+          <ssc:Node Kind="Call" Id="t" Name="take it" Operation="takeStep" Arguments="&amp;step, &amp;matches" Result="problem" />
+          <ssc:Node Kind="Decision" Id="ok" Name="arrived?" />
+          <ssc:Node Kind="Action" Id="put" Name="write where">
+            <ssc:Code>putMatches(&amp;reply, &amp;matches);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="f" Result="problem" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="d1" />
+          <ssc:Edge Id="e3" From="d1" To="x1" Guard="matches.nodes[0] == NULL" />
+          <ssc:Edge Id="e4" From="d1" To="x2" Guard="steps == 0U" />
+          <ssc:Edge Id="e5" From="d1" To="again" Guard="else" />
+          <ssc:Edge Id="e6" From="x1" To="again" />
+          <ssc:Edge Id="e7" From="x2" To="again" />
+          <ssc:Edge Id="e8" From="again" To="more" />
+          <ssc:Edge Id="e9" From="more" To="rd" Guard="steps &gt; 0U &amp;&amp; !request.bad" />
+          <ssc:Edge Id="e10" From="rd" To="on" />
+          <ssc:Edge Id="e11" From="on" To="t" Guard="problem == Good" />
+          <ssc:Edge Id="e12" From="on" To="again" Guard="else" />
+          <ssc:Edge Id="e13" From="t" To="again" />
+          <ssc:Edge Id="e14" From="more" To="ok" Guard="else" />
+          <ssc:Edge Id="e15" From="ok" To="put" Guard="problem == Good" />
+          <ssc:Edge Id="e16" From="ok" To="m" Guard="else" />
+          <ssc:Edge Id="e17" From="put" To="m" />
+          <ssc:Edge Id="e18" From="m" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="takeStep" ReturnType="uint32_t" Visibility="public" Parameters="STEP_T * step, MATCHES_T * matches">
+        <ssc:Activity>
+          <ssc:Locals>bool few = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Decision" Id="d1" Name="does it name a node?" />
+          <ssc:Node Kind="Final" Id="f1" Result="BadBrowseNameInvalid" />
+          <ssc:Node Kind="Action" Id="n2" Name="follow the references">
+            <ssc:Code>few = followStep(step, matches);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d3" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadTooManyMatches" />
+          <ssc:Node Kind="Decision" Id="d4" Name="any at all?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadNoMatch" />
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="d1" />
+          <ssc:Edge Id="e2" From="d1" To="f1" Guard="step-&gt;length == 0U" />
+          <ssc:Edge Id="e3" From="d1" To="n2" Guard="else" />
+          <ssc:Edge Id="e4" From="n2" To="d3" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="!few" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="matches-&gt;count == 0U" />
+          <ssc:Edge Id="e8" From="d4" To="end" Guard="else" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="createSubscription" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t problem = Good;
+bool enabled = false;
+double interval = 0.0;
+uint32_t lives = 0U;
+uint32_t alive = 0U;
+uint32_t most = 0U;
+uint8_t priority = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>interval = getDouble(&amp;request);
+lives = getU32(&amp;request);
+alive = getU32(&amp;request);
+most = getU32(&amp;request);
+enabled = getU8(&amp;request) != 0U;
+priority = getU8(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find a place">
+            <ssc:Code>u = placeForSubscription(authToken);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="is there one?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManySubscriptions" />
+          <ssc:Node Kind="Action" Id="n7" Name="start it">
+            <ssc:Code>u-&gt;enabled = enabled;
+u-&gt;most = most;
+u-&gt;priority = priority;
+setTimes(u, interval, lives, alive);
+dispatchSubscription(u, evStart);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n8" Name="write the reply">
+            <ssc:Code>beginReply(instanceVar, CREATE_SUBSCRIPTION_RESPONSE, Good);
+putU32(&amp;reply, u-&gt;id);
+putDuration(&amp;reply, u-&gt;interval);
+putU32(&amp;reply, u-&gt;lifetime);
+putU32(&amp;reply, u-&gt;keepAlive);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="n8" />
+          <ssc:Edge Id="e12" From="n8" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="modifySubscription" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t id = 0U;
+uint32_t problem = Good;
+double interval = 0.0;
+uint32_t lives = 0U;
+uint32_t alive = 0U;
+uint32_t most = 0U;
+uint8_t priority = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>id = getU32(&amp;request);
+interval = getDouble(&amp;request);
+lives = getU32(&amp;request);
+alive = getU32(&amp;request);
+most = getU32(&amp;request);
+priority = getU8(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find the subscription">
+            <ssc:Code>u = findSubscription(authToken, id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="one of this session?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadSubscriptionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="the client is there">
+            <ssc:Code>u-&gt;lifetimeLeft = u-&gt;lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n8" Name="change it">
+            <ssc:Code>u-&gt;most = most;
+u-&gt;priority = priority;
+setTimes(u, interval, lives, alive);
+u-&gt;lifetimeLeft = u-&gt;lifetime;
+u-&gt;keepAliveLeft = u-&gt;keepAlive;
+dispatchSubscription(u, evModify);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n9" Name="write the reply">
+            <ssc:Code>beginReply(instanceVar, MODIFY_SUBSCRIPTION_RESPONSE, Good);
+putDuration(&amp;reply, u-&gt;interval);
+putU32(&amp;reply, u-&gt;lifetime);
+putU32(&amp;reply, u-&gt;keepAlive);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="n8" />
+          <ssc:Edge Id="e12" From="n8" To="n9" />
+          <ssc:Edge Id="e13" From="n9" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="setPublishingMode" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t problem = Good;
+bool enabled = false;
+uint32_t left = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>enabled = getU8(&amp;request) != 0U;
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Decision" Id="d7" Name="are they all there?" />
+          <ssc:Node Kind="Final" Id="f7" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="n8" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, SET_PUBLISHING_MODE_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="the next one">
+            <ssc:Code>left--;
+u = findSubscription(authToken, getU32(&amp;request));</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="known" Name="is there such a one?" />
+          <ssc:Node Kind="Action" Id="do" Name="switch it">
+            <ssc:Code>u-&gt;enabled = enabled;
+u-&gt;more = false;
+u-&gt;lifetimeLeft = u-&gt;lifetime;
+putU32(&amp;reply, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="no" Name="unknown">
+            <ssc:Code>putU32(&amp;reply, BadSubscriptionIdInvalid);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; SUBSCRIPTION_CALLS_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e12" From="d7" To="f7" Guard="request.bad || left &gt; (request.size - request.at) / 4U" />
+          <ssc:Edge Id="e13" From="d7" To="n8" Guard="else" />
+          <ssc:Edge Id="e14" From="n8" To="again" />
+          <ssc:Edge Id="e15" From="again" To="more" />
+          <ssc:Edge Id="e16" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e17" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e18" From="diag" To="good" />
+          <ssc:Edge Id="e19" From="take" To="known" />
+          <ssc:Edge Id="e20" From="known" To="no" Guard="u == NULL" />
+          <ssc:Edge Id="e21" From="known" To="do" Guard="else" />
+          <ssc:Edge Id="e22" From="do" To="again" />
+          <ssc:Edge Id="e23" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="deleteSubscriptions" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t problem = Good;
+uint32_t left = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d5" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d6" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Decision" Id="d7" Name="are they all there?" />
+          <ssc:Node Kind="Final" Id="f7" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="n8" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, DELETE_SUBSCRIPTIONS_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="the next one">
+            <ssc:Code>left--;
+u = findSubscription(authToken, getU32(&amp;request));</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="known" Name="is there such a one?" />
+          <ssc:Node Kind="Action" Id="do" Name="end it">
+            <ssc:Code>dispatchSubscription(u, evStop);
+putU32(&amp;reply, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="no" Name="unknown">
+            <ssc:Code>putU32(&amp;reply, BadSubscriptionIdInvalid);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e8" From="d5" To="f5" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e9" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e10" From="d6" To="f6" Guard="left &gt; SUBSCRIPTION_CALLS_MAX" />
+          <ssc:Edge Id="e11" From="d6" To="d7" Guard="else" />
+          <ssc:Edge Id="e12" From="d7" To="f7" Guard="request.bad || left &gt; (request.size - request.at) / 4U" />
+          <ssc:Edge Id="e13" From="d7" To="n8" Guard="else" />
+          <ssc:Edge Id="e14" From="n8" To="again" />
+          <ssc:Edge Id="e15" From="again" To="more" />
+          <ssc:Edge Id="e16" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e17" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e18" From="diag" To="good" />
+          <ssc:Edge Id="e19" From="take" To="known" />
+          <ssc:Edge Id="e20" From="known" To="no" Guard="u == NULL" />
+          <ssc:Edge Id="e21" From="known" To="do" Guard="else" />
+          <ssc:Edge Id="e22" From="do" To="again" />
+          <ssc:Edge Id="e23" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="publish" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>PUBLISH_T p;
+uint32_t start = 0U;
+uint32_t i = 0U;
+uint32_t problem = Good;
+uint32_t id = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="read the request">
+            <ssc:Code>p.ackCount = getCount(&amp;request);
+start = request.at;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d1" Name="not too many acknowledgements?" />
+          <ssc:Node Kind="Final" Id="f1" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="b" Name="look through them">
+            <ssc:Code>skipBytes(&amp;request, 8U * p.ackCount);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="c" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d3" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f3" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="any subscription?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadNoSubscription" />
+          <ssc:Node Kind="Action" Id="g" Name="begin with the acknowledgements">
+            <ssc:Code>request.at = start;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="ack" Name="no message was kept for it">
+            <ssc:Code>id = getU32(&amp;request);
+(void)getU32(&amp;request); /* its sequence number */
+p.acks[i] = findSubscription(authToken, id) != NULL ? GoodRetransmissionQueueNotSupported : BadSubscriptionIdInvalid;
+i++;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="q" Name="let it wait">
+            <ssc:Code>p.channel = channelId;
+p.id = requestId;
+p.handle = requestHandle;
+p.limited = patience != 0U &amp;&amp; patience &lt; 0x80000000U;
+p.deadline = clockMs() + patience;
+addPublish(&amp;findSession(authToken)-&gt;requests, &amp;p);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f" Result="LATER" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="d1" />
+          <ssc:Edge Id="e3" From="d1" To="f1" Guard="p.ackCount &gt; ACK_MAX" />
+          <ssc:Edge Id="e4" From="d1" To="b" Guard="else" />
+          <ssc:Edge Id="e5" From="b" To="d2" />
+          <ssc:Edge Id="e6" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e7" From="d2" To="c" Guard="else" />
+          <ssc:Edge Id="e8" From="c" To="d3" />
+          <ssc:Edge Id="e9" From="d3" To="f3" Guard="problem != Good" />
+          <ssc:Edge Id="e10" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e11" From="d4" To="f4" Guard="!hasSubscription(authToken)" />
+          <ssc:Edge Id="e12" From="d4" To="g" Guard="else" />
+          <ssc:Edge Id="e13" From="g" To="again" />
+          <ssc:Edge Id="e14" From="again" To="more" />
+          <ssc:Edge Id="e15" From="more" To="ack" Guard="i &lt; p.ackCount" />
+          <ssc:Edge Id="e16" From="more" To="q" Guard="else" />
+          <ssc:Edge Id="e17" From="ack" To="again" />
+          <ssc:Edge Id="e18" From="q" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="republish" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t id = 0U;
+uint32_t problem = Good;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>id = getU32(&amp;request);
+(void)getU32(&amp;request); /* the sequence number */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find the subscription">
+            <ssc:Code>u = findSubscription(authToken, id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="one of this session?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadSubscriptionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="the client is there">
+            <ssc:Code>u-&gt;lifetimeLeft = u-&gt;lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="BadMessageNotAvailable" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="createItems" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t id = 0U;
+uint32_t problem = Good;
+uint32_t left = 0U;
+uint32_t start = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>id = getU32(&amp;request);
+stamps = getU32(&amp;request);
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find the subscription">
+            <ssc:Code>u = findSubscription(authToken, id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="one of this session?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadSubscriptionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="the client is there">
+            <ssc:Code>u-&gt;lifetimeLeft = u-&gt;lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="known kind of time stamps?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadTimestampsToReturnInvalid" />
+          <ssc:Node Kind="Decision" Id="d9" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f9" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d10" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f10" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n11" Name="look through all of it">
+            <ssc:Code>start = request.at;
+skipCreateItems(&amp;request, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d12" Name="all readable, before anything is changed?" />
+          <ssc:Node Kind="Final" Id="f12" Result="BadDecodingError" />
+          <ssc:Node Kind="Decision" Id="d13" Name="will the results fit?" />
+          <ssc:Node Kind="Final" Id="f13" Result="BadResponseTooLarge" />
+          <ssc:Node Kind="Action" Id="n14" Name="back, and begin the reply">
+            <ssc:Code>request.at = start;
+beginReply(instanceVar, CREATE_ITEMS_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="take one">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="q" Name="create it" Operation="createItem" Arguments="u-&gt;inst_id, u-&gt;interval" Result="problem" />
+          <ssc:Node Kind="Decision" Id="fine" Name="possible?" />
+          <ssc:Node Kind="Action" Id="no" Name="say why not">
+            <ssc:Code>putNoItem(&amp;reply, problem, true);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="d8" />
+          <ssc:Edge Id="e12" From="d8" To="f8" Guard="stamps &gt; 3U" />
+          <ssc:Edge Id="e13" From="d8" To="d9" Guard="else" />
+          <ssc:Edge Id="e14" From="d9" To="f9" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e15" From="d9" To="d10" Guard="else" />
+          <ssc:Edge Id="e16" From="d10" To="f10" Guard="left &gt; ITEM_MAX" />
+          <ssc:Edge Id="e17" From="d10" To="n11" Guard="else" />
+          <ssc:Edge Id="e18" From="n11" To="d12" />
+          <ssc:Edge Id="e19" From="d12" To="f12" Guard="request.bad" />
+          <ssc:Edge Id="e20" From="d12" To="d13" Guard="else" />
+          <ssc:Edge Id="e21" From="d13" To="f13" Guard="left * ITEM_CREATED_SIZE + RESULTS_AT &gt; sendSize" />
+          <ssc:Edge Id="e22" From="d13" To="n14" Guard="else" />
+          <ssc:Edge Id="e23" From="n14" To="again" />
+          <ssc:Edge Id="e24" From="again" To="more" />
+          <ssc:Edge Id="e25" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e26" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e27" From="diag" To="good" />
+          <ssc:Edge Id="e28" From="take" To="q" />
+          <ssc:Edge Id="e29" From="q" To="fine" />
+          <ssc:Edge Id="e30" From="fine" To="again" Guard="problem == Good" />
+          <ssc:Edge Id="e31" From="fine" To="no" Guard="else" />
+          <ssc:Edge Id="e32" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="createItem" ReturnType="uint32_t" Visibility="public" Parameters="uint8_t subscription, uint32_t publishing">
+        <ssc:Activity>
+          <ssc:Locals>const NODE_T *node = NULL;
+uint32_t attribute = 0U;
+uint32_t mode = 0U;
+bool part = false;
+WISHES_T wishes;
+uint32_t problem = Good;
+ITEM_T *item = NULL;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="what, and how?">
+            <ssc:Code>node = findNode(getNodeId(&amp;request));
+attribute = getU32(&amp;request);
+part = getRange(&amp;request);
+skipQualifiedName(&amp;request); /* the encoding: there is only one */
+mode = getU32(&amp;request);
+getWishes(&amp;request, &amp;wishes);
+problem = checkFilter(&amp;wishes, attribute);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="known node?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadNodeIdUnknown" />
+          <ssc:Node Kind="Decision" Id="d3" Name="does it have this attribute?" />
+          <ssc:Node Kind="Final" Id="f3" Result="BadAttributeIdInvalid" />
+          <ssc:Node Kind="Decision" Id="d4" Name="the whole value?" />
+          <ssc:Node Kind="Final" Id="f4" Result="BadIndexRangeInvalid" />
+          <ssc:Node Kind="Decision" Id="d5" Name="known mode?" />
+          <ssc:Node Kind="Final" Id="f5" Result="BadMonitoringModeInvalid" />
+          <ssc:Node Kind="Decision" Id="d6" Name="possible filter?" />
+          <ssc:Node Kind="Final" Id="f6" Result="problem" />
+          <ssc:Node Kind="Action" Id="n7" Name="find a place">
+            <ssc:Code>item = addItem(subscription);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="is there one?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadTooManyMonitoredItems" />
+          <ssc:Node Kind="Action" Id="n9" Name="watch it">
+            <ssc:Code>item-&gt;node = node;
+item-&gt;attribute = attribute;
+item-&gt;stamps = stamps;
+setWishes(item, &amp;wishes, publishing);
+setMode(item, mode);
+putItemResult(&amp;reply, item, true);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="node == NULL" />
+          <ssc:Edge Id="e4" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e5" From="d3" To="f3" Guard="!hasAttribute(node, attribute)" />
+          <ssc:Edge Id="e6" From="d3" To="d4" Guard="else" />
+          <ssc:Edge Id="e7" From="d4" To="f4" Guard="part" />
+          <ssc:Edge Id="e8" From="d4" To="d5" Guard="else" />
+          <ssc:Edge Id="e9" From="d5" To="f5" Guard="mode &gt;= MODE_COUNT" />
+          <ssc:Edge Id="e10" From="d5" To="d6" Guard="else" />
+          <ssc:Edge Id="e11" From="d6" To="f6" Guard="problem != Good" />
+          <ssc:Edge Id="e12" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e13" From="n7" To="d8" />
+          <ssc:Edge Id="e14" From="d8" To="f8" Guard="item == NULL" />
+          <ssc:Edge Id="e15" From="d8" To="n9" Guard="else" />
+          <ssc:Edge Id="e16" From="n9" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="modifyItems" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t id = 0U;
+uint32_t problem = Good;
+uint32_t left = 0U;
+uint32_t start = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>id = getU32(&amp;request);
+stamps = getU32(&amp;request);
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find the subscription">
+            <ssc:Code>u = findSubscription(authToken, id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="one of this session?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadSubscriptionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="the client is there">
+            <ssc:Code>u-&gt;lifetimeLeft = u-&gt;lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="known kind of time stamps?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadTimestampsToReturnInvalid" />
+          <ssc:Node Kind="Decision" Id="d9" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f9" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d10" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f10" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Action" Id="n11" Name="look through all of it">
+            <ssc:Code>start = request.at;
+skipModifyItems(&amp;request, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d12" Name="all readable, before anything is changed?" />
+          <ssc:Node Kind="Final" Id="f12" Result="BadDecodingError" />
+          <ssc:Node Kind="Decision" Id="d13" Name="will the results fit?" />
+          <ssc:Node Kind="Final" Id="f13" Result="BadResponseTooLarge" />
+          <ssc:Node Kind="Action" Id="n14" Name="back, and begin the reply">
+            <ssc:Code>request.at = start;
+beginReply(instanceVar, MODIFY_ITEMS_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="take one">
+            <ssc:Code>left--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Call" Id="q" Name="change it" Operation="modifyItem" Arguments="u-&gt;inst_id, u-&gt;interval" Result="problem" />
+          <ssc:Node Kind="Decision" Id="fine" Name="possible?" />
+          <ssc:Node Kind="Action" Id="no" Name="say why not">
+            <ssc:Code>putNoItem(&amp;reply, problem, false);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="d8" />
+          <ssc:Edge Id="e12" From="d8" To="f8" Guard="stamps &gt; 3U" />
+          <ssc:Edge Id="e13" From="d8" To="d9" Guard="else" />
+          <ssc:Edge Id="e14" From="d9" To="f9" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e15" From="d9" To="d10" Guard="else" />
+          <ssc:Edge Id="e16" From="d10" To="f10" Guard="left &gt; ITEM_MAX" />
+          <ssc:Edge Id="e17" From="d10" To="n11" Guard="else" />
+          <ssc:Edge Id="e18" From="n11" To="d12" />
+          <ssc:Edge Id="e19" From="d12" To="f12" Guard="request.bad" />
+          <ssc:Edge Id="e20" From="d12" To="d13" Guard="else" />
+          <ssc:Edge Id="e21" From="d13" To="f13" Guard="left * ITEM_MODIFIED_SIZE + RESULTS_AT &gt; sendSize" />
+          <ssc:Edge Id="e22" From="d13" To="n14" Guard="else" />
+          <ssc:Edge Id="e23" From="n14" To="again" />
+          <ssc:Edge Id="e24" From="again" To="more" />
+          <ssc:Edge Id="e25" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e26" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e27" From="diag" To="good" />
+          <ssc:Edge Id="e28" From="take" To="q" />
+          <ssc:Edge Id="e29" From="q" To="fine" />
+          <ssc:Edge Id="e30" From="fine" To="again" Guard="problem == Good" />
+          <ssc:Edge Id="e31" From="fine" To="no" Guard="else" />
+          <ssc:Edge Id="e32" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="modifyItem" ReturnType="uint32_t" Visibility="public" Parameters="uint8_t subscription, uint32_t publishing">
+        <ssc:Activity>
+          <ssc:Locals>WISHES_T wishes;
+uint32_t problem = Good;
+ITEM_T *item = NULL;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="which one, and how?">
+            <ssc:Code>item = findItem(subscription, getU32(&amp;request));
+getWishes(&amp;request, &amp;wishes);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="is there such a one?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadMonitoredItemIdInvalid" />
+          <ssc:Node Kind="Action" Id="n3" Name="look at the filter">
+            <ssc:Code>problem = checkFilter(&amp;wishes, item-&gt;attribute);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d4" Name="possible filter?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="change it">
+            <ssc:Code>item-&gt;stamps = stamps;
+setWishes(item, &amp;wishes, publishing);
+putItemResult(&amp;reply, item, false);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="end" Result="Good" />
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="item == NULL" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="end" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="setMonitoringMode" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t id = 0U;
+uint32_t problem = Good;
+ITEM_T *item = NULL;
+uint32_t mode = 0U;
+uint32_t left = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>id = getU32(&amp;request);
+mode = getU32(&amp;request);
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find the subscription">
+            <ssc:Code>u = findSubscription(authToken, id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="one of this session?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadSubscriptionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="the client is there">
+            <ssc:Code>u-&gt;lifetimeLeft = u-&gt;lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="known mode?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadMonitoringModeInvalid" />
+          <ssc:Node Kind="Decision" Id="d9" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f9" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d10" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f10" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Decision" Id="d11" Name="are they all there?" />
+          <ssc:Node Kind="Final" Id="f11" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="n12" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, SET_MONITORING_MODE_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="the next one">
+            <ssc:Code>left--;
+item = findItem(u-&gt;inst_id, getU32(&amp;request));</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="known" Name="is there such a one?" />
+          <ssc:Node Kind="Action" Id="do" Name="switch it">
+            <ssc:Code>setMode(item, mode);
+putU32(&amp;reply, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="no" Name="unknown">
+            <ssc:Code>putU32(&amp;reply, BadMonitoredItemIdInvalid);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="d8" />
+          <ssc:Edge Id="e12" From="d8" To="f8" Guard="mode &gt;= MODE_COUNT" />
+          <ssc:Edge Id="e13" From="d8" To="d9" Guard="else" />
+          <ssc:Edge Id="e14" From="d9" To="f9" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e15" From="d9" To="d10" Guard="else" />
+          <ssc:Edge Id="e16" From="d10" To="f10" Guard="left &gt; ITEM_MAX" />
+          <ssc:Edge Id="e17" From="d10" To="d11" Guard="else" />
+          <ssc:Edge Id="e18" From="d11" To="f11" Guard="request.bad || left &gt; (request.size - request.at) / 4U" />
+          <ssc:Edge Id="e19" From="d11" To="n12" Guard="else" />
+          <ssc:Edge Id="e20" From="n12" To="again" />
+          <ssc:Edge Id="e21" From="again" To="more" />
+          <ssc:Edge Id="e22" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e23" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e24" From="diag" To="good" />
+          <ssc:Edge Id="e25" From="take" To="known" />
+          <ssc:Edge Id="e26" From="known" To="no" Guard="item == NULL" />
+          <ssc:Edge Id="e27" From="known" To="do" Guard="else" />
+          <ssc:Edge Id="e28" From="do" To="again" />
+          <ssc:Edge Id="e29" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="deleteItems" ReturnType="uint32_t" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *u = NULL;
+uint32_t id = 0U;
+uint32_t problem = Good;
+ITEM_T *item = NULL;
+uint32_t left = 0U;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="n1" Name="read the request">
+            <ssc:Code>id = getU32(&amp;request);
+left = getU32(&amp;request);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="readable?" />
+          <ssc:Node Kind="Final" Id="f2" Result="BadDecodingError" />
+          <ssc:Node Kind="Call" Id="n3" Name="ask the session" Operation="askSession" Arguments="evRequest" Result="problem" />
+          <ssc:Node Kind="Decision" Id="d4" Name="accepted?" />
+          <ssc:Node Kind="Final" Id="f4" Result="problem" />
+          <ssc:Node Kind="Action" Id="n5" Name="find the subscription">
+            <ssc:Code>u = findSubscription(authToken, id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d6" Name="one of this session?" />
+          <ssc:Node Kind="Final" Id="f6" Result="BadSubscriptionIdInvalid" />
+          <ssc:Node Kind="Action" Id="n7" Name="the client is there">
+            <ssc:Code>u-&gt;lifetimeLeft = u-&gt;lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d8" Name="at least one?" />
+          <ssc:Node Kind="Final" Id="f8" Result="BadNothingToDo" />
+          <ssc:Node Kind="Decision" Id="d9" Name="not too many?" />
+          <ssc:Node Kind="Final" Id="f9" Result="BadTooManyOperations" />
+          <ssc:Node Kind="Decision" Id="d10" Name="are they all there?" />
+          <ssc:Node Kind="Final" Id="f10" Result="BadDecodingError" />
+          <ssc:Node Kind="Action" Id="n11" Name="begin the reply">
+            <ssc:Code>beginReply(instanceVar, DELETE_ITEMS_RESPONSE, Good);
+putU32(&amp;reply, left);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="more" Name="another one?" />
+          <ssc:Node Kind="Action" Id="diag" Name="no diagnostics">
+            <ssc:Code>putNullString(&amp;reply);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="good" Result="Good" />
+          <ssc:Node Kind="Action" Id="take" Name="the next one">
+            <ssc:Code>left--;
+item = findItem(u-&gt;inst_id, getU32(&amp;request));</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="known" Name="is there such a one?" />
+          <ssc:Node Kind="Action" Id="do" Name="remove it">
+            <ssc:Code>removeItem(item);
+putU32(&amp;reply, Good);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="no" Name="unknown">
+            <ssc:Code>putU32(&amp;reply, BadMonitoredItemIdInvalid);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="n1" />
+          <ssc:Edge Id="e2" From="n1" To="d2" />
+          <ssc:Edge Id="e3" From="d2" To="f2" Guard="request.bad" />
+          <ssc:Edge Id="e4" From="d2" To="n3" Guard="else" />
+          <ssc:Edge Id="e5" From="n3" To="d4" />
+          <ssc:Edge Id="e6" From="d4" To="f4" Guard="problem != Good" />
+          <ssc:Edge Id="e7" From="d4" To="n5" Guard="else" />
+          <ssc:Edge Id="e8" From="n5" To="d6" />
+          <ssc:Edge Id="e9" From="d6" To="f6" Guard="u == NULL" />
+          <ssc:Edge Id="e10" From="d6" To="n7" Guard="else" />
+          <ssc:Edge Id="e11" From="n7" To="d8" />
+          <ssc:Edge Id="e12" From="d8" To="f8" Guard="left == 0U || left == NULL_LENGTH" />
+          <ssc:Edge Id="e13" From="d8" To="d9" Guard="else" />
+          <ssc:Edge Id="e14" From="d9" To="f9" Guard="left &gt; ITEM_MAX" />
+          <ssc:Edge Id="e15" From="d9" To="d10" Guard="else" />
+          <ssc:Edge Id="e16" From="d10" To="f10" Guard="request.bad || left &gt; (request.size - request.at) / 4U" />
+          <ssc:Edge Id="e17" From="d10" To="n11" Guard="else" />
+          <ssc:Edge Id="e18" From="n11" To="again" />
+          <ssc:Edge Id="e19" From="again" To="more" />
+          <ssc:Edge Id="e20" From="more" To="diag" Guard="left == 0U" />
+          <ssc:Edge Id="e21" From="more" To="take" Guard="else" />
+          <ssc:Edge Id="e22" From="diag" To="good" />
+          <ssc:Edge Id="e23" From="take" To="known" />
+          <ssc:Edge Id="e24" From="known" To="no" Guard="item == NULL" />
+          <ssc:Edge Id="e25" From="known" To="do" Guard="else" />
+          <ssc:Edge Id="e26" From="do" To="again" />
+          <ssc:Edge Id="e27" From="no" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+    </ssc:Operations>
+    <ssc:Defines>
+      <ssc:Define Name="HEADER_SIZE" Value="8U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="BUFFER_SIZE_MIN" Value="1024U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="PROTOCOL_VERSION" Value="0U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="SEQUENCE_WRAP" Value="4294966271U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="LIFETIME_MIN" Value="1000U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="LIFETIME_MAX" Value="3600000U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="TOKEN_ISSUE" Value="0U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="TOKEN_RENEW" Value="1U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="MODE_NONE" Value="1U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="MODE_SIGN_AND_ENCRYPT" Value="3U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="NONCE_MIN" Value="32U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="NONCE_MAX" Value="128U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="NULL_LENGTH" Value="0xFFFFFFFFU" Generate="yes" Visibility="public" />
+      <ssc:Define Name="SEQUENCE_AT" Value="16U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="LATER" Value="0xFFFFFFFFU" Generate="yes" Visibility="public" />
+      <ssc:Define Name="RESULTS_AT" Value="64U" Generate="yes" Visibility="public" />
+      <ssc:Define Name="SUBSCRIPTION_CALLS_MAX" Value="100U" Generate="yes" Visibility="public" />
+    </ssc:Defines>
+    <ssc:Enums>
+      <ssc:Enum Name="VERDICT_T" Literals="Accepted, Faulted, Refused, Ignored" Generate="yes" Visibility="public" />
+    </ssc:Enums>
+    <ssc:Header>#include "opcua_ext.h"
+#include "opcua.h"
+#include "opcua_trace.h"
+#include "connection.h"
+#include "sessions.h"
+#include "attributes.h"
+#include "certificate.h"
+#include "security.h"
+#include "writing.h"
+#include "server.h"
+#include "device.h"
+#include "userhandling.h"
+#include "monitoring.h"
+#include "subscriptions.h"</ssc:Header>
+    <ssc:StateHeader />
+    <ssc:AdditionalIncludesStates />
+    <ssc:UseTimerService>yes</ssc:UseTimerService>
+    <ssc:InitState Id="i0">
+      <ssc:Transition ToState="Disconnected" FromState="i0" />
+    </ssc:InitState>
+    <ssc:State Name="Disconnected">
+      <Note Show="yes">No client is connected; this slot is free for the next one.
+On entry, the socket is closed and all keys are discarded, whatever ended the connection.</Note>
+      <EntryCode>closeConnection(instanceVar-&gt;inst_id);</EntryCode>
+      <ssc:Transition Event="evConnected" ToState="Connected" FromState="Disconnected" />
+    </ssc:State>
+    <ssc:State Name="Connected">
+      <Note Show="yes">A client is connected by TCP. Opening a channel takes two steps: Hello, then OpenSecureChannel.
+The transitions of this state apply to all states inside it: any message that is not expected there ends the connection.
+evDisplaced: all slots are taken and another client wants to connect. The oldest connection without a session has to go.
+OPC 10000-6, 7.1.3 to 7.1.5; OPC 10000-4, 5.6.2</Note>
+      <EntryCode>startConnection(instanceVar);</EntryCode>
+      <ssc:Transition Event="evClosed" ToState="Disconnected" FromState="Connected" />
+      <ssc:Transition Event="evInvalid" ToState="Disconnected" FromState="Connected" Action="sendError(instanceVar);" />
+      <ssc:Transition Event="evHello" ToState="Disconnected" FromState="Connected" Action="error = BadTcpMessageTypeInvalid; sendError(instanceVar);" />
+      <ssc:Transition Event="evOpen" ToState="Disconnected" FromState="Connected" Action="error = BadTcpMessageTypeInvalid; sendError(instanceVar);" />
+      <ssc:Transition Event="evMessage" ToState="Disconnected" FromState="Connected" Action="error = BadTcpMessageTypeInvalid; sendError(instanceVar);" />
+      <ssc:Transition Event="evClose" ToState="Disconnected" FromState="Connected" />
+      <ssc:Transition Event="evDisplaced" ToState="Disconnected" FromState="Connected" Action="error = BadTcpNotEnoughResources; sendError(instanceVar);" />
+      <ssc:InitState Id="i1">
+        <ssc:Transition ToState="WaitForHello" FromState="i1" />
+      </ssc:InitState>
+      <ssc:ChoiceState Name="HelloChecked" Id="HelloChecked">
+        <Note Show="yes">Are the version, the sizes and the address acceptable? If so, Acknowledge tells the client our sizes.</Note>
+        <ssc:Transition ToState="WaitForOpen" FromState="HelloChecked" Guard="verdict == Accepted" Action="sendAcknowledge(instanceVar);" />
+        <ssc:Transition ToState="Disconnected" FromState="HelloChecked" Guard="else" Action="sendError(instanceVar);" />
+      </ssc:ChoiceState>
+      <ssc:State Name="WaitForHello">
+        <Note Show="yes">The client has to send Hello first. It states how large its messages may be and which server it wants to reach.
+It has 10 s, so that no client can occupy a slot without sending anything.
+OPC 10000-6, 7.1.2.3 and 7.1.3</Note>
+        <ssc:Transition Event="evHello" ToState="HelloChecked" FromState="WaitForHello" Action="verdict = checkHello(instanceVar);" />
+        <ssc:Transition Event="after(10s)" ToState="Disconnected" FromState="WaitForHello" />
+      </ssc:State>
+      <ssc:ChoiceState Name="OpenChecked" Id="OpenChecked">
+        <Note Show="yes">Faulted: the request was understood but cannot be granted, so the client gets a normal reply.
+else: the message itself was wrong, so the client gets an Error message.</Note>
+        <ssc:Transition ToState="Open" FromState="OpenChecked" Guard="verdict == Accepted" Action="grantToken(instanceVar); sendOpenResponse(instanceVar);" />
+        <ssc:Transition ToState="Disconnected" FromState="OpenChecked" Guard="verdict == Faulted" Action="sendOpenFault(instanceVar);" />
+        <ssc:Transition ToState="Disconnected" FromState="OpenChecked" Guard="else" Action="sendError(instanceVar);" />
+      </ssc:ChoiceState>
+      <ssc:State Name="WaitForOpen">
+        <Note Show="yes">The message sizes are agreed. Now the client has to open the secure channel. With encryption, both sides present their certificates here and create the keys.
+OPC 10000-6, 6.7.4; OPC 10000-4, 5.6.2</Note>
+        <ssc:Transition Event="evOpen" ToState="OpenChecked" FromState="WaitForOpen" Action="verdict = checkOpen(instanceVar);" />
+        <ssc:Transition Event="after(10s)" ToState="Disconnected" FromState="WaitForOpen" />
+      </ssc:State>
+      <ssc:State Name="Open">
+        <Note Show="yes">The secure channel is open until its lifetime ends. A renewal enters this state again and so restarts the lifetime; ordinary requests do not.
+OPC 10000-4, 5.6.2</Note>
+        <ssc:Transition Event="after(channelLife ms)" ToState="Disconnected" FromState="Open" />
+        <ssc:InitState Id="i2">
+          <ssc:Transition ToState="Ready" FromState="i2" />
+        </ssc:InitState>
+        <ssc:ChoiceState Name="MessageChecked" Id="MessageChecked">
+          <Note Show="yes">Accepted: carry out the service. Faulted: only this request was wrong, so carry on.
+Ignored: the client aborted its message. else: the channel can no longer be trusted, so close it.
+OPC 10000-6, 6.7.3</Note>
+          <ssc:Transition ToState="Ready" FromState="MessageChecked" Guard="verdict == Accepted" Action="handleService(instanceVar);" />
+          <ssc:Transition ToState="Ready" FromState="MessageChecked" Guard="verdict == Faulted" Action="sendFault(instanceVar, error);" />
+          <ssc:Transition ToState="Ready" FromState="MessageChecked" Guard="verdict == Ignored" />
+          <ssc:Transition ToState="Disconnected" FromState="MessageChecked" Guard="else" Action="sendError(instanceVar);" />
+        </ssc:ChoiceState>
+        <ssc:ChoiceState Name="RenewChecked" Id="RenewChecked">
+          <Note Show="yes">Accepted: a new token and new keys, then back to Open. Faulted: the old token remains valid.
+The old keys are used until the client uses the new ones.
+OPC 10000-4, 5.6.2</Note>
+          <ssc:Transition ToState="Open" FromState="RenewChecked" Guard="verdict == Accepted" Action="grantToken(instanceVar); sendOpenResponse(instanceVar);" />
+          <ssc:Transition ToState="Ready" FromState="RenewChecked" Guard="verdict == Faulted" Action="sendOpenFault(instanceVar);" />
+          <ssc:Transition ToState="Disconnected" FromState="RenewChecked" Guard="else" Action="sendError(instanceVar);" />
+        </ssc:ChoiceState>
+        <ssc:State Name="Ready">
+          <Note Show="yes">Waiting for the next message: a request (evMessage) or the renewal of the channel (evOpen).
+Which service is requested makes no difference here; see the activity handleService.
+The session keeps track of who is logged in. It has its own state machine: the class session.
+OPC 10000-6, 6.7.2 and 6.7.7</Note>
+          <ssc:Transition Event="evMessage" ToState="MessageChecked" FromState="Ready" Action="verdict = checkMessage(instanceVar);" />
+          <ssc:Transition Event="evOpen" ToState="RenewChecked" FromState="Ready" Action="verdict = checkOpen(instanceVar);" />
+        </ssc:State>
+      </ssc:State>
+    </ssc:State>
+  </ssc:Class>
+  <ssc:Class Name="session">
+    <ssc:Attributes>
+      <ssc:Attribute DataType="uint32_t" VariableName="number" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="token" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="channel" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="timeout" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="asking" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="user" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="login" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="PRINT_T" VariableName="client" DefaultValue="{{0U}}" Visibility="public" />
+      <ssc:Attribute DataType="NONCE_T" VariableName="nonce" DefaultValue="{{0U}}" Visibility="public" />
+      <ssc:Attribute DataType="BROWSE_T" VariableName="paused" DefaultValue="{0U, NULL, 0U, 0U, false, 0U, 0U, 0U, 0U}" Visibility="public" />
+      <ssc:Attribute DataType="PUBLISH_QUEUE_T" VariableName="requests" DefaultValue="{0U}" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="result" DefaultValue="Good" Visibility="public" />
+    </ssc:Attributes>
+    <ssc:Operations>
+      <ssc:Operation Name="endSession" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>logEnd(instanceVar);
+user = NOBODY;
+stopSubscriptions(token);
+emptyQueue(&amp;requests, BadSessionClosed);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="servePublish" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SUBSCRIPTION_INSTANCEDATA_T *next = NULL;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="c" Name="only requests that can be answered">
+            <ssc:Code>cleanQueue(&amp;requests, channel);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="d1" Name="another request?" />
+          <ssc:Node Kind="Action" Id="who" Name="who is waiting for it?">
+            <ssc:Code>next = nextToServe(token);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d2" Name="anybody?" />
+          <ssc:Node Kind="Action" Id="give" Name="let its machine answer">
+            <ssc:Code>dispatchSubscription(next, evPublish);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d3" Name="any subscription at all?" />
+          <ssc:Node Kind="Action" Id="none" Name="nobody will answer">
+            <ssc:Code>emptyQueue(&amp;requests, BadNoSubscription);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="f" />
+          <ssc:Edge Id="e1" From="s" To="c" />
+          <ssc:Edge Id="e2" From="c" To="again" />
+          <ssc:Edge Id="e3" From="again" To="d1" />
+          <ssc:Edge Id="e4" From="d1" To="who" Guard="requests.count &gt; 0U" />
+          <ssc:Edge Id="e5" From="d1" To="m" Guard="else" />
+          <ssc:Edge Id="e6" From="who" To="d2" />
+          <ssc:Edge Id="e7" From="d2" To="give" Guard="next != NULL" />
+          <ssc:Edge Id="e8" From="give" To="again" />
+          <ssc:Edge Id="e9" From="d2" To="d3" Guard="else" />
+          <ssc:Edge Id="e10" From="d3" To="none" Guard="!hasSubscription(token)" />
+          <ssc:Edge Id="e11" From="d3" To="m" Guard="else" />
+          <ssc:Edge Id="e12" From="none" To="m" />
+          <ssc:Edge Id="e13" From="m" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+    </ssc:Operations>
+    <ssc:Header>#include "session_ext.h"
+#include "session.h"
+#include "session_trace.h"
+#include "subscriptions.h"
+#include "userhandling.h"</ssc:Header>
+    <ssc:StateHeader />
+    <ssc:AdditionalIncludesStates />
+    <ssc:UseTimerService>yes</ssc:UseTimerService>
+    <ssc:InitState Id="i0">
+      <ssc:Transition ToState="Free" FromState="i0" />
+    </ssc:InitState>
+    <ssc:State Name="Free">
+      <Note Show="yes">This slot holds no session; the next CreateSession can use it.
+On entry, the user is logged off, the subscriptions are stopped and waiting Publish requests are answered with BadSessionClosed.</Note>
+      <EntryCode>endSession(instanceVar);</EntryCode>
+      <ssc:Transition Event="evCreate" ToState="Created" FromState="Free" Action="paused.number = 0U;" />
+    </ssc:State>
+    <ssc:State Name="Created">
+      <Note Show="yes">The session exists, but nobody has logged in yet. Only ActivateSession leads on; any other request on this channel ends the session.
+If all slots are taken, the oldest session in this state is discarded (evDiscard).
+OPC 10000-4, 5.7.2</Note>
+      <ssc:Transition Event="evActivate" ToState="Active" FromState="Created" Guard="asking == channel" Action="user = login;&#xA;result = Good;" />
+      <ssc:Transition Event="evRequest" ToState="Free" FromState="Created" Guard="asking == channel" Action="result = BadSessionNotActivated;" />
+      <ssc:Transition Event="evCloseSession" ToState="Free" FromState="Created" Guard="asking == channel" Action="result = Good;" />
+      <ssc:Transition Event="evDiscard" ToState="Free" FromState="Created" />
+      <ssc:Transition Event="after(timeout ms)" ToState="Free" FromState="Created" />
+    </ssc:State>
+    <ssc:State Name="Active">
+      <Note Show="yes">A user is logged in and can use the services. Every request restarts the timeout; a client that stays silent for too long loses its session.
+Activating again changes the user, or moves the session to another channel. The move is only allowed for the same user.
+OPC 10000-4, 5.7.3</Note>
+      <ssc:Transition Event="evActivate" ToState="Active" FromState="Active" Guard="asking == channel || login == user" Action="channel = asking;&#xA;user = login;&#xA;result = Good;" />
+      <ssc:Transition Event="evActivate" ToState="Active" FromState="Active" Guard="asking != channel &amp;&amp; login != user" Action="result = BadIdentityTokenRejected;" />
+      <ssc:Transition Event="evRequest" ToState="Active" FromState="Active" Guard="asking == channel" Action="result = Good;" />
+      <ssc:Transition Event="evCloseSession" ToState="Free" FromState="Active" Guard="asking == channel" Action="result = Good;" />
+      <ssc:Transition Event="after(timeout ms)" ToState="Free" FromState="Active" />
+    </ssc:State>
+  </ssc:Class>
+  <ssc:Class Name="subscription">
+    <ssc:Attributes>
+      <ssc:Attribute DataType="uint32_t" VariableName="id" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="owner" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="interval" DefaultValue="1000U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="due" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="wait" DefaultValue="1000U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="lifetime" DefaultValue="30U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="keepAlive" DefaultValue="10U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="most" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint8_t" VariableName="priority" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="bool" VariableName="enabled" DefaultValue="false" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="lifetimeLeft" DefaultValue="30U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="keepAliveLeft" DefaultValue="10U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="sequence" DefaultValue="1U" Visibility="public" />
+      <ssc:Attribute DataType="bool" VariableName="messageSent" DefaultValue="false" Visibility="public" />
+      <ssc:Attribute DataType="bool" VariableName="more" DefaultValue="false" Visibility="public" />
+      <ssc:Attribute DataType="bool" VariableName="requested" DefaultValue="false" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="turn" DefaultValue="0U" Visibility="public" />
+      <ssc:Attribute DataType="uint32_t" VariableName="served" DefaultValue="0U" Visibility="public" />
+    </ssc:Attributes>
+    <ssc:Operations>
+      <ssc:Operation Name="startCounting" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>sequence = 1U;
+messageSent = false;
+more = false;
+turn = 0U;
+served = 0U;
+lifetimeLeft = lifetime;
+keepAliveLeft = keepAlive;
+beginCycle(instanceVar);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="beginCycle" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>due = clockMs() + interval;
+wait = interval;</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="hasNews" ReturnType="bool" Visibility="public" Parameters="">
+        <ssc:Body>return enabled &amp;&amp; hasNotification(instanceVar-&gt;inst_id);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="startCycle" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>SESSION_INSTANCEDATA_T *s = findSession(owner);</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="t" Name="when does the next one end?">
+            <ssc:Code>due += interval; /* not from now on: a late cycle must not delay the next ones */
+if (isOver(due)) {
+	due = clockMs() + interval;
+}
+wait = due - clockMs();</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="a" Name="look for a request of the client">
+            <ssc:Code>cleanQueue(&amp;s-&gt;requests, s-&gt;channel);
+requested = s-&gt;requests.count &gt; 0U;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d" Name="is one waiting?" />
+          <ssc:Node Kind="Action" Id="y" Name="the client is there">
+            <ssc:Code>lifetimeLeft = lifetime;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Action" Id="n" Name="one cycle less to live">
+            <ssc:Code>lifetimeLeft--;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="m" />
+          <ssc:Node Kind="Final" Id="f" />
+          <ssc:Edge Id="e1" From="s" To="t" />
+          <ssc:Edge Id="e2" From="t" To="a" />
+          <ssc:Edge Id="e3" From="a" To="d" />
+          <ssc:Edge Id="e4" From="d" To="y" Guard="requested" />
+          <ssc:Edge Id="e5" From="d" To="n" Guard="else" />
+          <ssc:Edge Id="e6" From="y" To="m" />
+          <ssc:Edge Id="e7" From="n" To="m" />
+          <ssc:Edge Id="e8" From="m" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="sampleItems" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>ITEM_T *item = NULL;
+bool changed = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Action" Id="next" Name="the next one due">
+            <ssc:Code>item = nextDue(instanceVar-&gt;inst_id);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d" Name="is there one?" />
+          <ssc:Node Kind="Final" Id="f" />
+          <ssc:Node Kind="Action" Id="t" Name="take a sample">
+            <ssc:Code>changed = takeSample(item);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="c" Name="another one than the last?" />
+          <ssc:Node Kind="Action" Id="put" Name="queue it">
+            <ssc:Code>queueSample(item);</ssc:Code>
+          </ssc:Node>
+          <ssc:Edge Id="e1" From="s" To="again" />
+          <ssc:Edge Id="e2" From="again" To="next" />
+          <ssc:Edge Id="e3" From="next" To="d" />
+          <ssc:Edge Id="e4" From="d" To="f" Guard="item == NULL" />
+          <ssc:Edge Id="e5" From="d" To="t" Guard="else" />
+          <ssc:Edge Id="e6" From="t" To="c" />
+          <ssc:Edge Id="e7" From="c" To="put" Guard="changed" />
+          <ssc:Edge Id="e8" From="c" To="again" Guard="else" />
+          <ssc:Edge Id="e9" From="put" To="again" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="putMessageHead" ReturnType="void" Visibility="public" Parameters="BUFFER_T * b, uint32_t elements">
+        <ssc:Body>putU32(b, id);
+putU32(b, 0U); /* no messages are kept to be sent again */
+putU8(b, more ? 1U : 0U);
+putU32(b, sequence);
+putNow(b);
+putU32(b, elements);</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="sendValues" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Activity>
+          <ssc:Locals>PUBLISH_T p;
+OPCUA_INSTANCEDATA_T *c = NULL;
+ITEM_T *item = NULL;
+uint32_t moreAt = 0U;
+uint32_t start = 0U;
+uint32_t countAt = 0U;
+uint32_t count = 0U;
+uint32_t limit = 0U;
+bool written = false;</ssc:Locals>
+          <ssc:Node Kind="Initial" Id="s" />
+          <ssc:Node Kind="Action" Id="a" Name="begin the message">
+            <ssc:Code>c = beginPublish(&amp;findSession(owner)-&gt;requests, &amp;p);
+putMessageHead(instanceVar, &amp;c-&gt;reply, 1U);
+moreAt = c-&gt;reply.count - MORE_BACK;
+start = beginStructure(&amp;c-&gt;reply, DATA_CHANGE_NOTIFICATION);
+countAt = c-&gt;reply.count;
+putU32(&amp;c-&gt;reply, 0U);
+limit = c-&gt;sendSize - 4U * p.ackCount - 12U; /* room for the end */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="again" />
+          <ssc:Node Kind="Decision" Id="full" Name="as many as wanted?" />
+          <ssc:Node Kind="Action" Id="next" Name="the next value">
+            <ssc:Code>item = nextNotification(instanceVar-&gt;inst_id, &amp;turn);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="d" Name="is there one?" />
+          <ssc:Node Kind="Action" Id="put" Name="write it">
+            <ssc:Code>written = putNotification(&amp;c-&gt;reply, item, limit);</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Decision" Id="fit" Name="did it fit?" />
+          <ssc:Node Kind="Action" Id="cnt" Name="count it">
+            <ssc:Code>count++;</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Merge" Id="stop" />
+          <ssc:Node Kind="Action" Id="e" Name="the end">
+            <ssc:Code>more = hasNotification(instanceVar-&gt;inst_id);
+c-&gt;reply.bytes[moreAt] = more ? 1U : 0U;
+setU32(&amp;c-&gt;reply, countAt, count);
+putNullString(&amp;c-&gt;reply); /* no diagnostics */
+endStructure(&amp;c-&gt;reply, start);
+endPublish(c, &amp;p);
+lifetimeLeft = lifetime; /* there was a request */
+messageSent = true;
+sequence = sequence == 0xFFFFFFFFU ? 1U : sequence + 1U; /* never 0 */</ssc:Code>
+          </ssc:Node>
+          <ssc:Node Kind="Final" Id="f" />
+          <ssc:Edge Id="e1" From="s" To="a" />
+          <ssc:Edge Id="e2" From="a" To="again" />
+          <ssc:Edge Id="e3" From="again" To="full" />
+          <ssc:Edge Id="e4" From="full" To="stop" Guard="most != 0U &amp;&amp; count == most" />
+          <ssc:Edge Id="e5" From="full" To="next" Guard="else" />
+          <ssc:Edge Id="e6" From="next" To="d" />
+          <ssc:Edge Id="e7" From="d" To="stop" Guard="item == NULL" />
+          <ssc:Edge Id="e8" From="d" To="put" Guard="else" />
+          <ssc:Edge Id="e9" From="put" To="fit" />
+          <ssc:Edge Id="e10" From="fit" To="cnt" Guard="written" />
+          <ssc:Edge Id="e11" From="fit" To="stop" Guard="else" />
+          <ssc:Edge Id="e12" From="cnt" To="again" />
+          <ssc:Edge Id="e13" From="stop" To="e" />
+          <ssc:Edge Id="e14" From="e" To="f" />
+        </ssc:Activity>
+      </ssc:Operation>
+      <ssc:Operation Name="sendKeepAlive" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>PUBLISH_T p;
+OPCUA_INSTANCEDATA_T *c;
+more = false;
+c = beginPublish(&amp;findSession(owner)-&gt;requests, &amp;p);
+putMessageHead(instanceVar, &amp;c-&gt;reply, 0U); /* the number of the next message, not yet used */
+endPublish(c, &amp;p);
+lifetimeLeft = lifetime; /* there was a request */
+messageSent = true;
+keepAliveLeft = keepAlive;</ssc:Body>
+      </ssc:Operation>
+      <ssc:Operation Name="sendFarewell" ReturnType="void" Visibility="public" Parameters="">
+        <ssc:Body>PUBLISH_T p;
+OPCUA_INSTANCEDATA_T *c;
+uint32_t start;
+more = false;
+c = beginPublish(&amp;findSession(owner)-&gt;requests, &amp;p);
+putMessageHead(instanceVar, &amp;c-&gt;reply, 1U);
+start = beginStructure(&amp;c-&gt;reply, STATUS_CHANGE_NOTIFICATION);
+putU32(&amp;c-&gt;reply, BadTimeout);
+putU8(&amp;c-&gt;reply, 0U); /* no diagnostics */
+endStructure(&amp;c-&gt;reply, start);
+endPublish(c, &amp;p);</ssc:Body>
+      </ssc:Operation>
+    </ssc:Operations>
+    <ssc:Defines>
+      <ssc:Define Name="MORE_BACK" Value="17U" Generate="yes" Visibility="public" />
+    </ssc:Defines>
+    <ssc:Header>#include "subscription_ext.h"
+#include "subscription.h"
+#include "subscription_trace.h"
+#include "channels.h"
+#include "connection.h"
+#include "monitoring.h"
+#include "sessions.h"</ssc:Header>
+    <ssc:StateHeader />
+    <ssc:AdditionalIncludesStates />
+    <ssc:UseTimerService>yes</ssc:UseTimerService>
+    <ssc:InitState Id="i0">
+      <ssc:Transition ToState="Closed" FromState="i0" />
+    </ssc:InitState>
+    <ssc:State Name="Closed">
+      <Note Show="yes">This slot is free. CreateSubscription (evStart) starts a subscription and its publishing timer.
+OPC 10000-4, 5.14.1.2, state CLOSED</Note>
+      <ssc:Transition Event="evStart" ToState="Running" FromState="Closed" Action="startCounting(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+    </ssc:State>
+    <ssc:State Name="Expired">
+      <Note Show="yes">The client has not sent a Publish request for the whole lifetime, so the subscription has ended.
+One last message is still to be sent: BadTimeout, with the next Publish request.
+This state is our addition. The standard sends the message and goes straight to CLOSED.</Note>
+      <ssc:Transition Event="evPublish" ToState="Closed" FromState="Expired" Action="sendFarewell(instanceVar);" />
+      <ssc:Transition Event="evStop" ToState="Closed" FromState="Expired" />
+    </ssc:State>
+    <ssc:State Name="Running">
+      <Note Show="yes">The subscription is alive. The three states inside differ in what happens when the publishing timer expires. The server can only send when the client has sent a Publish request.
+On exit, the monitored items are removed.
+OPC 10000-4, 5.14.1.2, tables 78 and 79</Note>
+      <ExitCode>removeItems(instanceVar-&gt;inst_id);</ExitCode>
+      <ssc:Transition Event="evStop" ToState="Closed" FromState="Running" />
+      <ssc:InitState Id="i1">
+        <ssc:Transition ToState="Normal" FromState="i1" />
+      </ssc:InitState>
+      <ssc:ChoiceState Name="NormalDue" Id="NormalDue">
+        <Note Show="yes">The interval is over. New values and a request: send them. Nothing sent yet: send a keep-alive, so that the client hears from us after the first interval.
+Something to send but no request: Late. Nothing to send: KeepAlive.
+Table 79, rows 6 to 9</Note>
+        <ssc:Transition ToState="Normal" FromState="NormalDue" Guard="requested &amp;&amp; hasNews(instanceVar)" Action="sendValues(instanceVar);" />
+        <ssc:Transition ToState="Normal" FromState="NormalDue" Guard="requested &amp;&amp; !messageSent &amp;&amp; !hasNews(instanceVar)" Action="sendKeepAlive(instanceVar);" />
+        <ssc:Transition ToState="Late" FromState="NormalDue" Guard="!requested &amp;&amp; (!messageSent || hasNews(instanceVar))" />
+        <ssc:Transition ToState="KeepAlive" FromState="NormalDue" Guard="else" Action="keepAliveLeft = keepAlive - 1U;" />
+      </ssc:ChoiceState>
+      <ssc:State Name="Normal">
+        <Note Show="yes">The timer expires once per publishing interval, and new values are then sent.
+If not all values fit into one message, the next Publish request fetches more at once.
+State NORMAL in the standard</Note>
+        <ssc:Transition Event="publishingTimer: after()" ToState="NormalDue" FromState="Normal" Action="startCycle(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+        <ssc:Transition Event="evModify" ToState="Normal" FromState="Normal" Action="beginCycle(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+        <ssc:Transition Event="evPublish" ToState="Normal" FromState="Normal" Guard="more &amp;&amp; hasNews(instanceVar)" Action="sendValues(instanceVar);" />
+      </ssc:State>
+      <ssc:ChoiceState Name="LateDue" Id="LateDue">
+        <Note Show="yes">Another interval has passed without a request. When the lifetime counter reaches 0, the client is considered gone.
+Table 79, rows 12 and 27</Note>
+        <ssc:Transition ToState="Expired" FromState="LateDue" Guard="lifetimeLeft == 0U" />
+        <ssc:Transition ToState="Late" FromState="LateDue" Guard="else" />
+      </ssc:ChoiceState>
+      <ssc:State Name="Late">
+        <Note Show="yes">There is something to send, but no Publish request is waiting. The next request is answered immediately, without waiting for the timer.
+State LATE in the standard</Note>
+        <ssc:Transition Event="publishingTimer: after()" ToState="LateDue" FromState="Late" Action="startCycle(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+        <ssc:Transition Event="evModify" ToState="Late" FromState="Late" Action="beginCycle(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+        <ssc:Transition Event="evPublish" ToState="Normal" FromState="Late" Guard="hasNews(instanceVar)" Action="sendValues(instanceVar);" />
+        <ssc:Transition Event="evPublish" ToState="KeepAlive" FromState="Late" Guard="!hasNews(instanceVar)" Action="sendKeepAlive(instanceVar);" />
+      </ssc:State>
+      <ssc:ChoiceState Name="KeepAliveDue" Id="KeepAliveDue">
+        <Note Show="yes">The interval is over. New values: send them and return to Normal. Still nothing new: count down, or send the keep-alive message when it is due.
+If a Publish request is needed but none is waiting: Late. Lifetime used up: Expired.
+Table 79, rows 14 to 17 and 27</Note>
+        <ssc:Transition ToState="Expired" FromState="KeepAliveDue" Guard="lifetimeLeft == 0U" />
+        <ssc:Transition ToState="Normal" FromState="KeepAliveDue" Guard="lifetimeLeft &gt; 0U &amp;&amp; requested &amp;&amp; hasNews(instanceVar)" Action="sendValues(instanceVar);" />
+        <ssc:Transition ToState="KeepAlive" FromState="KeepAliveDue" Guard="lifetimeLeft &gt; 0U &amp;&amp; !hasNews(instanceVar) &amp;&amp; keepAliveLeft &gt; 1U" Action="keepAliveLeft--;" />
+        <ssc:Transition ToState="KeepAlive" FromState="KeepAliveDue" Guard="lifetimeLeft &gt; 0U &amp;&amp; requested &amp;&amp; !hasNews(instanceVar) &amp;&amp; keepAliveLeft &lt;= 1U" Action="sendKeepAlive(instanceVar);" />
+        <ssc:Transition ToState="Late" FromState="KeepAliveDue" Guard="else" />
+      </ssc:ChoiceState>
+      <ssc:State Name="KeepAlive">
+        <Note Show="yes">There are no new values. The subscription counts the intervals; when the counter runs out, an empty message tells the client that the subscription is still alive.
+State KEEPALIVE in the standard</Note>
+        <ssc:Transition Event="publishingTimer: after()" ToState="KeepAliveDue" FromState="KeepAlive" Action="startCycle(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+        <ssc:Transition Event="evModify" ToState="KeepAlive" FromState="KeepAlive" Action="beginCycle(instanceVar);&#xA;publishingTimer: set(wait ms);" />
+      </ssc:State>
+    </ssc:State>
+  </ssc:Class>
+</ssc:StateChart>

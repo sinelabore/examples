@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1264.8" height="851.3" viewBox="-8.0 -8.0 1264.8 851.3">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <circle cx="502.5" cy="25.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="374.5" y="97.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M375.5,122.0 L375.5,109.0 Q375.5,98.0 386.5,98.0 L618.5,98.0 Q629.5,98.0 629.5,109.0 L629.5,122.0 Z" fill="#f7e5b7"/>
+  <text x="502.5" y="115.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Free</text>
+  <line x1="375.5" y1="122.0" x2="629.5" y2="122.0" stroke="#000" stroke-width="1"/>
+  <text x="382.5" y="135.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: endSession(instanceVar);</text>
+  <rect x="374.5" y="97.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M644.5,74.0 L795.1,74.0 L807.1,86.0 L807.1,180.0 L644.5,180.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M795.1,74.0 L795.1,86.0 L807.1,86.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="650.5" y="86.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">This slot holds no session;</text>
+  <text x="650.5" y="98.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">the next CreateSession can</text>
+  <text x="650.5" y="110.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">use it.</text>
+  <text x="650.5" y="122.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">On entry, the user is logged</text>
+  <text x="650.5" y="134.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">off, the subscriptions are</text>
+  <text x="650.5" y="146.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">stopped and waiting Publish</text>
+  <text x="650.5" y="158.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">requests are answered with</text>
+  <text x="650.5" y="170.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">BadSessionClosed.</text>
+  <rect x="976.2" y="395.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M977.2,420.0 L977.2,407.0 Q977.2,396.0 988.2,396.0 L1044.2,396.0 Q1055.2,396.0 1055.2,407.0 L1055.2,420.0 Z" fill="#f7e5b7"/>
+  <text x="1016.2" y="413.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Created</text>
+  <rect x="976.2" y="395.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M1070.2,348.0 L1220.8,348.0 L1232.8,360.0 L1232.8,478.0 L1070.2,478.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M1220.8,348.0 L1220.8,360.0 L1232.8,360.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="1076.2" y="360.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The session exists, but</text>
+  <text x="1076.2" y="372.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">nobody has logged in yet.</text>
+  <text x="1076.2" y="384.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Only ActivateSession leads</text>
+  <text x="1076.2" y="396.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">on; any other request on</text>
+  <text x="1076.2" y="408.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">this channel ends the</text>
+  <text x="1076.2" y="420.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">session.</text>
+  <text x="1076.2" y="432.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">If all slots are taken, the</text>
+  <text x="1076.2" y="444.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">oldest session in this state</text>
+  <text x="1076.2" y="456.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">is discarded (evDiscard).</text>
+  <text x="1076.2" y="468.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-4, 5.7.2</text>
+  <rect x="962.2" y="675.0" width="72.0" height="36.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M963.2,700.0 L963.2,687.0 Q963.2,676.0 974.2,676.0 L1022.2,676.0 Q1033.2,676.0 1033.2,687.0 L1033.2,700.0 Z" fill="#f7e5b7"/>
+  <text x="998.2" y="693.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Active</text>
+  <rect x="962.2" y="675.0" width="72.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M1048.2,616.0 L1198.8,616.0 L1210.8,628.0 L1210.8,770.0 L1048.2,770.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M1198.8,616.0 L1198.8,628.0 L1210.8,628.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="1054.2" y="628.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">A user is logged in and can</text>
+  <text x="1054.2" y="640.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">use the services. Every</text>
+  <text x="1054.2" y="652.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">request restarts the</text>
+  <text x="1054.2" y="664.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">timeout; a client that stays</text>
+  <text x="1054.2" y="676.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">silent for too long loses</text>
+  <text x="1054.2" y="688.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">its session.</text>
+  <text x="1054.2" y="700.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Activating again changes the</text>
+  <text x="1054.2" y="712.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">user, or moves the session</text>
+  <text x="1054.2" y="724.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">to another channel. The move</text>
+  <text x="1054.2" y="736.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">is only allowed for the same</text>
+  <text x="1054.2" y="748.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">user.</text>
+  <text x="1054.2" y="760.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-4, 5.7.3</text>
+  <path d="M644.5,127.0 L630.5,127.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M1070.2,413.0 L1056.2,413.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M1048.2,693.0 L1034.2,693.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M502.5,34.0 L502.5,97.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M502.5,157.0 L502.5,320.0 L1002.9,320.0 L1002.9,395.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1016.2,431.0 L1016.2,675.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1016.2,395.0 L1016.2,306.0 L785.3,306.0 L785.3,222.0 L534.5,222.0 L534.5,157.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1029.6,395.0 L1029.6,292.0 L952.6,292.0 L952.6,208.0 L566.5,208.0 L566.5,157.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1042.9,395.0 L1042.9,194.0 L598.5,194.0 L598.5,157.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M989.6,395.0 L989.6,334.0 L319.8,334.0 L319.8,222.0 L470.5,222.0 L470.5,157.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M962.2,690.4 L948.2,690.4 L948.2,695.6 L962.2,695.6" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M962.2,685.3 L651.0,685.3 L651.0,700.7 L962.2,700.7" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M962.2,680.1 L353.8,680.1 L353.8,705.9 L962.2,705.9" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M998.2,675.0 L998.2,588.0 L167.9,588.0 L167.9,208.0 L438.5,208.0 L438.5,157.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M980.2,675.0 L980.2,602.0 L152.9,602.0 L152.9,194.0 L406.5,194.0 L406.5,157.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="672.6" y="301.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evCreate</text>
+  <text x="672.6" y="315.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ paused.number = 0U;</text>
+  <text x="1021.1" y="535.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evActivate</text>
+  <text x="1021.1" y="549.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[asking == channel]</text>
+  <text x="1021.1" y="563.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ user = login;</text>
+  <text x="1021.1" y="577.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">result = Good;</text>
+  <line x1="1021.1" y1="551.8" x2="1016.2" y2="551.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1016.2" cy="551.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="659.9" y="238.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRequest</text>
+  <text x="659.9" y="252.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[asking == channel]</text>
+  <text x="659.9" y="266.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ result = BadSessionNotActivated;</text>
+  <text x="947.7" y="239.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evCloseSession</text>
+  <text x="947.7" y="253.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[asking == channel]</text>
+  <text x="947.7" y="267.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ result = Good;</text>
+  <line x1="947.7" y1="248.8" x2="952.6" y2="248.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="952.6" cy="248.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1047.8" y="297.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evDiscard</text>
+  <line x1="1047.8" y1="293.3" x2="1042.9" y2="293.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1042.9" cy="293.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="654.7" y="350.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">after(timeout ms)</text>
+  <line x1="654.7" y1="338.9" x2="654.7" y2="334.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="654.7" cy="334.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="917.2" y="776.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evActivate</text>
+  <text x="917.2" y="790.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[asking == channel || login == user]</text>
+  <text x="917.2" y="804.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ channel = asking;</text>
+  <text x="917.2" y="818.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">user = login;</text>
+  <text x="917.2" y="832.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">result = Good;</text>
+  <line x1="948.2" y1="765.3" x2="948.2" y2="695.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="948.2" cy="695.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="856.4" y="728.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evActivate</text>
+  <text x="856.4" y="742.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[asking != channel &amp;&amp; login != user]</text>
+  <text x="856.4" y="756.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ result = BadIdentityTokenRejected;</text>
+  <line x1="856.4" y1="717.0" x2="856.4" y2="700.7" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="856.4" cy="700.7" r="2.8" fill="#000" stroke="none"/>
+  <text x="658.0" y="647.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evRequest</text>
+  <text x="658.0" y="661.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[asking == channel]</text>
+  <text x="658.0" y="675.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ result = Good;</text>
+  <text x="583.1" y="555.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evCloseSession</text>
+  <text x="583.1" y="569.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[asking == channel]</text>
+  <text x="583.1" y="583.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ result = Good;</text>
+  <text x="566.6" y="618.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">after(timeout ms)</text>
+  <line x1="566.6" y1="606.9" x2="566.6" y2="602.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="566.6" cy="602.0" r="2.8" fill="#000" stroke="none"/>
+</svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="817.4" height="280.0" viewBox="-8.0 -8.0 817.4 280.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="769.4" height="232.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L775.4,17.0 Q784.4,17.0 784.4,26.0 L784.4,41.0 Z" fill="#f8e9c3"/>
+  <text x="400.7" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">bool checkToken(uint32_t token)</text>
+  <line x1="17.0" y1="41.0" x2="784.4" y2="41.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="769.4" height="232.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="265.1" cy="78.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <polygon points="265.1,108.0 274.1,117.0 265.1,126.0 256.1,117.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="265.1" cy="192.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="265.1" cy="192.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="265.1" y="221.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return !isOver(tokenExpires)</text>
+  <circle cx="648.0" cy="192.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="648.0" cy="192.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="648.0" y="221.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return !isOver(previousExpires)</text>
+  <circle cx="90.2" cy="192.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="90.2" cy="192.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="90.2" y="221.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return false</text>
+  <path d="M265.1,87.0 L265.1,107.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M265.1,127.0 L265.1,181.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M275.1,117.0 L648.0,117.0 L648.0,181.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M255.1,117.0 L90.2,117.0 L90.2,181.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="270.0" y="157.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[token == tokenId]</text>
+  <line x1="270.0" y1="152.8" x2="265.1" y2="152.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="265.1" cy="152.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="461.6" y="112.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[previousToken != 0U &amp;&amp; token == previousToken]</text>
+  <text x="172.7" y="112.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>

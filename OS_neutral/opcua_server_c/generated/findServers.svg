@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="869.5" height="712.0" viewBox="-8.0 -8.0 869.5 712.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="821.5" height="664.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L827.5,17.0 Q836.5,17.0 836.5,26.0 L836.5,41.0 Z" fill="#f8e9c3"/>
+  <text x="426.7" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">uint32_t findServers()</text>
+  <line x1="17.0" y1="41.0" x2="836.5" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">bool wantedHere = false;</text>
+  <line x1="17.0" y1="61.0" x2="836.5" y2="61.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="821.5" height="664.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="190.0" cy="100.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="38.0" y="129.0" width="304.0" height="92.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M39.0,154.0 L39.0,141.0 Q39.0,130.0 50.0,130.0 L330.0,130.0 Q341.0,130.0 341.0,141.0 L341.0,154.0 Z" fill="#f7e5b7"/>
+  <text x="190.0" y="147.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">read the request</text>
+  <line x1="39.0" y1="154.0" x2="341.0" y2="154.0" stroke="#000" stroke-width="1"/>
+  <text x="46.0" y="167.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">takeClientUrl(&amp;request);</text>
+  <text x="46.0" y="183.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">skipStrings(&amp;request); /* languages */</text>
+  <text x="46.0" y="199.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">wantedHere = getServerUris(&amp;request);</text>
+  <rect x="38.0" y="129.0" width="304.0" height="92.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="190.0,242.0 199.0,251.0 190.0,260.0 181.0,251.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="190.0" cy="326.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="190.0" cy="326.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="190.0" y="355.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadDecodingError</text>
+  <rect x="309.5" y="315.0" width="480.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M310.5,340.0 L310.5,327.0 Q310.5,316.0 321.5,316.0 L777.5,316.0 Q788.5,316.0 788.5,327.0 L788.5,340.0 Z" fill="#f7e5b7"/>
+  <text x="549.5" y="333.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">begin the reply</text>
+  <line x1="310.5" y1="340.0" x2="788.5" y2="340.0" stroke="#000" stroke-width="1"/>
+  <text x="317.5" y="353.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">beginReply(instanceVar, FIND_SERVERS_RESPONSE, Good);</text>
+  <rect x="309.5" y="315.0" width="480.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="549.5,396.0 558.5,405.0 549.5,414.0 540.5,405.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="469.5" y="469.0" width="160.0" height="76.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M470.5,494.0 L470.5,481.0 Q470.5,470.0 481.5,470.0 L617.5,470.0 Q628.5,470.0 628.5,481.0 L628.5,494.0 Z" fill="#f7e5b7"/>
+  <text x="549.5" y="487.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">this one</text>
+  <line x1="470.5" y1="494.0" x2="628.5" y2="494.0" stroke="#000" stroke-width="1"/>
+  <text x="477.5" y="507.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">putU32(&amp;reply, 1U);</text>
+  <text x="477.5" y="523.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">putServer(&amp;reply);</text>
+  <rect x="469.5" y="469.0" width="160.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="655.5" y="477.0" width="160.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M656.5,502.0 L656.5,489.0 Q656.5,478.0 667.5,478.0 L803.5,478.0 Q814.5,478.0 814.5,489.0 L814.5,502.0 Z" fill="#f7e5b7"/>
+  <text x="735.5" y="495.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">none</text>
+  <line x1="656.5" y1="502.0" x2="814.5" y2="502.0" stroke="#000" stroke-width="1"/>
+  <text x="663.5" y="515.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">putU32(&amp;reply, 0U);</text>
+  <rect x="655.5" y="477.0" width="160.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="549.5,574.0 558.5,583.0 549.5,592.0 540.5,583.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="549.5" cy="624.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="549.5" cy="624.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="549.5" y="653.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return Good</text>
+  <path d="M190.0,109.0 L190.0,129.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M190.0,221.0 L190.0,241.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M190.0,261.0 L190.0,315.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M200.0,251.0 L549.5,251.0 L549.5,315.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M549.5,375.0 L549.5,395.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M549.5,415.0 L549.5,469.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M559.5,405.0 L735.5,405.0 L735.5,477.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M549.5,545.0 L549.5,573.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M735.5,537.0 L735.5,583.0 L558.5,583.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M549.5,593.0 L549.5,613.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="194.9" y="291.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[request.bad]</text>
+  <line x1="194.9" y1="286.8" x2="190.0" y2="286.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="190.0" cy="286.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="374.7" y="246.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="554.4" y="445.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[wantedHere]</text>
+  <line x1="554.4" y1="440.8" x2="549.5" y2="440.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="549.5" cy="440.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="647.5" y="400.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>

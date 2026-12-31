@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2390.4" height="1201.0" viewBox="-8.0 -8.0 2390.4 1201.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="2342.4" height="1153.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L2348.4,17.0 Q2357.4,17.0 2357.4,26.0 L2357.4,41.0 Z" fill="#f8e9c3"/>
+  <text x="1187.2" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">uint32_t unlockOpen(const SECURITY_HEADER_T * header)</text>
+  <line x1="17.0" y1="41.0" x2="2357.4" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint32_t problem = Good;</text>
+  <text x="24.0" y="70.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">bool opened = false;</text>
+  <line x1="17.0" y1="77.0" x2="2357.4" y2="77.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="2342.4" height="1153.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="559.9" cy="116.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <polygon points="559.9,146.0 568.9,155.0 559.9,164.0 550.9,155.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="559.9" cy="230.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="559.9" cy="230.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="559.9" y="259.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadSecurityPolicyRejected</text>
+  <polygon points="718.8,232.5 727.8,241.5 718.8,250.5 709.8,241.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="718.8" cy="329.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="718.8" cy="329.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="718.8" y="358.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return Good</text>
+  <polygon points="800.8,331.5 809.8,340.5 800.8,349.5 791.8,340.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="800.8" cy="428.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="800.8" cy="428.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="800.8" y="457.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadSecurityPolicyRejected</text>
+  <polygon points="959.7,430.5 968.7,439.5 959.7,448.5 950.7,439.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="959.7" cy="527.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="959.7" cy="527.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="959.7" y="556.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadTcpMessageTooLarge</text>
+  <polygon points="1116.8,529.5 1125.8,538.5 1116.8,547.5 1107.8,538.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="1116.8" cy="626.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="1116.8" cy="626.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="1116.8" y="655.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadCertificateInvalid</text>
+  <polygon points="1252.9,628.5 1261.9,637.5 1252.9,646.5 1243.9,637.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="1252.9" cy="725.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="1252.9" cy="725.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="1252.9" y="754.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return refuseMessage()</text>
+  <rect x="1366.6" y="714.0" width="320.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1367.6,739.0 L1367.6,726.0 Q1367.6,715.0 1378.6,715.0 L1674.6,715.0 Q1685.6,715.0 1685.6,726.0 L1685.6,739.0 Z" fill="#f7e5b7"/>
+  <text x="1526.6" y="732.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">look at its certificate</text>
+  <line x1="1367.6" y1="739.0" x2="1685.6" y2="739.0" stroke="#000" stroke-width="1"/>
+  <text x="1374.6" y="752.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = admitClient(&amp;security, header);</text>
+  <rect x="1366.6" y="714.0" width="320.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="1526.6,795.0 1535.6,804.0 1526.6,813.0 1517.6,804.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="1526.6" cy="879.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="1526.6" cy="879.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="1526.6" y="908.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return refuseClient(header, problem)</text>
+  <rect x="1686.8" y="868.0" width="496.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1687.8,893.0 L1687.8,880.0 Q1687.8,869.0 1698.8,869.0 L2170.8,869.0 Q2181.8,869.0 2181.8,880.0 L2181.8,893.0 Z" fill="#f7e5b7"/>
+  <text x="1934.8" y="886.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">decrypt it and check the signature</text>
+  <line x1="1687.8" y1="893.0" x2="2181.8" y2="893.0" stroke="#000" stroke-width="1"/>
+  <text x="1694.8" y="906.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">opened = openAsymmetric(&amp;request, ownKey(), &amp;security.client);</text>
+  <rect x="1686.8" y="868.0" width="496.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="1934.8,949.0 1943.8,958.0 1934.8,967.0 1925.8,958.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="1934.8" cy="1033.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="1934.8" cy="1033.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="1934.8" y="1062.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return refuseMessage()</text>
+  <rect x="2048.4" y="1022.0" width="288.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M2049.4,1047.0 L2049.4,1034.0 Q2049.4,1023.0 2060.4,1023.0 L2324.4,1023.0 Q2335.4,1023.0 2335.4,1034.0 L2335.4,1047.0 Z" fill="#f7e5b7"/>
+  <text x="2192.4" y="1040.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">from now on everything is encrypted</text>
+  <line x1="2049.4" y1="1047.0" x2="2335.4" y2="1047.0" stroke="#000" stroke-width="1"/>
+  <text x="2056.4" y="1060.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">startSecurity(&amp;security, header);</text>
+  <rect x="2048.4" y="1022.0" width="288.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="2192.4" cy="1113.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="2192.4" cy="1113.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="2192.4" y="1142.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return Good</text>
+  <path d="M559.9,125.0 L559.9,145.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M559.9,165.0 L559.9,219.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M569.9,155.0 L718.8,155.0 L718.8,231.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M718.8,251.5 L718.8,318.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M728.8,241.5 L800.8,241.5 L800.8,330.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M800.8,350.5 L800.8,417.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M810.8,340.5 L959.7,340.5 L959.7,429.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M959.7,449.5 L959.7,516.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M969.7,439.5 L1116.8,439.5 L1116.8,528.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1116.8,548.5 L1116.8,615.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1126.8,538.5 L1252.9,538.5 L1252.9,627.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1252.9,647.5 L1252.9,714.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1262.9,637.5 L1526.6,637.5 L1526.6,714.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1526.6,774.0 L1526.6,794.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1526.6,814.0 L1526.6,868.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1536.6,804.0 L1934.8,804.0 L1934.8,868.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1934.8,928.0 L1934.8,948.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1934.8,968.0 L1934.8,1022.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1944.8,958.0 L2192.4,958.0 L2192.4,1022.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M2192.4,1082.0 L2192.4,1102.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="555.0" y="195.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[channelId != 0U &amp;&amp; (header-&gt;policy != POLICY_NONE) != security.on]</text>
+  <line x1="555.0" y1="190.8" x2="559.9" y2="190.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="559.9" cy="190.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="644.4" y="150.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="713.9" y="287.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[header-&gt;policy == POLICY_NONE]</text>
+  <line x1="713.9" y1="283.6" x2="718.8" y2="283.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="718.8" cy="283.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="805.7" y="289.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <line x1="805.7" y1="284.8" x2="800.8" y2="284.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="800.8" cy="284.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="795.9" y="386.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[header-&gt;policy == POLICY_OTHER || !isEncryptionRequired()]</text>
+  <line x1="795.9" y1="382.6" x2="800.8" y2="382.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="800.8" cy="382.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="885.2" y="335.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="954.8" y="485.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[channelId == 0U &amp;&amp; sendSize &lt; BUFFER_SIZE]</text>
+  <line x1="954.8" y1="481.6" x2="959.7" y2="481.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="959.7" cy="481.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="1043.2" y="434.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1111.9" y="584.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[!isOurThumbprint(header)]</text>
+  <line x1="1111.9" y1="580.6" x2="1116.8" y2="580.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1116.8" cy="580.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="1189.9" y="533.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1248.0" y="683.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[channelId != 0U &amp;&amp; !isSameClient(&amp;security, header-&gt;certificate, header-&gt;certificateLength)]</text>
+  <line x1="1248.0" y1="679.6" x2="1252.9" y2="679.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1252.9" cy="679.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="1394.7" y="632.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1531.5" y="844.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[problem != Good]</text>
+  <line x1="1531.5" y1="839.8" x2="1526.6" y2="839.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1526.6" cy="839.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1735.7" y="799.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1939.7" y="998.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[!opened]</text>
+  <line x1="1939.7" y1="993.8" x2="1934.8" y2="993.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1934.8" cy="993.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="2068.6" y="953.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>

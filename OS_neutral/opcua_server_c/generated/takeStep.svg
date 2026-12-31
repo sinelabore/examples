@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="859.7" height="555.0" viewBox="-8.0 -8.0 859.7 555.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="811.7" height="507.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L817.7,17.0 Q826.7,17.0 826.7,26.0 L826.7,41.0 Z" fill="#f8e9c3"/>
+  <text x="421.9" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">uint32_t takeStep(STEP_T * step, MATCHES_T * matches)</text>
+  <line x1="17.0" y1="41.0" x2="826.7" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">bool few = false;</text>
+  <line x1="17.0" y1="61.0" x2="826.7" y2="61.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="811.7" height="507.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="198.0" cy="100.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <polygon points="198.0,130.0 207.0,139.0 198.0,148.0 189.0,139.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="198.0" cy="214.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="198.0" cy="214.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="198.0" y="243.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadBrowseNameInvalid</text>
+  <rect x="337.2" y="203.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M338.2,228.0 L338.2,215.0 Q338.2,204.0 349.2,204.0 L581.2,204.0 Q592.2,204.0 592.2,215.0 L592.2,228.0 Z" fill="#f7e5b7"/>
+  <text x="465.2" y="221.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">follow the references</text>
+  <line x1="338.2" y1="228.0" x2="592.2" y2="228.0" stroke="#000" stroke-width="1"/>
+  <text x="345.2" y="241.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">few = followStep(step, matches);</text>
+  <rect x="337.2" y="203.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="465.2,284.0 474.2,293.0 465.2,302.0 456.2,293.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="465.2" cy="368.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="465.2" cy="368.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="465.2" y="397.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadTooManyMatches</text>
+  <polygon points="605.7,370.5 614.7,379.5 605.7,388.5 596.7,379.5" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="605.7" cy="467.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="605.7" cy="467.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="605.7" y="496.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadNoMatch</text>
+  <circle cx="752.5" cy="467.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="752.5" cy="467.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="752.5" y="496.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return Good</text>
+  <path d="M198.0,109.0 L198.0,129.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M198.0,149.0 L198.0,203.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M208.0,139.0 L465.2,139.0 L465.2,203.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M465.2,263.0 L465.2,283.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M465.2,303.0 L465.2,357.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M475.2,293.0 L605.7,293.0 L605.7,369.5" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M605.7,389.5 L605.7,456.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M615.7,379.5 L752.5,379.5 L752.5,456.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="202.9" y="179.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[step-&gt;length == 0U]</text>
+  <line x1="202.9" y1="174.8" x2="198.0" y2="174.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="198.0" cy="174.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="336.6" y="134.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="470.1" y="333.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[!few]</text>
+  <line x1="470.1" y1="328.8" x2="465.2" y2="328.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="465.2" cy="328.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="540.5" y="288.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="600.8" y="425.8" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[matches-&gt;count == 0U]</text>
+  <line x1="600.8" y1="421.6" x2="605.7" y2="421.6" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="605.7" cy="421.6" r="2.8" fill="#000" stroke="none"/>
+  <text x="684.1" y="374.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>

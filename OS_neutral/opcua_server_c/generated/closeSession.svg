@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1269.8" height="616.0" viewBox="-8.0 -8.0 1269.8 616.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="1221.8" height="568.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L1227.8,17.0 Q1236.8,17.0 1236.8,26.0 L1236.8,41.0 Z" fill="#f8e9c3"/>
+  <text x="626.9" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">uint32_t closeSession()</text>
+  <line x1="17.0" y1="41.0" x2="1236.8" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint32_t problem = Good;</text>
+  <line x1="17.0" y1="61.0" x2="1236.8" y2="61.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="1221.8" height="568.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="366.0" cy="100.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="38.0" y="129.0" width="656.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M39.0,154.0 L39.0,141.0 Q39.0,130.0 50.0,130.0 L682.0,130.0 Q693.0,130.0 693.0,141.0 L693.0,154.0 Z" fill="#f7e5b7"/>
+  <text x="366.0" y="147.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">read the request</text>
+  <line x1="39.0" y1="154.0" x2="693.0" y2="154.0" stroke="#000" stroke-width="1"/>
+  <text x="46.0" y="167.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">skipBytes(&amp;request, 1U); /* delete the subscriptions? they end with the session anyway */</text>
+  <rect x="38.0" y="129.0" width="656.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="366.0,210.0 375.0,219.0 366.0,228.0 357.0,219.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="366.0" cy="294.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="366.0" cy="294.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="366.0" y="323.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadDecodingError</text>
+  <rect x="485.5" y="283.0" width="304.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M486.5,308.0 L486.5,295.0 Q486.5,284.0 497.5,284.0 L777.5,284.0 Q788.5,284.0 788.5,295.0 L788.5,308.0 Z" fill="#f7e5b7"/>
+  <text x="637.5" y="301.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">ask the session</text>
+  <line x1="486.5" y1="308.0" x2="788.5" y2="308.0" stroke="#000" stroke-width="1"/>
+  <text x="493.5" y="321.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = askSession(evCloseSession)</text>
+  <rect x="485.5" y="283.0" width="304.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="637.5,364.0 646.5,373.0 637.5,382.0 628.5,373.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="637.5" cy="448.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="637.5" cy="448.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="637.5" y="477.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return problem</text>
+  <rect x="719.8" y="437.0" width="496.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M720.8,462.0 L720.8,449.0 Q720.8,438.0 731.8,438.0 L1203.8,438.0 Q1214.8,438.0 1214.8,449.0 L1214.8,462.0 Z" fill="#f7e5b7"/>
+  <text x="967.8" y="455.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">write the reply</text>
+  <line x1="720.8" y1="462.0" x2="1214.8" y2="462.0" stroke="#000" stroke-width="1"/>
+  <text x="727.8" y="475.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">beginReply(instanceVar, CLOSE_SESSION_RESPONSE, Good);</text>
+  <rect x="719.8" y="437.0" width="496.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="967.8" cy="528.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="967.8" cy="528.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="967.8" y="557.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return Good</text>
+  <path d="M366.0,109.0 L366.0,129.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M366.0,189.0 L366.0,209.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M366.0,229.0 L366.0,283.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M376.0,219.0 L637.5,219.0 L637.5,283.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M637.5,343.0 L637.5,363.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M637.5,383.0 L637.5,437.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M647.5,373.0 L967.8,373.0 L967.8,437.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M967.8,497.0 L967.8,517.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="370.9" y="259.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[request.bad]</text>
+  <line x1="370.9" y1="254.8" x2="366.0" y2="254.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="366.0" cy="254.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="506.7" y="214.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="642.4" y="413.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[problem != Good]</text>
+  <line x1="642.4" y1="408.8" x2="637.5" y2="408.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="637.5" cy="408.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="807.7" y="368.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>

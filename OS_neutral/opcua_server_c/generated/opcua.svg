@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2586.4" height="1956.0" viewBox="-182.5 -8.0 2586.4 1956.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <circle cx="613.2" cy="25.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="437.2" y="91.0" width="352.0" height="60.0" rx="12.0" ry="12.0" fill="#fffbef" stroke="#000" stroke-width="1.5"/>
+  <path d="M438.2,116.0 L438.2,103.0 Q438.2,92.0 449.2,92.0 L777.2,92.0 Q788.2,92.0 788.2,103.0 L788.2,116.0 Z" fill="#faedce"/>
+  <text x="613.2" y="109.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Disconnected</text>
+  <line x1="438.2" y1="116.0" x2="788.2" y2="116.0" stroke="#000" stroke-width="1"/>
+  <text x="445.2" y="129.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: closeConnection(instanceVar-&gt;inst_id);</text>
+  <rect x="437.2" y="91.0" width="352.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M803.2,74.0 L953.8,74.0 L965.8,86.0 L965.8,168.0 L803.2,168.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M953.8,74.0 L953.8,86.0 L965.8,86.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="809.2" y="86.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">No client is connected; this</text>
+  <text x="809.2" y="98.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">slot is free for the next</text>
+  <text x="809.2" y="110.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">one.</text>
+  <text x="809.2" y="122.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">On entry, the socket is</text>
+  <text x="809.2" y="134.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">closed and all keys are</text>
+  <text x="809.2" y="146.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">discarded, whatever ended</text>
+  <text x="809.2" y="158.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">the connection.</text>
+  <rect x="86.7" y="378.0" width="1780.8" height="1546.0" rx="10.0" ry="10.0" fill="#fffbef" stroke="#000" stroke-width="1.5"/>
+  <path d="M87.7,403.0 L87.7,388.0 Q87.7,379.0 96.7,379.0 L1857.4,379.0 Q1866.4,379.0 1866.4,388.0 L1866.4,403.0 Z" fill="#faedce"/>
+  <text x="977.0" y="396.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Connected</text>
+  <line x1="87.7" y1="403.0" x2="1866.4" y2="403.0" stroke="#000" stroke-width="1"/>
+  <text x="94.7" y="416.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">entry: startConnection(instanceVar);</text>
+  <line x1="87.7" y1="423.0" x2="1866.4" y2="423.0" stroke="#000" stroke-width="1"/>
+  <rect x="86.7" y="378.0" width="1780.8" height="1546.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="891.2" cy="462.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="827.2" y="558.0" width="128.0" height="36.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M828.2,583.0 L828.2,570.0 Q828.2,559.0 839.2,559.0 L943.2,559.0 Q954.2,559.0 954.2,570.0 L954.2,583.0 Z" fill="#f8e9c3"/>
+  <text x="891.2" y="576.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">WaitForHello</text>
+  <rect x="827.2" y="558.0" width="128.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M969.2,511.0 L1119.8,511.0 L1131.8,523.0 L1131.8,641.0 L969.2,641.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M1119.8,511.0 L1119.8,523.0 L1131.8,523.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="975.2" y="523.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The client has to send Hello</text>
+  <text x="975.2" y="535.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">first. It states how large</text>
+  <text x="975.2" y="547.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">its messages may be and</text>
+  <text x="975.2" y="559.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">which server it wants to</text>
+  <text x="975.2" y="571.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">reach.</text>
+  <text x="975.2" y="583.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">It has 10 s, so that no</text>
+  <text x="975.2" y="595.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">client can occupy a slot</text>
+  <text x="975.2" y="607.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">without sending anything.</text>
+  <text x="975.2" y="619.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-6, 7.1.2.3 and</text>
+  <text x="975.2" y="631.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">7.1.3</text>
+  <rect x="827.2" y="950.0" width="128.0" height="36.0" rx="12.0" ry="12.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M828.2,975.0 L828.2,962.0 Q828.2,951.0 839.2,951.0 L943.2,951.0 Q954.2,951.0 954.2,962.0 L954.2,975.0 Z" fill="#f8e9c3"/>
+  <text x="891.2" y="968.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">WaitForOpen</text>
+  <rect x="827.2" y="950.0" width="128.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M969.2,915.0 L1114.9,915.0 L1126.9,927.0 L1126.9,1021.0 L969.2,1021.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M1114.9,915.0 L1114.9,927.0 L1126.9,927.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="975.2" y="927.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The message sizes are</text>
+  <text x="975.2" y="939.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">agreed. Now the client has</text>
+  <text x="975.2" y="951.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">to open the secure channel.</text>
+  <text x="975.2" y="963.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">With encryption, both sides</text>
+  <text x="975.2" y="975.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">present their certificates</text>
+  <text x="975.2" y="987.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">here and create the keys.</text>
+  <text x="975.2" y="999.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-6, 6.7.4; OPC</text>
+  <text x="975.2" y="1011.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">10000-4, 5.6.2</text>
+  <rect x="108.7" y="1331.0" width="1565.1" height="571.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M109.7,1356.0 L109.7,1341.0 Q109.7,1332.0 118.7,1332.0 L1663.8,1332.0 Q1672.8,1332.0 1672.8,1341.0 L1672.8,1356.0 Z" fill="#f8e9c3"/>
+  <text x="891.2" y="1349.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Open</text>
+  <line x1="109.7" y1="1356.0" x2="1672.8" y2="1356.0" stroke="#000" stroke-width="1"/>
+  <rect x="108.7" y="1331.0" width="1565.1" height="571.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="457.8" cy="1393.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="417.8" y="1507.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M418.8,1532.0 L418.8,1519.0 Q418.8,1508.0 429.8,1508.0 L485.8,1508.0 Q496.8,1508.0 496.8,1519.0 L496.8,1532.0 Z" fill="#f7e5b7"/>
+  <text x="457.8" y="1525.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Ready</text>
+  <rect x="417.8" y="1507.0" width="80.0" height="36.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M511.8,1442.0 L662.4,1442.0 L674.4,1454.0 L674.4,1608.0 L511.8,1608.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M662.4,1442.0 L662.4,1454.0 L674.4,1454.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="517.8" y="1454.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Waiting for the next</text>
+  <text x="517.8" y="1466.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">message: a request</text>
+  <text x="517.8" y="1478.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">(evMessage) or the renewal</text>
+  <text x="517.8" y="1490.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">of the channel (evOpen).</text>
+  <text x="517.8" y="1502.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Which service is requested</text>
+  <text x="517.8" y="1514.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">makes no difference here;</text>
+  <text x="517.8" y="1526.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">see the activity</text>
+  <text x="517.8" y="1538.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">handleService.</text>
+  <text x="517.8" y="1550.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The session keeps track of</text>
+  <text x="517.8" y="1562.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">who is logged in. It has its</text>
+  <text x="517.8" y="1574.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">own state machine: the class</text>
+  <text x="517.8" y="1586.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">session.</text>
+  <text x="517.8" y="1598.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-6, 6.7.2 and 6.7.7</text>
+  <polygon points="675.4,1812.0 684.4,1821.0 675.4,1830.0 666.4,1821.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M494.7,1762.0 L640.4,1762.0 L652.4,1774.0 L652.4,1880.0 L494.7,1880.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M640.4,1762.0 L640.4,1774.0 L652.4,1774.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="500.7" y="1774.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Accepted: carry out the</text>
+  <text x="500.7" y="1786.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">service. Faulted: only this</text>
+  <text x="500.7" y="1798.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">request was wrong, so carry</text>
+  <text x="500.7" y="1810.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">on.</text>
+  <text x="500.7" y="1822.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Ignored: the client aborted</text>
+  <text x="500.7" y="1834.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">its message. else: the</text>
+  <text x="500.7" y="1846.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">channel can no longer be</text>
+  <text x="500.7" y="1858.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">trusted, so close it.</text>
+  <text x="500.7" y="1870.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-6, 6.7.3</text>
+  <polygon points="1409.5,1812.0 1418.5,1821.0 1409.5,1830.0 1400.5,1821.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1223.9,1768.0 L1374.5,1768.0 L1386.5,1780.0 L1386.5,1874.0 L1223.9,1874.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M1374.5,1768.0 L1374.5,1780.0 L1386.5,1780.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="1229.9" y="1780.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Accepted: a new token and</text>
+  <text x="1229.9" y="1792.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">new keys, then back to Open.</text>
+  <text x="1229.9" y="1804.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Faulted: the old token</text>
+  <text x="1229.9" y="1816.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">remains valid.</text>
+  <text x="1229.9" y="1828.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The old keys are used until</text>
+  <text x="1229.9" y="1840.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">the client uses the new</text>
+  <text x="1229.9" y="1852.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">ones.</text>
+  <text x="1229.9" y="1864.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-4, 5.6.2</text>
+  <path d="M1687.8,1569.5 L1833.4,1569.5 L1845.4,1581.5 L1845.4,1663.5 L1687.8,1663.5 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M1833.4,1569.5 L1833.4,1581.5 L1845.4,1581.5 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="1693.8" y="1581.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The secure channel is open</text>
+  <text x="1693.8" y="1593.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">until its lifetime ends. A</text>
+  <text x="1693.8" y="1605.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">renewal enters this state</text>
+  <text x="1693.8" y="1617.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">again and so restarts the</text>
+  <text x="1693.8" y="1629.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">lifetime; ordinary requests</text>
+  <text x="1693.8" y="1641.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">do not.</text>
+  <text x="1693.8" y="1653.5" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-4, 5.6.2</text>
+  <polygon points="891.2,769.0 900.2,778.0 891.2,787.0 882.2,778.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M705.6,749.0 L856.2,749.0 L868.2,761.0 L868.2,807.0 L705.6,807.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M856.2,749.0 L856.2,761.0 L868.2,761.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="711.6" y="761.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Are the version, the sizes</text>
+  <text x="711.6" y="773.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">and the address acceptable?</text>
+  <text x="711.6" y="785.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">If so, Acknowledge tells the</text>
+  <text x="711.6" y="797.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">client our sizes.</text>
+  <polygon points="891.2,1167.0 900.2,1176.0 891.2,1185.0 882.2,1176.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M705.6,1129.0 L856.2,1129.0 L868.2,1141.0 L868.2,1223.0 L705.6,1223.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M856.2,1129.0 L856.2,1141.0 L868.2,1141.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="711.6" y="1141.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Faulted: the request was</text>
+  <text x="711.6" y="1153.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">understood but cannot be</text>
+  <text x="711.6" y="1165.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">granted, so the client gets</text>
+  <text x="711.6" y="1177.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">a normal reply.</text>
+  <text x="711.6" y="1189.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">else: the message itself was</text>
+  <text x="711.6" y="1201.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">wrong, so the client gets an</text>
+  <text x="711.6" y="1213.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">Error message.</text>
+  <path d="M1881.4,1050.0 L2032.0,1050.0 L2044.0,1062.0 L2044.0,1252.0 L1881.4,1252.0 Z" fill="#fffceb" stroke="#8a6e3d" stroke-width="1"/>
+  <path d="M2032.0,1050.0 L2032.0,1062.0 L2044.0,1062.0 Z" fill="#fff" stroke="#8a6e3d" stroke-width="1"/>
+  <text x="1887.4" y="1062.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">A client is connected by</text>
+  <text x="1887.4" y="1074.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">TCP. Opening a channel takes</text>
+  <text x="1887.4" y="1086.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">two steps: Hello, then</text>
+  <text x="1887.4" y="1098.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OpenSecureChannel.</text>
+  <text x="1887.4" y="1110.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">The transitions of this</text>
+  <text x="1887.4" y="1122.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">state apply to all states</text>
+  <text x="1887.4" y="1134.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">inside it: any message that</text>
+  <text x="1887.4" y="1146.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">is not expected there ends</text>
+  <text x="1887.4" y="1158.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">the connection.</text>
+  <text x="1887.4" y="1170.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">evDisplaced: all slots are</text>
+  <text x="1887.4" y="1182.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">taken and another client</text>
+  <text x="1887.4" y="1194.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">wants to connect. The oldest</text>
+  <text x="1887.4" y="1206.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">connection without a session</text>
+  <text x="1887.4" y="1218.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">has to go.</text>
+  <text x="1887.4" y="1230.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-6, 7.1.3 to 7.1.5;</text>
+  <text x="1887.4" y="1242.0" text-anchor="start" font-family="Arial, sans-serif" font-size="9" fill="#a18148">OPC 10000-4, 5.6.2</text>
+  <path d="M803.2,121.0 L789.2,121.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M1881.4,1151.0 L1867.4,1151.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M613.2,34.0 L613.2,91.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M515.4,151.0 L515.4,266.0 L582.0,266.0 L582.0,336.0 L482.4,336.0 L482.4,378.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M680.2,378.0 L680.2,322.0 L664.6,322.0 L664.6,252.0 L554.5,252.0 L554.5,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M878.1,378.0 L878.1,238.0 L593.6,238.0 L593.6,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1076.0,378.0 L1076.0,322.0 L1353.4,322.0 L1353.4,224.0 L632.7,224.0 L632.7,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1273.8,378.0 L1273.8,336.0 L1828.7,336.0 L1828.7,210.0 L671.9,210.0 L671.9,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1471.7,378.0 L1471.7,350.0 L2304.0,350.0 L2304.0,196.0 L711.0,196.0 L711.0,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1669.5,378.0 L1669.5,364.0 L2378.9,364.0 L2378.9,182.0 L750.1,182.0 L750.1,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M284.5,378.0 L284.5,322.0 L476.3,322.0 L476.3,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M891.2,769.0 L891.2,755.0 L882.2,755.0 L882.2,608.0 L690.6,608.0 L690.6,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M827.2,576.0 L698.4,576.0 L698.4,608.0 L613.2,608.0 L613.2,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M891.2,1167.0 L891.2,1153.0 L882.2,1153.0 L882.2,1000.0 L535.7,1000.0 L535.7,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M900.2,1176.0 L1145.8,1176.0 L1145.8,60.0 L690.6,60.0 L690.6,91.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M827.2,968.0 L590.2,968.0 L590.2,165.0 L613.2,165.0 L613.2,151.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M546.9,1331.0 L546.9,1035.0 L423.2,1035.0 L423.2,121.0 L437.2,121.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M675.4,1830.0 L675.4,1888.0 L403.8,1888.0 L403.8,107.8 L437.2,107.8" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1418.5,1821.0 L1432.5,1821.0 L1432.5,48.0 L690.6,48.0 L690.6,91.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M969.2,576.0 L955.2,576.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M969.2,968.0 L955.2,968.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M1687.8,1616.5 L1673.8,1616.5" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M868.2,778.0 L882.2,778.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M868.2,1176.0 L882.2,1176.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M891.2,471.0 L891.2,558.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M891.2,787.0 L891.2,950.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M891.2,594.0 L891.2,769.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M891.2,1185.0 L891.2,1331.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M891.2,986.0 L891.2,1167.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M511.8,1525.0 L497.8,1525.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M652.4,1821.0 L666.4,1821.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M1386.5,1821.0 L1400.5,1821.0" fill="none" stroke="#8a6e3d" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M457.8,1402.0 L457.8,1507.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M673.6,1812.0 L673.6,1678.0 L440.7,1678.0 L440.7,1543.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M677.2,1812.0 L677.2,1734.0 L941.0,1734.0 L941.0,1664.0 L452.1,1664.0 L452.1,1543.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M680.8,1812.0 L680.8,1748.0 L1116.0,1748.0 L1116.0,1650.0 L463.5,1650.0 L463.5,1543.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1412.5,1812.0 L1412.5,1734.0 L1421.5,1734.0 L1421.5,1622.0 L486.4,1622.0 L486.4,1543.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M429.3,1543.0 L429.3,1734.0 L670.0,1734.0 L670.0,1812.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M475.0,1543.0 L475.0,1636.0 L1406.5,1636.0 L1406.5,1812.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1409.5,1830.0 L1409.5,1915.0 L1235.5,1915.0 L1235.5,1902.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="532.2" y="331.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evConnected</text>
+  <text x="669.5" y="290.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evClosed</text>
+  <line x1="669.5" y1="285.8" x2="664.6" y2="285.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="664.6" cy="285.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="883.0" y="304.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evInvalid</text>
+  <text x="883.0" y="318.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ sendError(instanceVar);</text>
+  <line x1="883.0" y1="306.8" x2="878.1" y2="306.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="878.1" cy="306.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1358.3" y="269.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evHello</text>
+  <text x="1358.3" y="283.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ error = BadTcpMessageTypeInvalid; sendError(instanceVar);</text>
+  <line x1="1358.3" y1="271.8" x2="1353.4" y2="271.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1353.4" cy="271.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1833.6" y="269.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evOpen</text>
+  <text x="1833.6" y="283.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ error = BadTcpMessageTypeInvalid; sendError(instanceVar);</text>
+  <line x1="1833.6" y1="271.8" x2="1828.7" y2="271.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1828.7" cy="271.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="2299.1" y="315.2" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evMessage</text>
+  <text x="2299.1" y="329.2" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ error = BadTcpMessageTypeInvalid; sendError(instanceVar);</text>
+  <line x1="2299.1" y1="318.0" x2="2304.0" y2="318.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="2304.0" cy="318.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="1564.5" y="177.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">evClose</text>
+  <text x="279.6" y="355.2" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evDisplaced</text>
+  <text x="279.6" y="369.2" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ error = BadTcpNotEnoughResources; sendError(instanceVar);</text>
+  <line x1="279.6" y1="358.0" x2="284.5" y2="358.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="284.5" cy="358.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="786.4" y="624.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="786.4" y="638.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sendError(instanceVar);</text>
+  <line x1="786.4" y1="612.9" x2="786.4" y2="608.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="786.4" cy="608.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="762.8" y="571.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">after(10s)</text>
+  <text x="709.0" y="1016.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[verdict == Faulted]</text>
+  <text x="709.0" y="1030.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sendOpenFault(instanceVar);</text>
+  <line x1="709.0" y1="1004.9" x2="709.0" y2="1000.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="709.0" cy="1000.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="1150.7" y="614.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1150.7" y="628.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ sendError(instanceVar);</text>
+  <line x1="1150.7" y1="616.8" x2="1145.8" y2="616.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1145.8" cy="616.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="708.7" y="963.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">after(10s)</text>
+  <text x="551.8" y="1186.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">after(channelLife ms)</text>
+  <line x1="551.8" y1="1181.8" x2="546.9" y2="1181.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="546.9" cy="1181.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="398.9" y="993.9" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="398.9" y="1007.9" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ sendError(instanceVar);</text>
+  <line x1="398.9" y1="996.7" x2="403.8" y2="996.7" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="403.8" cy="996.7" r="2.8" fill="#000" stroke="none"/>
+  <text x="1437.4" y="930.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="1437.4" y="944.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ sendError(instanceVar);</text>
+  <line x1="1437.4" y1="933.3" x2="1432.5" y2="933.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1432.5" cy="933.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="896.1" y="864.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[verdict == Accepted]</text>
+  <text x="896.1" y="878.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ sendAcknowledge(instanceVar);</text>
+  <line x1="896.1" y1="867.3" x2="891.2" y2="867.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="891.2" cy="867.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="896.1" y="677.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evHello</text>
+  <text x="896.1" y="691.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ verdict = checkHello(instanceVar);</text>
+  <line x1="896.1" y1="680.3" x2="891.2" y2="680.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="891.2" cy="680.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="896.1" y="1254.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[verdict == Accepted]</text>
+  <text x="896.1" y="1268.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ grantToken(instanceVar); sendOpenResponse(instanceVar);</text>
+  <line x1="896.1" y1="1256.8" x2="891.2" y2="1256.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="891.2" cy="1256.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="896.1" y="1072.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">evOpen</text>
+  <text x="896.1" y="1086.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">/ verdict = checkOpen(instanceVar);</text>
+  <line x1="896.1" y1="1075.3" x2="891.2" y2="1075.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="891.2" cy="1075.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="557.1" y="1694.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[verdict == Accepted]</text>
+  <text x="557.1" y="1708.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ handleService(instanceVar);</text>
+  <line x1="557.1" y1="1682.9" x2="557.1" y2="1678.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="557.1" cy="1678.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="809.1" y="1715.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[verdict == Faulted]</text>
+  <text x="809.1" y="1729.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sendFault(instanceVar, error);</text>
+  <text x="898.4" y="1764.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[verdict == Ignored]</text>
+  <line x1="898.4" y1="1752.9" x2="898.4" y2="1748.0" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="898.4" cy="1748.0" r="2.8" fill="#000" stroke="none"/>
+  <text x="953.9" y="1603.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[verdict == Faulted]</text>
+  <text x="953.9" y="1617.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">/ sendOpenFault(instanceVar);</text>
+  <text x="424.4" y="1634.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evMessage</text>
+  <text x="424.4" y="1648.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ verdict = checkMessage(instanceVar);</text>
+  <line x1="424.4" y1="1637.3" x2="429.3" y2="1637.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="429.3" cy="1637.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="1401.6" y="1720.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">evOpen</text>
+  <text x="1401.6" y="1734.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ verdict = checkOpen(instanceVar);</text>
+  <line x1="1401.6" y1="1722.8" x2="1406.5" y2="1722.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1406.5" cy="1722.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="1217.9" y="1868.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[verdict == Accepted]</text>
+  <text x="1217.9" y="1882.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">/ grantToken(instanceVar); sendOpenResponse(instanceVar);</text>
+  <line x1="1217.9" y1="1884.5" x2="1217.9" y2="1911.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <line x1="1217.9" y1="1911.8" x2="1235.5" y2="1911.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1235.5" cy="1911.8" r="2.8" fill="#000" stroke="none"/>
+</svg>

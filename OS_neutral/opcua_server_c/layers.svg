@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="890" viewBox="0 0 1040 890" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a6e3d"/>
+    </marker>
+    <marker id="start" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#8a6e3d"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="890" fill="#ffffff"/>
+
+  <!-- the client -->
+  <rect x="70" y="14" width="610" height="48" rx="6" fill="#ffffff" stroke="#555555"/>
+  <text x="82" y="34" font-size="13" font-weight="bold" fill="#333333">OPC UA client</text>
+  <text x="82" y="52" font-size="12" fill="#333333">for example Prosys OPC UA Browser</text>
+
+  <!-- the server -->
+  <rect x="20" y="100" width="1000" height="736" rx="6" fill="#fffdf6" stroke="#8a6e3d" stroke-width="1.5"/>
+  <text x="1004" y="124" font-size="14" fill="#333333" text-anchor="end"><tspan font-weight="bold">opcua_server</tspan> - one process, one loop</text>
+
+  <!-- yours -->
+  <rect x="70" y="704" width="920" height="116" rx="6" fill="#f1f8ee" stroke="#5b8c4a" stroke-dasharray="6 4"/>
+  <text x="90" y="810" font-size="13" fill="#3f6b31"><tspan font-weight="bold">src/device</tspan> - yours: adapt or replace these files for your device</text>
+
+  <g font-size="12" fill="#333333">
+    <!-- loop and timers -->
+    <rect x="70" y="140" width="610" height="62" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="82" y="160" font-size="13" font-weight="bold">main.c, src/platform</text>
+    <text x="82" y="178">sockets, clock, the main loop: waits for bytes and for timers,</text>
+    <text x="82" y="194">and passes the events to the machines</text>
+
+    <rect x="790" y="140" width="200" height="62" rx="6" fill="#ececec" stroke="#777777"/>
+    <text x="802" y="160" font-size="13" font-weight="bold">timer_service</text>
+    <text x="802" y="178">the timers behind after()</text>
+    <text x="802" y="194">and the publishing timer</text>
+
+    <!-- the machines -->
+    <rect x="70" y="262" width="270" height="200" rx="6" fill="#f7e5b7" stroke="#8a6e3d" stroke-width="2"/>
+    <text x="82" y="284" font-size="13" font-weight="bold">opcua.c - one per connection</text>
+    <text x="82" y="302">generated from the class opcua</text>
+    <text x="82" y="330" font-weight="bold">State machine</text>
+    <text x="82" y="346">Hello, secure channel, its lifetime</text>
+    <text x="82" y="372" font-weight="bold">Activities</text>
+    <text x="82" y="388">Is a message complete? Is it valid?</text>
+    <text x="82" y="404">Which service does it ask for?</text>
+    <text x="82" y="420">One for each service: createSession,</text>
+    <text x="82" y="436">browse, readValues, writeValues,</text>
+    <text x="82" y="452">publish, ...</text>
+
+    <rect x="790" y="262" width="200" height="52" rx="6" fill="#f7e5b7" stroke="#8a6e3d" stroke-width="2"/>
+    <text x="802" y="282" font-size="13" font-weight="bold">session.c - one per session</text>
+    <text x="802" y="300">from the class session</text>
+
+    <rect x="790" y="338" width="200" height="66" rx="6" fill="#f7e5b7" stroke="#8a6e3d" stroke-width="2"/>
+    <text x="802" y="358" font-size="13" font-weight="bold">subscription.c</text>
+    <text x="802" y="376">one per subscription,</text>
+    <text x="802" y="392">from the class subscription</text>
+
+    <!-- what lies between the machines -->
+    <rect x="470" y="262" width="210" height="52" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="482" y="282" font-size="13" font-weight="bold">sessions.c</text>
+    <text x="482" y="300">finds the session of a request</text>
+
+    <rect x="470" y="338" width="210" height="52" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="482" y="358" font-size="13" font-weight="bold">subscriptions.c</text>
+    <text x="482" y="376">finds the subscription</text>
+
+    <rect x="470" y="414" width="210" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="482" y="434" font-size="13" font-weight="bold">publishing.c</text>
+    <text x="482" y="452">Publish requests that wait</text>
+
+    <!-- what the generated code calls -->
+    <rect x="70" y="530" width="200" height="118" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="82" y="550" font-size="13" font-weight="bold">src/security</text>
+    <text x="82" y="568">certificate, trusted clients,</text>
+    <text x="82" y="584">keys, signatures, passwords</text>
+    <rect x="82" y="600" width="176" height="36" rx="6" fill="#ececec" stroke="#777777"/>
+    <text x="94" y="623"><tspan font-size="13" font-weight="bold">Mbed TLS</tspan>: RSA, AES, SHA</text>
+
+    <rect x="290" y="530" width="160" height="66" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="302" y="550" font-size="13" font-weight="bold">coding.c</text>
+    <text x="302" y="568">the binary encoding</text>
+    <text x="302" y="584">of all messages</text>
+
+    <rect x="470" y="530" width="210" height="118" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="482" y="550" font-size="13" font-weight="bold">The address space</text>
+    <text x="482" y="572">nodes.c: find a node</text>
+    <text x="482" y="590">attributes.c: values to send</text>
+    <text x="482" y="608">writing.c: values to store</text>
+    <text x="482" y="626">server.c: the server's own values</text>
+
+    <rect x="790" y="530" width="200" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="802" y="550" font-size="13" font-weight="bold">monitoring.c</text>
+    <text x="802" y="568">monitored items, samples</text>
+
+    <rect x="790" y="600" width="200" height="48" rx="6" fill="#ffffff" stroke="#8a6e3d" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="802" y="620" font-size="13" font-weight="bold">standard_nodes.c</text>
+    <text x="802" y="638">made by a script, not the model</text>
+
+    <!-- yours -->
+    <g stroke="#5b8c4a" fill="#d9ecd1">
+      <rect x="90" y="728" width="200" height="60" rx="6"/>
+      <rect x="310" y="728" width="180" height="60" rx="6"/>
+      <rect x="510" y="728" width="220" height="60" rx="6"/>
+      <rect x="750" y="728" width="220" height="60" rx="6"/>
+    </g>
+    <text x="102" y="750" font-size="13" font-weight="bold">clienthandling.c</text>
+    <text x="102" y="770">which clients may connect</text>
+    <text x="322" y="750" font-size="13" font-weight="bold">securitylog.c</text>
+    <text x="322" y="770">logins, refusals, ...</text>
+    <text x="522" y="750" font-size="13" font-weight="bold">device.c</text>
+    <text x="522" y="770">your values and their nodes</text>
+    <text x="762" y="750" font-size="13" font-weight="bold">userhandling.c</text>
+    <text x="762" y="770">users, passwords, who may write</text>
+  </g>
+
+  <!-- arrows: who calls whom -->
+  <g stroke="#8a6e3d" stroke-width="1.5" fill="none">
+    <line x1="375" y1="62" x2="375" y2="140" marker-start="url(#start)" marker-end="url(#end)"/>
+    <line x1="680" y1="171" x2="790" y2="171" marker-end="url(#end)"/>
+    <line x1="110" y1="202" x2="110" y2="262" marker-end="url(#end)"/>
+    <line x1="320" y1="262" x2="320" y2="202" marker-end="url(#end)"/>
+    <line x1="575" y1="202" x2="575" y2="262" marker-end="url(#end)"/>
+    <line x1="890" y1="262" x2="890" y2="202" marker-end="url(#end)"/>
+    <line x1="340" y1="288" x2="470" y2="288" marker-end="url(#end)"/>
+    <line x1="680" y1="288" x2="790" y2="288" marker-end="url(#end)"/>
+    <line x1="340" y1="364" x2="470" y2="364" marker-end="url(#end)"/>
+    <line x1="680" y1="364" x2="790" y2="364" marker-end="url(#end)"/>
+    <line x1="340" y1="438" x2="470" y2="438" marker-start="url(#start)" marker-end="url(#end)"/>
+    <polyline points="820,404 820,438 680,438" marker-end="url(#end)"/>
+    <line x1="890" y1="404" x2="890" y2="530" marker-end="url(#end)"/>
+    <line x1="170" y1="462" x2="170" y2="530" marker-end="url(#end)"/>
+    <line x1="310" y1="462" x2="310" y2="530" marker-end="url(#end)"/>
+    <polyline points="330,462 330,496 575,496 575,530" marker-end="url(#end)"/>
+    <line x1="680" y1="624" x2="790" y2="624" marker-end="url(#end)"/>
+    <line x1="130" y1="648" x2="130" y2="728" marker-end="url(#end)"/>
+    <polyline points="250,648 250,674 400,674 400,728" marker-end="url(#end)"/>
+    <line x1="620" y1="648" x2="620" y2="728" marker-end="url(#end)"/>
+    <polyline points="70,430 44,430 44,762 70,762" marker-end="url(#end)"/>
+  </g>
+  <g font-size="11" fill="#6b5530">
+    <text x="383" y="86">opc.tcp, port 4840</text>
+    <text x="735" y="163" text-anchor="middle">what has expired?</text>
+    <text x="118" y="228">nextMessage(): which event?</text>
+    <text x="118" y="244">opcua(): the event, or a timeout</text>
+    <text x="328" y="236">sendReply()</text>
+    <text x="583" y="236">timeouts, also of subscriptions.c</text>
+    <text x="898" y="230">start and stop,</text>
+    <text x="898" y="244">all three machines</text>
+    <text x="405" y="280" text-anchor="middle">dispatchSession()</text>
+    <text x="735" y="280" text-anchor="middle">events</text>
+    <text x="405" y="356" text-anchor="middle">dispatchSubscription()</text>
+    <text x="735" y="356" text-anchor="middle">events</text>
+    <text x="405" y="430" text-anchor="middle">addPublish()</text>
+    <text x="405" y="454" text-anchor="middle">beginReply()</text>
+    <text x="750" y="454" text-anchor="middle">beginPublish()</text>
+    <text x="898" y="488">what is new?</text>
+    <text x="178" y="500">check, encrypt</text>
+    <text x="302" y="518" text-anchor="end">read, write</text>
+    <text x="583" y="518">look up, read, write</text>
+    <text x="735" y="616" text-anchor="middle">reads the table</text>
+    <text x="138" y="694">acceptClient()</text>
+    <text x="408" y="694">onSecurityEvent()</text>
+    <text x="628" y="682">reads and writes your variables</text>
+    <text x="36" y="600" text-anchor="middle" transform="rotate(-90 36 600)">updateDevice(), findUser(), mayWrite()</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#333333">
+    <rect x="20" y="856" width="22" height="16" rx="3" fill="#f7e5b7" stroke="#8a6e3d" stroke-width="2"/>
+    <text x="50" y="869">generated by SinelaboreRT</text>
+    <rect x="230" y="856" width="22" height="16" rx="3" fill="#ffffff" stroke="#8a6e3d"/>
+    <text x="260" y="869">written by hand, stays as it is</text>
+    <rect x="460" y="856" width="22" height="16" rx="3" fill="#d9ecd1" stroke="#5b8c4a"/>
+    <text x="490" y="869">written by hand, yours</text>
+    <rect x="650" y="856" width="22" height="16" rx="3" fill="#ececec" stroke="#777777"/>
+    <text x="680" y="869">library</text>
+    <line x1="760" y1="864" x2="800" y2="864" stroke="#8a6e3d" stroke-width="1.5" marker-end="url(#end)"/>
+    <text x="810" y="869">calls (the main ones)</text>
+  </g>
+</svg>

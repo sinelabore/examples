@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="979.4" height="696.0" viewBox="-8.0 -8.0 979.4 696.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="931.4" height="648.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L937.4,17.0 Q946.4,17.0 946.4,26.0 L946.4,41.0 Z" fill="#f8e9c3"/>
+  <text x="481.7" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">uint32_t modifyItem(uint8_t subscription, uint32_t publishing)</text>
+  <line x1="17.0" y1="41.0" x2="946.4" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">WISHES_T wishes;</text>
+  <text x="24.0" y="70.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint32_t problem = Good;</text>
+  <text x="24.0" y="86.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">ITEM_T *item = NULL;</text>
+  <line x1="17.0" y1="93.0" x2="946.4" y2="93.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="931.4" height="648.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="222.0" cy="132.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="38.0" y="161.0" width="368.0" height="76.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M39.0,186.0 L39.0,173.0 Q39.0,162.0 50.0,162.0 L394.0,162.0 Q405.0,162.0 405.0,173.0 L405.0,186.0 Z" fill="#f7e5b7"/>
+  <text x="222.0" y="179.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">which one, and how?</text>
+  <line x1="39.0" y1="186.0" x2="405.0" y2="186.0" stroke="#000" stroke-width="1"/>
+  <text x="46.0" y="199.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">item = findItem(subscription, getU32(&amp;request));</text>
+  <text x="46.0" y="215.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">getWishes(&amp;request, &amp;wishes);</text>
+  <rect x="38.0" y="161.0" width="368.0" height="76.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="222.0,258.0 231.0,267.0 222.0,276.0 213.0,267.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="222.0" cy="342.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="222.0" cy="342.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="222.0" y="371.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return BadMonitoredItemIdInvalid</text>
+  <rect x="371.0" y="331.0" width="368.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M372.0,356.0 L372.0,343.0 Q372.0,332.0 383.0,332.0 L727.0,332.0 Q738.0,332.0 738.0,343.0 L738.0,356.0 Z" fill="#f7e5b7"/>
+  <text x="555.0" y="349.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">look at the filter</text>
+  <line x1="372.0" y1="356.0" x2="738.0" y2="356.0" stroke="#000" stroke-width="1"/>
+  <text x="379.0" y="369.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = checkFilter(&amp;wishes, item-&gt;attribute);</text>
+  <rect x="371.0" y="331.0" width="368.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="555.0,412.0 564.0,421.0 555.0,430.0 546.0,421.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="555.0" cy="496.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="555.0" cy="496.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="555.0" y="525.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return problem</text>
+  <rect x="637.4" y="485.0" width="288.0" height="92.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M638.4,510.0 L638.4,497.0 Q638.4,486.0 649.4,486.0 L913.4,486.0 Q924.4,486.0 924.4,497.0 L924.4,510.0 Z" fill="#f7e5b7"/>
+  <text x="781.4" y="503.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">change it</text>
+  <line x1="638.4" y1="510.0" x2="924.4" y2="510.0" stroke="#000" stroke-width="1"/>
+  <text x="645.4" y="523.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">item-&gt;stamps = stamps;</text>
+  <text x="645.4" y="539.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">setWishes(item, &amp;wishes, publishing);</text>
+  <text x="645.4" y="555.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">putItemResult(&amp;reply, item, false);</text>
+  <rect x="637.4" y="485.0" width="288.0" height="92.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="781.4" cy="608.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="781.4" cy="608.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <text x="781.4" y="637.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">return Good</text>
+  <path d="M222.0,141.0 L222.0,161.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M222.0,237.0 L222.0,257.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M222.0,277.0 L222.0,331.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M232.0,267.0 L555.0,267.0 L555.0,331.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M555.0,391.0 L555.0,411.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M555.0,431.0 L555.0,485.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M565.0,421.0 L781.4,421.0 L781.4,485.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M781.4,577.0 L781.4,597.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <text x="226.9" y="307.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[item == NULL]</text>
+  <line x1="226.9" y1="302.8" x2="222.0" y2="302.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="222.0" cy="302.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="393.5" y="262.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="559.9" y="461.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[problem != Good]</text>
+  <line x1="559.9" y1="456.8" x2="555.0" y2="456.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="555.0" cy="456.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="673.2" y="416.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>

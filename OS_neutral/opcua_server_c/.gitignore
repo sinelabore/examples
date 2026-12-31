@@ -1,0 +1,5 @@
+opcua_server
+build*/
+*.dSYM/
+# certificates and private keys
+pki/

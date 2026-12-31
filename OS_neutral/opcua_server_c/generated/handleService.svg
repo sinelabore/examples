@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="6613.4" height="1007.0" viewBox="-8.0 -8.0 6613.4 1007.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="6565.4" height="959.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L6571.4,17.0 Q6580.4,17.0 6580.4,26.0 L6580.4,41.0 Z" fill="#f8e9c3"/>
+  <text x="3298.7" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">void handleService()</text>
+  <line x1="17.0" y1="41.0" x2="6580.4" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">uint32_t problem = Good;</text>
+  <text x="24.0" y="70.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">SESSION_INSTANCEDATA_T *s = NULL;</text>
+  <line x1="17.0" y1="77.0" x2="6580.4" y2="77.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="6565.4" height="959.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="4330.0" cy="116.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <polygon points="4330.0,146.0 4339.0,155.0 4330.0,164.0 4321.0,155.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="2350.8" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M2351.8,336.0 L2351.8,323.0 Q2351.8,312.0 2362.8,312.0 L2546.8,312.0 Q2557.8,312.0 2557.8,323.0 L2557.8,336.0 Z" fill="#f7e5b7"/>
+  <text x="2454.8" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">GetEndpoints</text>
+  <line x1="2351.8" y1="336.0" x2="2557.8" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="2358.8" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = getEndpoints()</text>
+  <rect x="2350.8" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="6351.4" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M6352.4,336.0 L6352.4,323.0 Q6352.4,312.0 6363.4,312.0 L6547.4,312.0 Q6558.4,312.0 6558.4,323.0 L6558.4,336.0 Z" fill="#f7e5b7"/>
+  <text x="6455.4" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">CreateSession</text>
+  <line x1="6352.4" y1="336.0" x2="6558.4" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="6359.4" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = createSession()</text>
+  <rect x="6351.4" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="216.9" y="311.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M217.9,336.0 L217.9,323.0 Q217.9,312.0 228.9,312.0 L428.9,312.0 Q439.9,312.0 439.9,323.0 L439.9,336.0 Z" fill="#f7e5b7"/>
+  <text x="328.9" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">ActivateSession</text>
+  <line x1="217.9" y1="336.0" x2="439.9" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="224.9" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = activateSession()</text>
+  <rect x="216.9" y="311.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="2633.6" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M2634.6,336.0 L2634.6,323.0 Q2634.6,312.0 2645.6,312.0 L2829.6,312.0 Q2840.6,312.0 2840.6,323.0 L2840.6,336.0 Z" fill="#f7e5b7"/>
+  <text x="2737.6" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">CloseSession</text>
+  <line x1="2634.6" y1="336.0" x2="2840.6" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="2641.6" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = closeSession()</text>
+  <rect x="2633.6" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="6084.9" y="311.0" width="160.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M6085.9,336.0 L6085.9,323.0 Q6085.9,312.0 6096.9,312.0 L6232.9,312.0 Q6243.9,312.0 6243.9,323.0 L6243.9,336.0 Z" fill="#f7e5b7"/>
+  <text x="6164.9" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Browse</text>
+  <line x1="6085.9" y1="336.0" x2="6243.9" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="6092.9" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = browse()</text>
+  <rect x="6084.9" y="311.0" width="160.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="500.3" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M501.3,336.0 L501.3,323.0 Q501.3,312.0 512.3,312.0 L680.3,312.0 Q691.3,312.0 691.3,323.0 L691.3,336.0 Z" fill="#f7e5b7"/>
+  <text x="596.3" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">BrowseNext</text>
+  <line x1="501.3" y1="336.0" x2="691.3" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="508.3" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = browseNext()</text>
+  <rect x="500.3" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="2867.6" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M2868.6,336.0 L2868.6,323.0 Q2868.6,312.0 2879.6,312.0 L3047.6,312.0 Q3058.6,312.0 3058.6,323.0 L3058.6,336.0 Z" fill="#f7e5b7"/>
+  <text x="2963.6" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Read</text>
+  <line x1="2868.6" y1="336.0" x2="3058.6" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="2875.6" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = readValues()</text>
+  <rect x="2867.6" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="5840.0" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M5841.0,336.0 L5841.0,323.0 Q5841.0,312.0 5852.0,312.0 L6020.0,312.0 Q6031.0,312.0 6031.0,323.0 L6031.0,336.0 Z" fill="#f7e5b7"/>
+  <text x="5936.0" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Write</text>
+  <line x1="5841.0" y1="336.0" x2="6031.0" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="5848.0" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = writeValues()</text>
+  <rect x="5840.0" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="775.4" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M776.4,336.0 L776.4,323.0 Q776.4,312.0 787.4,312.0 L955.4,312.0 Q966.4,312.0 966.4,323.0 L966.4,336.0 Z" fill="#f7e5b7"/>
+  <text x="871.4" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">FindServers</text>
+  <line x1="776.4" y1="336.0" x2="966.4" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="783.4" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = findServers()</text>
+  <rect x="775.4" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="3085.6" y="311.0" width="272.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3086.6,336.0 L3086.6,323.0 Q3086.6,312.0 3097.6,312.0 L3345.6,312.0 Q3356.6,312.0 3356.6,323.0 L3356.6,336.0 Z" fill="#f7e5b7"/>
+  <text x="3221.6" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">TranslateBrowsePathsToNodeIds</text>
+  <line x1="3086.6" y1="336.0" x2="3356.6" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="3093.6" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = translatePaths()</text>
+  <rect x="3085.6" y="311.0" width="272.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="5606.0" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M5607.0,336.0 L5607.0,323.0 Q5607.0,312.0 5618.0,312.0 L5802.0,312.0 Q5813.0,312.0 5813.0,323.0 L5813.0,336.0 Z" fill="#f7e5b7"/>
+  <text x="5710.0" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">RegisterNodes</text>
+  <line x1="5607.0" y1="336.0" x2="5813.0" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="5614.0" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = registerNodes()</text>
+  <rect x="5606.0" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="1065.3" y="311.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1066.3,336.0 L1066.3,323.0 Q1066.3,312.0 1077.3,312.0 L1277.3,312.0 Q1288.3,312.0 1288.3,323.0 L1288.3,336.0 Z" fill="#f7e5b7"/>
+  <text x="1177.3" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">UnregisterNodes</text>
+  <line x1="1066.3" y1="336.0" x2="1288.3" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="1073.3" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = unregisterNodes()</text>
+  <rect x="1065.3" y="311.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="3430.6" y="311.0" width="240.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3431.6,336.0 L3431.6,323.0 Q3431.6,312.0 3442.6,312.0 L3658.6,312.0 Q3669.6,312.0 3669.6,323.0 L3669.6,336.0 Z" fill="#f7e5b7"/>
+  <text x="3550.6" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">CreateSubscription</text>
+  <line x1="3431.6" y1="336.0" x2="3669.6" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="3438.6" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = createSubscription()</text>
+  <rect x="3430.6" y="311.0" width="240.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="5299.5" y="311.0" width="240.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M5300.5,336.0 L5300.5,323.0 Q5300.5,312.0 5311.5,312.0 L5527.5,312.0 Q5538.5,312.0 5538.5,323.0 L5538.5,336.0 Z" fill="#f7e5b7"/>
+  <text x="5419.5" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">ModifySubscription</text>
+  <line x1="5300.5" y1="336.0" x2="5538.5" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="5307.5" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = modifySubscription()</text>
+  <rect x="5299.5" y="311.0" width="240.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="1386.3" y="311.0" width="240.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1387.3,336.0 L1387.3,323.0 Q1387.3,312.0 1398.3,312.0 L1614.3,312.0 Q1625.3,312.0 1625.3,323.0 L1625.3,336.0 Z" fill="#f7e5b7"/>
+  <text x="1506.3" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">SetPublishingMode</text>
+  <line x1="1387.3" y1="336.0" x2="1625.3" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="1394.3" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = setPublishingMode()</text>
+  <rect x="1386.3" y="311.0" width="240.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="3707.2" y="311.0" width="160.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3708.2,336.0 L3708.2,323.0 Q3708.2,312.0 3719.2,312.0 L3855.2,312.0 Q3866.2,312.0 3866.2,323.0 L3866.2,336.0 Z" fill="#f7e5b7"/>
+  <text x="3787.2" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Publish</text>
+  <line x1="3708.2" y1="336.0" x2="3866.2" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="3715.2" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = publish()</text>
+  <rect x="3707.2" y="311.0" width="160.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="5002.5" y="311.0" width="176.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M5003.5,336.0 L5003.5,323.0 Q5003.5,312.0 5014.5,312.0 L5166.5,312.0 Q5177.5,312.0 5177.5,323.0 L5177.5,336.0 Z" fill="#f7e5b7"/>
+  <text x="5090.5" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Republish</text>
+  <line x1="5003.5" y1="336.0" x2="5177.5" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="5010.5" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = republish()</text>
+  <rect x="5002.5" y="311.0" width="176.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="1715.0" y="311.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M1716.0,336.0 L1716.0,323.0 Q1716.0,312.0 1727.0,312.0 L1959.0,312.0 Q1970.0,312.0 1970.0,323.0 L1970.0,336.0 Z" fill="#f7e5b7"/>
+  <text x="1843.0" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">DeleteSubscriptions</text>
+  <line x1="1716.0" y1="336.0" x2="1970.0" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="1723.0" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = deleteSubscriptions()</text>
+  <rect x="1715.0" y="311.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="3966.3" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3967.3,336.0 L3967.3,323.0 Q3967.3,312.0 3978.3,312.0 L4146.3,312.0 Q4157.3,312.0 4157.3,323.0 L4157.3,336.0 Z" fill="#f7e5b7"/>
+  <text x="4062.3" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">CreateMonitoredItems</text>
+  <line x1="3967.3" y1="336.0" x2="4157.3" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="3974.3" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = createItems()</text>
+  <rect x="3966.3" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="4742.5" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M4743.5,336.0 L4743.5,323.0 Q4743.5,312.0 4754.5,312.0 L4922.5,312.0 Q4933.5,312.0 4933.5,323.0 L4933.5,336.0 Z" fill="#f7e5b7"/>
+  <text x="4838.5" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">ModifyMonitoredItems</text>
+  <line x1="4743.5" y1="336.0" x2="4933.5" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="4750.5" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = modifyItems()</text>
+  <rect x="4742.5" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="2044.0" y="311.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M2045.0,336.0 L2045.0,323.0 Q2045.0,312.0 2056.0,312.0 L2288.0,312.0 Q2299.0,312.0 2299.0,323.0 L2299.0,336.0 Z" fill="#f7e5b7"/>
+  <text x="2172.0" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">SetMonitoringMode</text>
+  <line x1="2045.0" y1="336.0" x2="2299.0" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="2052.0" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = setMonitoringMode()</text>
+  <rect x="2044.0" y="311.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="4241.4" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M4242.4,336.0 L4242.4,323.0 Q4242.4,312.0 4253.4,312.0 L4421.4,312.0 Q4432.4,312.0 4432.4,323.0 L4432.4,336.0 Z" fill="#f7e5b7"/>
+  <text x="4337.4" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">DeleteMonitoredItems</text>
+  <line x1="4242.4" y1="336.0" x2="4432.4" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="4249.4" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = deleteItems()</text>
+  <rect x="4241.4" y="311.0" width="192.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="4459.4" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M4460.4,336.0 L4460.4,323.0 Q4460.4,312.0 4471.4,312.0 L4655.4,312.0 Q4666.4,312.0 4666.4,323.0 L4666.4,336.0 Z" fill="#f7e5b7"/>
+  <text x="4563.4" y="329.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">any other</text>
+  <line x1="4460.4" y1="336.0" x2="4666.4" y2="336.0" stroke="#000" stroke-width="1"/>
+  <text x="4467.4" y="349.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">problem = otherService()</text>
+  <rect x="4459.4" y="311.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="3550.6,400.0 3559.6,409.0 3550.6,418.0 3541.6,409.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <polygon points="3550.6,440.0 3559.6,449.0 3550.6,458.0 3541.6,449.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="3683.8" y="521.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3684.8,546.0 L3684.8,533.0 Q3684.8,522.0 3695.8,522.0 L3927.8,522.0 Q3938.8,522.0 3938.8,533.0 L3938.8,546.0 Z" fill="#f7e5b7"/>
+  <text x="3811.8" y="539.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">service fault</text>
+  <line x1="3684.8" y1="546.0" x2="3938.8" y2="546.0" stroke="#000" stroke-width="1"/>
+  <text x="3691.8" y="559.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sendFault(instanceVar, problem);</text>
+  <rect x="3683.8" y="521.0" width="256.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="3052.8" y="521.0" width="368.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3053.8,546.0 L3053.8,533.0 Q3053.8,522.0 3064.8,522.0 L3408.8,522.0 Q3419.8,522.0 3419.8,533.0 L3419.8,546.0 Z" fill="#f7e5b7"/>
+  <text x="3236.8" y="539.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">reply too large</text>
+  <line x1="3053.8" y1="546.0" x2="3419.8" y2="546.0" stroke="#000" stroke-width="1"/>
+  <text x="3060.8" y="559.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">sendFault(instanceVar, BadResponseTooLarge);</text>
+  <rect x="3052.8" y="521.0" width="368.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <rect x="3449.8" y="521.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3450.8,546.0 L3450.8,533.0 Q3450.8,522.0 3461.8,522.0 L3645.8,522.0 Q3656.8,522.0 3656.8,533.0 L3656.8,546.0 Z" fill="#f7e5b7"/>
+  <text x="3553.8" y="539.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">send the reply</text>
+  <line x1="3450.8" y1="546.0" x2="3656.8" y2="546.0" stroke="#000" stroke-width="1"/>
+  <text x="3457.8" y="559.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">finishReply(instanceVar);</text>
+  <rect x="3449.8" y="521.0" width="208.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="3553.8,610.0 3562.8,619.0 3553.8,628.0 3544.8,619.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="3441.8" y="649.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3442.8,674.0 L3442.8,661.0 Q3442.8,650.0 3453.8,650.0 L3653.8,650.0 Q3664.8,650.0 3664.8,661.0 L3664.8,674.0 Z" fill="#f7e5b7"/>
+  <text x="3553.8" y="667.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">whose request was it?</text>
+  <line x1="3442.8" y1="674.0" x2="3664.8" y2="674.0" stroke="#000" stroke-width="1"/>
+  <text x="3449.8" y="687.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">s = findSession(authToken);</text>
+  <rect x="3441.8" y="649.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="3553.8,730.0 3562.8,739.0 3553.8,748.0 3544.8,739.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="3481.8" y="803.0" width="144.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M3482.8,828.0 L3482.8,815.0 Q3482.8,804.0 3493.8,804.0 L3613.8,804.0 Q3624.8,804.0 3624.8,815.0 L3624.8,828.0 Z" fill="#f7e5b7"/>
+  <text x="3553.8" y="821.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">answer it</text>
+  <line x1="3482.8" y1="828.0" x2="3624.8" y2="828.0" stroke="#000" stroke-width="1"/>
+  <text x="3489.8" y="841.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">servePublish(s);</text>
+  <rect x="3481.8" y="803.0" width="144.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="3651.8,892.0 3660.8,901.0 3651.8,910.0 3642.8,901.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="3651.8" cy="942.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="3651.8" cy="942.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <path d="M4330.0,125.0 L4330.0,145.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4322.6,165.0 L4322.6,179.0 L2454.8,179.0 L2454.8,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,147.6 L6455.4,147.6 L6455.4,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,147.9 L328.9,147.9 L328.9,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4324.7,165.0 L4324.7,193.0 L2737.6,193.0 L2737.6,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,149.7 L6164.9,149.7 L6164.9,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,150.3 L596.3,150.3 L596.3,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4326.8,165.0 L4326.8,207.0 L2963.6,207.0 L2963.6,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,151.8 L5936.0,151.8 L5936.0,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,152.6 L871.4,152.6 L871.4,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4329.0,165.0 L4329.0,221.0 L3221.6,221.0 L3221.6,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,153.9 L5710.0,153.9 L5710.0,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,155.0 L1177.3,155.0 L1177.3,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4331.1,165.0 L4331.1,235.0 L3550.6,235.0 L3550.6,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,156.1 L5419.5,156.1 L5419.5,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,157.4 L1506.3,157.4 L1506.3,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4333.2,165.0 L4333.2,249.0 L3787.2,249.0 L3787.2,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,158.2 L5090.5,158.2 L5090.5,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,159.8 L1843.0,159.8 L1843.0,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4335.3,165.0 L4335.3,263.0 L4062.3,263.0 L4062.3,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,160.3 L4838.5,160.3 L4838.5,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4320.0,162.1 L2172.0,162.1 L2172.0,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4337.4,165.0 L4337.4,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4340.0,162.4 L4563.4,162.4 L4563.4,311.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M2454.8,371.0 L2454.8,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M6455.4,371.0 L6455.4,409.0 L3559.6,409.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M328.9,371.0 L328.9,409.0 L3541.6,409.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M2737.6,371.0 L2737.6,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M6164.9,371.0 L6164.9,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M596.3,371.0 L596.3,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M2963.6,371.0 L2963.6,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M5936.0,371.0 L5936.0,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M871.4,371.0 L871.4,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3221.6,371.0 L3221.6,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M5710.0,371.0 L5710.0,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1177.3,371.0 L1177.3,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3550.6,371.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M5419.5,371.0 L5419.5,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1506.3,371.0 L1506.3,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3787.2,371.0 L3787.2,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M5090.5,371.0 L5090.5,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M1843.0,371.0 L1843.0,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4062.3,371.0 L4062.3,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4838.5,371.0 L4838.5,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M2172.0,371.0 L2172.0,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4337.4,371.0 L4337.4,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M4563.4,371.0 L4563.4,385.0 L3550.6,385.0 L3550.6,399.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3550.6,419.0 L3550.6,439.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3547.4,459.0 L3547.4,473.0 L3434.8,473.0 L3434.8,595.0 L3553.8,595.0 L3553.8,609.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3560.6,449.0 L3811.8,449.0 L3811.8,521.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3540.6,449.0 L3236.8,449.0 L3236.8,521.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3553.8,459.0 L3553.8,521.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3811.8,581.0 L3811.8,619.0 L3562.8,619.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3236.8,581.0 L3236.8,619.0 L3544.8,619.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3553.8,581.0 L3553.8,609.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3553.8,629.0 L3553.8,649.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3553.8,709.0 L3553.8,729.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3553.8,749.0 L3553.8,803.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3563.8,739.0 L3651.8,739.0 L3651.8,891.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3553.8,863.0 L3553.8,901.0 L3642.8,901.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M3651.8,911.0 L3651.8,931.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M2454.8,384.0 L2454.8,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M2737.6,384.0 L2737.6,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M3551.6,385.0 L3550.6,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M3549.6,385.0 L3550.6,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M2963.6,384.0 L2963.6,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M5936.0,384.0 L5936.0,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M871.4,384.0 L871.4,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M3221.6,384.0 L3221.6,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M5710.0,384.0 L5710.0,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M1177.3,384.0 L1177.3,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M5419.5,384.0 L5419.5,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M1506.3,384.0 L1506.3,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M3787.2,384.0 L3787.2,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M5090.5,384.0 L5090.5,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M1843.0,384.0 L1843.0,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M4062.3,384.0 L4062.3,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M4838.5,384.0 L4838.5,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M2172.0,384.0 L2172.0,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M4337.4,384.0 L4337.4,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M4563.4,384.0 L4563.4,385.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <path d="M3552.8,595.0 L3553.8,595.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <text x="2459.7" y="248.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == GET_ENDPOINTS_REQUEST]</text>
+  <line x1="2459.7" y1="243.8" x2="2454.8" y2="243.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="2454.8" cy="243.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="5397.7" y="142.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[service == CREATE_SESSION_REQUEST]</text>
+  <text x="2324.5" y="143.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[service == ACTIVATE_SESSION_REQUEST]</text>
+  <text x="2742.5" y="273.9" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == CLOSE_SESSION_REQUEST]</text>
+  <line x1="2742.5" y1="269.7" x2="2737.6" y2="269.7" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="2737.6" cy="269.7" r="2.8" fill="#000" stroke="none"/>
+  <text x="6169.8" y="233.4" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == BROWSE_REQUEST]</text>
+  <line x1="6169.8" y1="229.2" x2="6164.9" y2="229.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="6164.9" cy="229.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="601.2" y="233.6" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == BROWSE_NEXT_REQUEST]</text>
+  <line x1="601.2" y1="229.4" x2="596.3" y2="229.4" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="596.3" cy="229.4" r="2.8" fill="#000" stroke="none"/>
+  <text x="2968.5" y="245.4" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == READ_REQUEST]</text>
+  <line x1="2968.5" y1="241.2" x2="2963.6" y2="241.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="2963.6" cy="241.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="5940.9" y="234.4" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == WRITE_REQUEST]</text>
+  <line x1="5940.9" y1="230.2" x2="5936.0" y2="230.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="5936.0" cy="230.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="876.3" y="209.5" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == FIND_SERVERS_REQUEST]</text>
+  <line x1="876.3" y1="205.3" x2="871.4" y2="205.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="871.4" cy="205.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="3226.5" y="269.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == TRANSLATE_REQUEST]</text>
+  <line x1="3226.5" y1="264.8" x2="3221.6" y2="264.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="3221.6" cy="264.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="5705.1" y="235.5" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[service == REGISTER_NODES_REQUEST]</text>
+  <line x1="5705.1" y1="231.3" x2="5710.0" y2="231.3" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="5710.0" cy="231.3" r="2.8" fill="#000" stroke="none"/>
+  <text x="1182.2" y="236.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == UNREGISTER_NODES_REQUEST]</text>
+  <line x1="1182.2" y1="231.8" x2="1177.3" y2="231.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1177.3" cy="231.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="3555.5" y="276.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == CREATE_SUBSCRIPTION_REQUEST]</text>
+  <line x1="3555.5" y1="271.8" x2="3550.6" y2="271.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="3550.6" cy="271.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="5424.4" y="211.7" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == MODIFY_SUBSCRIPTION_REQUEST]</text>
+  <line x1="5424.4" y1="207.5" x2="5419.5" y2="207.5" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="5419.5" cy="207.5" r="2.8" fill="#000" stroke="none"/>
+  <text x="1511.2" y="212.6" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == SET_PUBLISHING_MODE_REQUEST]</text>
+  <line x1="1511.2" y1="208.4" x2="1506.3" y2="208.4" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1506.3" cy="208.4" r="2.8" fill="#000" stroke="none"/>
+  <text x="3792.1" y="292.9" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == PUBLISH_REQUEST]</text>
+  <line x1="3792.1" y1="288.7" x2="3787.2" y2="288.7" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="3787.2" cy="288.7" r="2.8" fill="#000" stroke="none"/>
+  <text x="5095.4" y="237.6" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == REPUBLISH_REQUEST]</text>
+  <line x1="5095.4" y1="233.4" x2="5090.5" y2="233.4" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="5090.5" cy="233.4" r="2.8" fill="#000" stroke="none"/>
+  <text x="1847.9" y="238.4" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == DELETE_SUBSCRIPTIONS_REQUEST]</text>
+  <line x1="1847.9" y1="234.2" x2="1843.0" y2="234.2" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="1843.0" cy="234.2" r="2.8" fill="#000" stroke="none"/>
+  <text x="4067.2" y="290.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == CREATE_ITEMS_REQUEST]</text>
+  <line x1="4067.2" y1="285.8" x2="4062.3" y2="285.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="4062.3" cy="285.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="4833.6" y="238.6" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[service == MODIFY_ITEMS_REQUEST]</text>
+  <line x1="4833.6" y1="234.4" x2="4838.5" y2="234.4" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="4838.5" cy="234.4" r="2.8" fill="#000" stroke="none"/>
+  <text x="2176.9" y="215.7" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == SET_MONITORING_MODE_REQUEST]</text>
+  <line x1="2176.9" y1="211.5" x2="2172.0" y2="211.5" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="2172.0" cy="211.5" r="2.8" fill="#000" stroke="none"/>
+  <text x="4342.3" y="217.6" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[service == DELETE_ITEMS_REQUEST]</text>
+  <line x1="4342.3" y1="213.4" x2="4337.4" y2="213.4" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="4337.4" cy="213.4" r="2.8" fill="#000" stroke="none"/>
+  <text x="4451.7" y="178.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <line x1="4451.7" y1="167.3" x2="4451.7" y2="162.4" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="4451.7" cy="162.4" r="2.8" fill="#000" stroke="none"/>
+  <text x="3542.5" y="469.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[problem == LATER]</text>
+  <text x="3686.2" y="444.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[problem != Good]</text>
+  <text x="3388.7" y="444.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[reply.bad || reply.count &gt; sendSize]</text>
+  <text x="3558.7" y="493.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <line x1="3558.7" y1="488.8" x2="3553.8" y2="488.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="3553.8" cy="488.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="3548.9" y="779.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[s != NULL &amp;&amp; (service == PUBLISH_REQUEST || service == DELETE_SUBSCRIPTIONS_REQUEST)]</text>
+  <line x1="3548.9" y1="774.8" x2="3553.8" y2="774.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="3553.8" cy="774.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="3656.7" y="818.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <line x1="3656.7" y1="813.8" x2="3651.8" y2="813.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="3651.8" cy="813.8" r="2.8" fill="#000" stroke="none"/>
+</svg>

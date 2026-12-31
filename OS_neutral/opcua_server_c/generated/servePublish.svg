@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="632.0" height="819.0" viewBox="-8.0 -8.0 632.0 819.0">
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8.0" markerHeight="6.0" refX="7.0" refY="3.0" orient="auto">
+    <path d="M0,0 L8.0,3.0 L0,6.0 Z" fill="#8a6e3d"/>
+  </marker>
+</defs>
+  <rect x="16.0" y="16.0" width="584.0" height="771.0" rx="10.0" ry="10.0" fill="#fffaec" stroke="#000" stroke-width="1.5"/>
+  <path d="M17.0,41.0 L17.0,26.0 Q17.0,17.0 26.0,17.0 L590.0,17.0 Q599.0,17.0 599.0,26.0 L599.0,41.0 Z" fill="#f8e9c3"/>
+  <text x="308.0" y="34.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">void servePublish()</text>
+  <line x1="17.0" y1="41.0" x2="599.0" y2="41.0" stroke="#000" stroke-width="1"/>
+  <text x="24.0" y="54.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">SUBSCRIPTION_INSTANCEDATA_T *next = NULL;</text>
+  <line x1="17.0" y1="61.0" x2="599.0" y2="61.0" stroke="#000" stroke-width="1"/>
+  <rect x="16.0" y="16.0" width="584.0" height="771.0" rx="10.0" ry="10.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <circle cx="240.7" cy="100.0" r="9.0" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <rect x="96.7" y="129.0" width="288.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M97.7,154.0 L97.7,141.0 Q97.7,130.0 108.7,130.0 L372.7,130.0 Q383.7,130.0 383.7,141.0 L383.7,154.0 Z" fill="#f7e5b7"/>
+  <text x="240.7" y="147.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">only requests that can be answered</text>
+  <line x1="97.7" y1="154.0" x2="383.7" y2="154.0" stroke="#000" stroke-width="1"/>
+  <text x="104.7" y="167.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">cleanQueue(&amp;requests, channel);</text>
+  <rect x="96.7" y="129.0" width="288.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="240.7,218.0 249.7,227.0 240.7,236.0 231.7,227.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <polygon points="240.7,258.0 249.7,267.0 240.7,276.0 231.7,267.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="128.7" y="331.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M129.7,356.0 L129.7,343.0 Q129.7,332.0 140.7,332.0 L340.7,332.0 Q351.7,332.0 351.7,343.0 L351.7,356.0 Z" fill="#f7e5b7"/>
+  <text x="240.7" y="349.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">who is waiting for it?</text>
+  <line x1="129.7" y1="356.0" x2="351.7" y2="356.0" stroke="#000" stroke-width="1"/>
+  <text x="136.7" y="369.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">next = nextToServe(token);</text>
+  <rect x="128.7" y="331.0" width="224.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="240.7,412.0 249.7,421.0 240.7,430.0 231.7,421.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="38.0" y="493.0" width="304.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M39.0,518.0 L39.0,505.0 Q39.0,494.0 50.0,494.0 L330.0,494.0 Q341.0,494.0 341.0,505.0 L341.0,518.0 Z" fill="#f7e5b7"/>
+  <text x="190.0" y="511.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">let its machine answer</text>
+  <line x1="39.0" y1="518.0" x2="341.0" y2="518.0" stroke="#000" stroke-width="1"/>
+  <text x="46.0" y="531.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">dispatchSubscription(next, evPublish);</text>
+  <rect x="38.0" y="493.0" width="304.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="377.0,514.0 386.0,523.0 377.0,532.0 368.0,523.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <rect x="201.0" y="615.0" width="352.0" height="60.0" rx="12.0" ry="12.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <path d="M202.0,640.0 L202.0,627.0 Q202.0,616.0 213.0,616.0 L541.0,616.0 Q552.0,616.0 552.0,627.0 L552.0,640.0 Z" fill="#f7e5b7"/>
+  <text x="377.0" y="633.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">nobody will answer</text>
+  <line x1="202.0" y1="640.0" x2="552.0" y2="640.0" stroke="#000" stroke-width="1"/>
+  <text x="209.0" y="653.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">emptyQueue(&amp;requests, BadNoSubscription);</text>
+  <rect x="201.0" y="615.0" width="352.0" height="60.0" rx="12.0" ry="12.0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <polygon points="567.0,704.0 576.0,713.0 567.0,722.0 558.0,713.0" fill="#fff9e8" stroke="#000" stroke-width="1.5"/>
+  <circle cx="567.0" cy="754.0" r="11.0" stroke="#000" stroke-width="1.5" fill="none"/>
+  <circle cx="567.0" cy="754.0" r="7.5" stroke="#000" stroke-width="1.5" fill="#000"/>
+  <path d="M240.7,109.0 L240.7,129.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M240.7,189.0 L240.7,217.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M240.7,237.0 L240.7,257.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M240.7,277.0 L240.7,331.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M250.7,267.0 L567.0,267.0 L567.0,703.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M240.7,391.0 L240.7,411.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M240.7,431.0 L240.7,493.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M139.3,493.0 L139.3,479.0 L58.0,479.0 L58.0,227.0 L231.7,227.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M250.7,421.0 L377.0,421.0 L377.0,513.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M377.0,533.0 L377.0,615.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M387.0,523.0 L552.0,523.0 L552.0,601.0 L567.0,601.0 L567.0,703.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M377.0,675.0 L377.0,713.0 L558.0,713.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <path d="M567.0,723.0 L567.0,743.0" fill="none" stroke="#8a6e3d" stroke-width="1.0" marker-end="url(#arrow)"/>
+  <circle cx="567.0" cy="689.0" r="2.5" fill="#8a6e3d"/>
+  <path d="M566.0,601.0 L567.0,601.0" fill="none" stroke="none" marker-end="url(#arrow)"/>
+  <text x="245.6" y="307.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[requests.count &gt; 0U]</text>
+  <line x1="245.6" y1="302.8" x2="240.7" y2="302.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="240.7" cy="302.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="562.1" y="488.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <line x1="562.1" y1="483.8" x2="567.0" y2="483.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="567.0" cy="483.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="245.6" y="465.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14">[next != NULL]</text>
+  <line x1="245.6" y1="460.8" x2="240.7" y2="460.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="240.7" cy="460.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="313.8" y="416.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+  <text x="372.1" y="577.0" text-anchor="end" font-family="Arial, sans-serif" font-size="14">[!hasSubscription(token)]</text>
+  <line x1="372.1" y1="572.8" x2="377.0" y2="572.8" stroke="#8a6e3d" stroke-width="0.9" stroke-dasharray="1.5 2"/>
+  <circle cx="377.0" cy="572.8" r="2.8" fill="#000" stroke="none"/>
+  <text x="469.5" y="518.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">[else]</text>
+</svg>
